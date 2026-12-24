@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -132,6 +133,25 @@ public sealed class SettingsWindowTests : IDisposable
 
         Assert.InRange(seen, 60, 500);
     }
+
+    [Fact(DisplayName = "EDGE-04 a screen reader reaches the controls of the open section")]
+    public void Screen_reader_reaches_the_section() => Ui.Run(() =>
+    {
+        var tabs = UIElementAutomationPeer.CreatePeerForElement((TabControl)_window.FindName("Sections"));
+        var names = new List<string>();
+        var pending = new Queue<AutomationPeer>([tabs]);
+        while (pending.TryDequeue(out var peer))
+        {
+            names.Add(peer.GetName());
+            foreach (var child in peer.GetChildren() ?? [])
+            {
+                pending.Enqueue(child);
+            }
+        }
+
+        Assert.Contains("Atalho para ditar", names);
+        return true;
+    });
 
     /// <summary>Null inside the achievements card, which is painted with gradients.</summary>
     private static Color? Behind(DependencyObject element)

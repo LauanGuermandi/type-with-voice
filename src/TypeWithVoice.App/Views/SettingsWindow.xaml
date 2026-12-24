@@ -25,7 +25,8 @@
                         </DockPanel>
                     </Border>
                     <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Focusable="False">
-                        <ContentPresenter ContentSource="SelectedContent" Margin="40,32" />
+                        <!-- Screen readers find the open section by this name. -->
+                        <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" Margin="40,32" />
                     </ScrollViewer>
                 </Grid>
             </ControlTemplate>

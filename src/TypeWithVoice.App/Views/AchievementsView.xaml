@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:views="clr-namespace:TypeWithVoice.App.Views">
     <StackPanel>
-        <Border x:Name="Invitation" Style="{StaticResource Brand.Invitation}">
+        <Border x:Name="Invitation" Margin="0,14,0,0" Style="{StaticResource Brand.Invitation}">
             <StackPanel>
                 <TextBlock FontWeight="SemiBold" FontSize="16" Text="{Binding AchievementsEmpty}" />
                 <TextBlock x:Name="InvitationHelp" Margin="0,4,0,0" />
