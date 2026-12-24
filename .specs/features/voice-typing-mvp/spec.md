@@ -282,7 +282,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | DICT-08 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-09 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-10 | P1: Ditar em qualquer app | Design | Pending |
-| DICT-11 | P1: Ditar em qualquer app | Design | Pending |
+| DICT-11 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-12 | P1: Ditar em qualquer app | Design | Implementing |
 | TEXT-01 | P1: Transformar a fala | Design | Pending |
 | TEXT-02 | P1: Transformar a fala | Design | Pending |
@@ -339,7 +339,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | BRAND-03 | P2: Marca | - | Pending |
 | EDGE-01 | Edge Cases | Design | Implementing |
 | EDGE-02 | Edge Cases | Design | Implementing |
-| EDGE-03 | Edge Cases | Design | Pending |
+| EDGE-03 | Edge Cases | Design | Implementing |
 | EDGE-04 | Edge Cases | Design | Pending |
 
 **Coverage:** 75 total, 0 mapped to tasks, 75 unmapped
