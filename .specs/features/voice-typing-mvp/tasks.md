@@ -988,7 +988,7 @@ Proof: run unit | passed CARD-01
 Proof: run unit | passed CARD-02
 
 **C65** - WHEN the user uses "Copiar imagem" ("Copy image" in English) THEN the system SHALL copy the card to the clipboard. (CARD-03, AC 3)
-Proof: run unit | passed CARD-03
+Proof: run models | passed CARD-03
 
 **C66** - The system SHALL compute time saved as dictated words divided by 45 per minute minus recording time, with a minimum of zero. (CARD-04, AC 4)
 Proof: run unit | passed CARD-04
