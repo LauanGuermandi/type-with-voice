@@ -278,12 +278,12 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | DICT-04 | P1: Ditar em qualquer app | Design | Pending |
 | DICT-05 | P1: Ditar em qualquer app | Design | Pending |
 | DICT-06 | P1: Ditar em qualquer app | Design | Implementing |
-| DICT-07 | P1: Ditar em qualquer app | Design | Pending |
+| DICT-07 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-08 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-09 | P1: Ditar em qualquer app | Design | Pending |
 | DICT-10 | P1: Ditar em qualquer app | Design | Pending |
 | DICT-11 | P1: Ditar em qualquer app | Design | Pending |
-| DICT-12 | P1: Ditar em qualquer app | Design | Pending |
+| DICT-12 | P1: Ditar em qualquer app | Design | Implementing |
 | TEXT-01 | P1: Transformar a fala | Design | Pending |
 | TEXT-02 | P1: Transformar a fala | Design | Pending |
 | TEXT-03 | P1: Transformar a fala | Design | Pending |
