@@ -12,5 +12,6 @@
     <ProjectReference Include="..\..\src\TypeWithVoice.Core\TypeWithVoice.Core.csproj" />
     <ProjectReference Include="..\..\src\TypeWithVoice.App\TypeWithVoice.App.csproj" />
     <ProjectReference Include="..\..\tools\Evaluate\Evaluate.csproj" />
+    <ProjectReference Include="..\..\tools\Benchmark\Benchmark.csproj" />
   </ItemGroup>
 </Project>

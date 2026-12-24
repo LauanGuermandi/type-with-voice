@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TypeWithVoice.Benchmark</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TypeWithVoice.Core\TypeWithVoice.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="speech.wav" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

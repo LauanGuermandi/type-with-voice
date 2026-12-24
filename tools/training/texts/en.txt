@@ -1,0 +1,169 @@
+# Restaurant website
+Create a website for {an Italian/a Lebanese/a Mexican/a vegan} restaurant in {Austin/Portland/Seattle/Tampa}.
+Put the menu on the first page, with {12/18/24/30} dishes.
+Show the phone number and the opening hours in the footer.
+The kitchen closes at {9/10/11} at night.
+Include a {green/red/orange} reservation button.
+Do not use background music.
+Translate the menu into {French/Italian/Korean}.
+Keep the photos of the dishes large.
+# Ticket system
+Build a ticket system for {the support team/the school/the building}.
+Each ticket has a number, a priority and an owner.
+Notify the owner by {email/SMS/Slack} when the ticket changes.
+Close the ticket automatically after {3/5/7/10} days without an answer.
+Keep the history of every change.
+Do not let the customer delete a ticket.
+Use {MySQL/MongoDB/Oracle/MariaDB} to store the data.
+Generate a report every {week/month/quarter}.
+# Data analysis
+Read the file {sales.csv/customers.xlsx/stock.csv}.
+Remove the repeated rows.
+Calculate the average and the total per {city/seller/product}.
+Ignore values below {10/50/200} dollars.
+Make a {bar/line/pie} chart with the result.
+Explain in {2/3/4} sentences what stands out.
+Save the result as {PDF/Excel/JSON}.
+The data goes from {2019/2020/2021} to {2024/2025}.
+# Blog text
+Write a {300/500/900} word text about {gardening/investing/sleep/cycling}.
+The readers are {beginners/parents/students/retired people}.
+Start with a short story.
+Quote at least {2/3/4} recent studies.
+Avoid difficult words.
+End with an invitation to {comment/subscribe/share}.
+Suggest {3/5/8} titles for the text.
+Do not talk about politics.
+# Program fix
+Find the bug in the function {calculateTotal/saveUser/sendOrder}.
+The bug only happens when the list is empty.
+Fix the bug without changing the name of the function.
+Explain the cause of the bug in one sentence.
+Write {2/3/4} tests for this case.
+Keep it compatible with {Python 3.9/Node 18/Java 17}.
+Do not install any new package.
+The program runs on {Linux/Windows/macOS}.
+# Travel plan
+Plan a {4/7/10/12} day trip to {Portugal/Peru/Chile/Italy}.
+We are {2/3/5} people, and one of us uses a wheelchair.
+Leave one free afternoon for shopping.
+The budget is {6/8/9} thousand dollars per person.
+Choose hotels near the subway.
+Include {2/3/4} museums.
+Do not include hiking.
+List the documents we need.
+# Class
+Prepare a {chemistry/geography/music/Spanish} class for {adults/children/teenagers}.
+The class lasts {40/45/90} minutes.
+Start with a quick review.
+Propose an activity in {pairs/groups of three}.
+Use examples from everyday life.
+Create {5/6/10} exercises with answers.
+Do not use slides.
+Recommend {a book/a movie/a video} for those who want to know more.
+# Training app
+Build an app to record {running/swimming/weight} training.
+The user enters the distance and the time.
+Calculate the average pace.
+Show the progress in a {weekly/monthly} chart.
+Sync the data with the watch.
+Let the user export everything to {CSV/PDF}.
+Do not show ads.
+Make the app available in {English and Spanish/English and French}.
+# Agreement
+Review the {rental/service/employment} agreement.
+Highlight the clauses about {termination/price changes/confidentiality}.
+Compare the term with the market standard.
+Point out the risks for {the tenant/the company/the contractor}.
+Do not change the amounts.
+The agreement is valid for {12/24/36} months.
+Rewrite clause {4/6/9} in simple language.
+Answer in a table.
+# Database
+Create a table called {suppliers/enrollments/vehicles}.
+Add the fields name, city and registration date.
+Set the {tax number/code/plate} as a unique field.
+Write a query that lists the {10/20/50} most recent records.
+Sort the result by {name/date/city}.
+Do not delete old records, only mark them as inactive.
+Make a security copy every {night/week}.
+Document each field.
+# Campaign
+Create a campaign to promote {a cooking course/a book fair/a gym}.
+The campaign starts in {April/August/September/November}.
+Write {3/4/6} short ads.
+Use a {fun/serious/warm} tone.
+Each ad must have at most {20/30/40} words.
+Suggest images for each ad.
+Do not promise discounts.
+The audience lives in {Dallas/Phoenix/Miami/Detroit}.
+# Sign-up screen
+Redesign the sign-up screen.
+Ask only for the name, the email and the password.
+The password must have at least {8/10/14} characters.
+Show the error next to each field.
+Change the button color to {purple/gray/yellow}.
+Keep the logo in the {left/right} corner.
+Do not ask for the phone number.
+Test the screen on {phones and tablets/Chrome and Firefox}.
+# Automation
+Write a script in {Bash/PowerShell/Ruby/Python}.
+The script must copy the files from the {Documents/Downloads/Projects} folder to the server.
+Run the script every day at {2/4/5} in the morning.
+Skip files larger than {100/250/700} megabytes.
+Record each copy in a log file.
+Send a warning if any copy fails.
+Do not delete the original files.
+Try again {2/3/5} times before giving up.
+# Questions
+What is the difference between {simple and compound interest/a virus and a bacterium/climate and weather}?
+Why does the sky turn {red/orange} in the late afternoon?
+How many people live in {Toronto/Lisbon/Dublin}?
+How does {an electric motor/a refrigerator/a radar} work?
+What are the {3/5/7} largest cities in {Argentina/Spain/Colombia}?
+Which language is better for {games/robotics/statistics}?
+Answer in up to {50/70/120} words.
+Compare it with {Canada/Europe}.
+# Dinner and shopping
+Suggest a dinner for {4/6/9} people.
+One person does not eat {gluten/meat/shrimp}.
+The preparation must take less than {30/40/60} minutes.
+List the ingredients with the quantities.
+Split the list by section of the store.
+Recommend a {red/white} wine.
+Do not use frying.
+Calculate the cost per person.
+# API
+Create a route to {list products/cancel bookings/upload files}.
+The route must require {a token/a password}.
+Return the code {400/403/422} when a field is missing.
+Limit it to {60/100/500} calls per minute.
+Keep the answer in memory for {30/45/90} seconds.
+Write the answer in {JSON/XML}.
+Do not show internal details in errors.
+Update the documentation.
+= messages
+the report is ready, I'll send it to you {today/tomorrow/on Monday} | The report is ready. I will send it to you {1}. | The report's ready, I'll send it to you {1}. | The report is ready. I'll send it to you {1}.
+we need to change the class time to {2/4/7} in the afternoon | We need to change the class time to {1} in the afternoon. | We need to change the class time to {1} in the afternoon. | We need to change the class time to {1} in the afternoon.
+can you send me the address of the {clinic/office/garage} | Could you please send me the address of the {1}? | Can you send me the address of the {1}? | Can you send me the address of the {1}?
+I can't go on {Saturday/Sunday/the holiday} because I'm traveling | I am unable to attend on {1} because I am traveling. | I can't go on {1} because I'm traveling. | I can't go on {1} because I'm traveling.
+fixing the {stove/laptop/roof} cost {350/480/900} dollars | Fixing the {1} cost {2} dollars. | Fixing the {1} cost {2} dollars. | Fixing the {1} cost {2} dollars.
+{Pedro/Mark/Oliver} asked you to call him before {11/5/6} | {1} asked you to call him before {2}. | {1} asked you to call him before {2}. | {1} asked you to call him before {2}.
+I wanted to know if you deliver to {Oakland/Newark/Plano} | I would like to know if you deliver to {1}. | I wanted to know if you deliver to {1}. | I wanted to know if you deliver to {1}.
+the delivery came but {2/3/4} {boxes/chairs/parts} were missing | The delivery came, but {1} {2} were missing. | The delivery came but {1} {2} were missing. | The delivery came, but {1} {2} were missing.
+how much is the {family/yearly/basic} plan | How much does the {1} plan cost? | How much is the {1} plan? | How much is the {1} plan?
+sorry for the delay, I was {at the doctor/in a meeting/without signal} | I apologize for the delay, I was {1}. | Sorry for the delay, I was {1}. | Sorry for the delay, I was {1}.
+the exam is on {Monday/Wednesday/Friday} and it covers chapter {3/5/8} | The exam is on {1} and it covers chapter {2}. | The exam's on {1} and it covers chapter {2}. | The exam is on {1} and it covers chapter {2}.
+the {living room fan/garage door/shower} broke again | The {1} broke again. | The {1} broke again. | The {1} broke again.
+Helena doesn't agree with the price, but she liked the {deadline/material/model} | Helena does not agree with the price, but she liked the {1}. | Helena doesn't agree with the price, but she liked the {1}. | Helena doesn't agree with the price, but she liked the {1}.
+I prefer the {blue/black/gray} one, not the one in the photo | I prefer the {1} one, not the one in the photo. | I prefer the {1} one, not the one in the photo. | I prefer the {1} one, not the one in the photo.
+let me know when you get {to the station/to the airport/home} | Please let me know when you get {1}. | Let me know when you get {1}. | Let me know when you get {1}.
+the course costs {90/150/240} dollars a month and lasts {4/6/8} months | The course costs {1} dollars a month and lasts {2} months. | The course costs {1} dollars a month and lasts {2} months. | The course costs {1} dollars a month and lasts {2} months.
+we still haven't decided who is going to {drive/present/sign} | We have not yet decided who is going to {1}. | We still haven't decided who's going to {1}. | We still haven't decided who is going to {1}.
+congratulations on the new {baby/degree/apartment}, I was really glad | Congratulations on the new {1}. I was very glad. | Congratulations on the new {1}! I was really glad. | Congratulations on the new {1}. I was really glad.
+the documents are with {Sylvia/Ronald/the doorman}, you can get them after {9/1/3} | The documents are with {1}. You can collect them after {2}. | The documents are with {1}, you can get them after {2}. | The documents are with {1}. You can get them after {2}.
+is there any chance of moving the visit to {May/July/December} | Would it be possible to move the visit to {1}? | Any chance of moving the visit to {1}? | Is there any chance of moving the visit to {1}?
+there are {5/12/20} minutes left before I leave {work/school} | There are {1} minutes left before I leave {2}. | There are {1} minutes left before I leave {2}. | There are {1} minutes left before I leave {2}.
+I already paid {the power bill/the rent/the insurance}, only {the water/the gas/the tax} is left | I have already paid {1}. Only {2} is left. | I already paid {1}, only {2} is left. | I already paid {1}. Only {2} is left.
+first we measure the {room/yard/window}, then we buy the material | First we measure the {1}, then we buy the material. | First we measure the {1}, then we buy the material. | First we measure the {1}, then we buy the material.
+the doctor said to take the medicine {2/3/4} times a day, without {coffee/alcohol/milk} | The doctor said to take the medicine {1} times a day, without {2}. | The doctor said to take the medicine {1} times a day, without {2}. | The doctor said to take the medicine {1} times a day, without {2}.

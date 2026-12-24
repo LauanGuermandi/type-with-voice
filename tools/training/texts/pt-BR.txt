@@ -1,0 +1,169 @@
+# Site do restaurante
+Crie um site para um restaurante {italiano/árabe/mineiro/vegano} em {Campinas/Salvador/Goiânia/Manaus}.
+Coloque o cardápio na primeira página, com {12/18/24/30} pratos.
+Mostre o telefone e o horário de funcionamento no rodapé.
+A cozinha fecha às {21/22/23} horas.
+Inclua um botão de reserva {verde/vermelho/laranja}.
+Não use música de fundo.
+Traduza o cardápio para {o francês/o italiano/o inglês}.
+Deixe as fotos dos pratos grandes.
+# Sistema de chamados
+Desenvolva um sistema de chamados para {a equipe de suporte/a escola/o condomínio}.
+Cada chamado tem um número, uma prioridade e um responsável.
+Avise o responsável por {e-mail/SMS/WhatsApp} quando o chamado mudar.
+Feche o chamado sozinho depois de {3/5/7/10} dias sem resposta.
+Guarde o histórico de cada mudança.
+Não permita que o cliente apague um chamado.
+Use {MySQL/MongoDB/Oracle/MariaDB} para guardar os dados.
+Gere um relatório por {semana/mês/trimestre}.
+# Análise de dados
+Leia o arquivo {vendas.csv/clientes.xlsx/estoque.csv}.
+Remova as linhas repetidas.
+Calcule a média e o total por {cidade/vendedor/produto}.
+Ignore os valores abaixo de {10/50/200} reais.
+Faça um gráfico de {barras/linhas/pizza} com o resultado.
+Explique em {2/3/4} frases o que mais chama atenção.
+Salve o resultado em {PDF/Excel/JSON}.
+Os dados vão de {2019/2020/2021} a {2024/2025}.
+# Texto para blog
+Escreva um texto de {300/500/900} palavras sobre {jardinagem/investimentos/sono/ciclismo}.
+O público são {iniciantes/pais/estudantes/aposentados}.
+Comece com uma história curta.
+Cite pelo menos {2/3/4} estudos recentes.
+Evite palavras difíceis.
+Termine com um convite para {comentar/assinar o boletim/compartilhar}.
+Sugira {3/5/8} títulos para o texto.
+Não fale de política.
+# Correção de programa
+Encontre o erro na função {calcularTotal/salvarUsuario/enviarPedido}.
+O erro só aparece quando a lista está vazia.
+Corrija o erro sem mudar o nome da função.
+Explique o motivo do erro em uma frase.
+Escreva {2/3/4} testes para esse caso.
+Mantenha a compatibilidade com {Python 3.9/Node 18/Java 17}.
+Não instale nenhum pacote novo.
+O programa roda em {Linux/Windows/macOS}.
+# Plano de viagem
+Monte um roteiro de {4/7/10/12} dias em {Portugal/Peru/Chile/Itália}.
+Somos {2/3/5} pessoas, e uma delas usa cadeira de rodas.
+Reserve uma tarde livre para compras.
+O orçamento é de {6/8/9} mil reais por pessoa.
+Prefira hotéis perto do metrô.
+Inclua {2/3/4} museus.
+Não inclua trilhas.
+Liste os documentos necessários.
+# Aula
+Prepare uma aula de {química/geografia/música/inglês} para {adultos/crianças/adolescentes}.
+A aula dura {40/45/90} minutos.
+Comece com uma revisão rápida.
+Proponha uma atividade em {duplas/trios}.
+Use exemplos do dia a dia.
+Crie {5/6/10} exercícios com gabarito.
+Não use slides.
+Indique {um livro/um filme/um vídeo} para quem quiser saber mais.
+# Aplicativo de treino
+Desenvolva um aplicativo para registrar treinos de {corrida/natação/musculação}.
+O usuário informa a distância e o tempo.
+Calcule o ritmo médio.
+Mostre a evolução em um gráfico {semanal/mensal}.
+Sincronize os dados com o relógio.
+Permita exportar tudo para {CSV/PDF}.
+Não mostre anúncios.
+Deixe o aplicativo disponível em {português e espanhol/português e inglês}.
+# Contrato
+Revise o contrato de {aluguel/prestação de serviço/trabalho}.
+Destaque as cláusulas sobre {rescisão/reajuste/confidencialidade}.
+Compare o prazo com o padrão do mercado.
+Aponte os riscos para {o locatário/a empresa/o prestador}.
+Não altere os valores.
+O contrato vale por {12/24/36} meses.
+Reescreva a cláusula {4/6/9} em linguagem simples.
+Responda em uma tabela.
+# Banco de dados
+Crie uma tabela chamada {fornecedores/matriculas/veiculos}.
+Adicione os campos nome, cidade e data de cadastro.
+Defina o {CPF/CNPJ/código} como campo único.
+Escreva uma consulta que liste os {10/20/50} registros mais recentes.
+Ordene o resultado por {nome/data/cidade}.
+Não apague os registros antigos, apenas marque como inativos.
+Faça uma cópia de segurança toda {madrugada/semana}.
+Documente cada campo.
+# Campanha
+Crie uma campanha para divulgar {um curso de culinária/uma feira de livros/uma academia}.
+A campanha começa em {abril/agosto/setembro/novembro}.
+Escreva {3/4/6} anúncios curtos.
+Use um tom {divertido/sério/acolhedor}.
+Cada anúncio deve ter no máximo {20/30/40} palavras.
+Sugira imagens para cada anúncio.
+Não prometa descontos.
+O público mora em {Belém/Porto Alegre/Natal/Vitória}.
+# Tela de cadastro
+Redesenhe a tela de cadastro.
+Peça somente o nome, o e-mail e a senha.
+A senha precisa ter pelo menos {8/10/14} caracteres.
+Mostre o erro ao lado de cada campo.
+Troque a cor do botão para {roxo/cinza/amarelo}.
+Mantenha o logotipo no canto {esquerdo/direito}.
+Não peça o telefone.
+Teste a tela em {celular e tablet/Chrome e Firefox}.
+# Automação
+Escreva um script em {Bash/PowerShell/Ruby/Python}.
+O script deve copiar os arquivos da pasta {Documentos/Downloads/Projetos} para o servidor.
+Execute o script todo dia às {2/4/5} da manhã.
+Pule os arquivos maiores que {100/250/700} megabytes.
+Registre cada cópia em um arquivo de log.
+Envie um aviso se alguma cópia falhar.
+Não apague os arquivos originais.
+Tente de novo {2/3/5} vezes antes de desistir.
+# Perguntas
+Qual é a diferença entre {juros simples e juros compostos/vírus e bactéria/clima e tempo}?
+Por que o céu fica {vermelho/laranja} no fim da tarde?
+Quantos habitantes tem {Fortaleza/Lisboa/Montevidéu}?
+Como funciona {um motor elétrico/uma geladeira/um radar}?
+Quais são as {3/5/7} maiores cidades da {Argentina/Espanha/Colômbia}?
+Qual linguagem é melhor para {jogos/robótica/estatística}?
+Responda em até {50/70/120} palavras.
+Compare com {o Brasil/a Europa}.
+# Receita e compras
+Sugira um jantar para {4/6/9} pessoas.
+Uma pessoa não come {glúten/carne/camarão}.
+O preparo deve levar menos de {30/40/60} minutos.
+Liste os ingredientes com as quantidades.
+Separe a lista por setor do mercado.
+Indique um vinho {tinto/branco}.
+Não use fritura.
+Calcule o custo por pessoa.
+# API
+Crie uma rota para {listar produtos/cancelar reservas/enviar arquivos}.
+A rota deve exigir {um token/uma senha}.
+Devolva o código {400/403/422} quando faltar algum campo.
+Limite a {60/100/500} chamadas por minuto.
+Guarde a resposta em memória por {30/45/90} segundos.
+Escreva a resposta em {JSON/XML}.
+Não mostre detalhes internos nos erros.
+Atualize a documentação.
+= mensagens
+o relatório ficou pronto, eu mando pra você {hoje/amanhã/na segunda} | O relatório ficou pronto. Enviarei a você {1}. | O relatório ficou pronto. Mando pra você {1}. | O relatório ficou pronto. Eu mando para você {1}.
+a gente precisa trocar o horário da aula pras {14/16/19} horas | Precisamos alterar o horário da aula para as {1} horas. | A gente precisa trocar o horário da aula pras {1} horas. | A gente precisa trocar o horário da aula para as {1} horas.
+você consegue me mandar o endereço {da clínica/do escritório/da oficina} | Você poderia me enviar o endereço {1}? | Consegue me mandar o endereço {1}? | Você consegue me mandar o endereço {1}?
+eu não vou poder ir no {sábado/domingo/feriado} porque vou viajar | Não poderei comparecer no {1}, pois vou viajar. | Não vou poder ir no {1} porque vou viajar. | Eu não vou poder ir no {1} porque vou viajar.
+o conserto do {fogão/notebook/telhado} ficou em {350/480/900} reais | O conserto do {1} ficou em {2} reais. | O conserto do {1} ficou em {2} reais. | O conserto do {1} ficou em {2} reais.
+o {Pedro/Marcos/Otávio} pediu pra você ligar pra ele até as {11/17/18} horas | O {1} pediu que você ligue para ele até as {2} horas. | O {1} pediu pra você ligar pra ele até as {2} horas. | O {1} pediu para você ligar para ele até as {2} horas.
+eu queria saber se vocês entregam em {Osasco/Niterói/Betim} | Gostaria de saber se vocês entregam em {1}. | Queria saber se vocês entregam em {1}. | Eu queria saber se vocês entregam em {1}.
+a entrega chegou, mas faltaram {2/3/4} {caixas/cadeiras/peças} | A entrega chegou, mas faltaram {1} {2}. | A entrega chegou, mas faltaram {1} {2}. | A entrega chegou, mas faltaram {1} {2}.
+quanto custa o plano {familiar/anual/básico} | Qual é o valor do plano {1}? | Quanto custa o plano {1}? | Quanto custa o plano {1}?
+desculpa a demora, eu estava {no médico/em reunião/sem sinal} | Peço desculpas pela demora, eu estava {1}. | Desculpa a demora, eu tava {1}. | Desculpe a demora, eu estava {1}.
+a prova é na {segunda/quarta/sexta} e cai o capítulo {3/5/8} | A prova será na {1} e abordará o capítulo {2}. | A prova é na {1} e cai o capítulo {2}. | A prova é na {1} e cai o capítulo {2}.
+o {ar da sala/portão da garagem/chuveiro} quebrou de novo | O {1} quebrou novamente. | O {1} quebrou de novo. | O {1} quebrou de novo.
+a Helena não concorda com o preço, mas gostou do {prazo/material/modelo} | A Helena não concorda com o preço, mas gostou do {1}. | A Helena não concorda com o preço, mas gostou do {1}. | A Helena não concorda com o preço, mas gostou do {1}.
+eu prefiro o {azul/preto/cinza}, não o que veio na foto | Prefiro o {1}, não o que veio na foto. | Prefiro o {1}, não o que veio na foto. | Eu prefiro o {1}, não o que veio na foto.
+me avisa quando você chegar {na rodoviária/no aeroporto/em casa} | Por favor, avise-me quando você chegar {1}. | Me avisa quando chegar {1}. | Me avise quando você chegar {1}.
+o curso custa {90/150/240} reais por mês e dura {4/6/8} meses | O curso custa {1} reais por mês e dura {2} meses. | O curso custa {1} reais por mês e dura {2} meses. | O curso custa {1} reais por mês e dura {2} meses.
+a gente ainda não decidiu quem vai {dirigir/apresentar/assinar} | Ainda não decidimos quem vai {1}. | A gente ainda não decidiu quem vai {1}. | A gente ainda não decidiu quem vai {1}.
+parabéns pelo {bebê/diploma/apartamento} novo, eu fiquei muito contente | Parabéns pelo {1} novo. Fiquei muito contente. | Parabéns pelo {1} novo! Fiquei muito contente. | Parabéns pelo {1} novo. Eu fiquei muito contente.
+os documentos estão com {a Sílvia/o Renato/o porteiro}, pode buscar depois das {9/13/15} horas | Os documentos estão com {1}. Você pode buscá-los depois das {2} horas. | Os documentos tão com {1}, pode buscar depois das {2} horas. | Os documentos estão com {1}. Pode buscar depois das {2} horas.
+será que dá pra adiar a visita pra {maio/julho/dezembro} | Seria possível adiar a visita para {1}? | Será que dá pra adiar a visita pra {1}? | Será que dá para adiar a visita para {1}?
+faltam {5/12/20} minutos pra eu sair {do trabalho/da escola} | Faltam {1} minutos para eu sair {2}. | Faltam {1} minutos pra eu sair {2}. | Faltam {1} minutos para eu sair {2}.
+eu já paguei {a luz/o condomínio/o seguro}, só falta {a água/o gás/o imposto} | Já paguei {1}. Falta apenas {2}. | Já paguei {1}, só falta {2}. | Eu já paguei {1}. Só falta {2}.
+primeiro a gente mede {a sala/o quintal/a janela}, depois compra o material | Primeiro medimos {1}, depois compramos o material. | Primeiro a gente mede {1}, depois compra o material. | Primeiro a gente mede {1}, depois compra o material.
+o médico mandou tomar o remédio {2/3/4} vezes por dia, sem {café/álcool/leite} | O médico recomendou tomar o remédio {1} vezes por dia, sem {2}. | O médico mandou tomar o remédio {1} vezes por dia, sem {2}. | O médico mandou tomar o remédio {1} vezes por dia, sem {2}.

@@ -558,9 +558,9 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] Gera uma pasta que roda no notebook sem instalar nada
+- [x] Gera uma pasta que roda no notebook sem instalar nada
 - [ ] Resultado do notebook registrado antes de T28
-- [ ] Gate quick passa, sem reduzir o total de testes
+- [x] Gate quick passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: quick
