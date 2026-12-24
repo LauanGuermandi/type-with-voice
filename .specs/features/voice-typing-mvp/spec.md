@@ -271,7 +271,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | SETUP-03 | P1: Instalar em um idioma | Design | Pending |
 | SETUP-04 | P1: Instalar em um idioma | Design | Implementing |
 | SETUP-05 | P1: Instalar em um idioma | Design | Implementing |
-| SETUP-06 | P1: Instalar em um idioma | Design | Pending |
+| SETUP-06 | P1: Instalar em um idioma | Design | Implementing |
 | DICT-01 | P1: Ditar em qualquer app | Design | Pending |
 | DICT-02 | P1: Ditar em qualquer app | Design | Pending |
 | DICT-03 | P1: Ditar em qualquer app | Design | Pending |
