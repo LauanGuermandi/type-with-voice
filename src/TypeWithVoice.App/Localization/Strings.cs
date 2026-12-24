@@ -115,6 +115,21 @@ public sealed class Strings
     public string LanguageTitle => In("Idioma", "Language");
     public string ChangeLanguage => In("Trocar idioma", "Change language");
 
+    // Achievements
+    public string Achievements => In("Conquistas", "Achievements");
+    public string AchievementsHelp => In(
+        "A imagem tem só estes números. Nada do que você ditou aparece nela.",
+        "The picture has only these numbers. Nothing that you dictated appears in it.");
+    public string AchievementsEmpty => In("Seu cartão começa no primeiro ditado", "Your card starts with your first dictation");
+    public string TimeSaved => In("a menos digitando", "less spent typing");
+    public string NoAudioSent => In("0 áudios enviados", "0 audio files sent");
+    public string ToAnyServer => In("minha voz não saiu do PC", "my voice never left my PC");
+    public string SaveImage => In("Salvar imagem", "Save image");
+    public string CopyImage => In("Copiar imagem", "Copy image");
+    public string ImageSaved => In("Imagem salva", "Image saved");
+    public string ImageCopied => In("Imagem copiada", "Image copied");
+    public string ImageFailed => In("Não deu certo. Tente de novo ou escolha outra pasta.", "It did not work. Try again or choose another folder.");
+
     // Tray
     public string Quit => In("Sair", "Quit");
     public string DownloadSize(long bytes) => In($"Download de {Gigabytes(bytes)}", $"{Gigabytes(bytes)} download");
@@ -124,6 +139,21 @@ public sealed class Strings
     public string NotEnoughSpace(long required) => In(
         $"Falta espaço no disco. Libere pelo menos {Gigabytes(required)} e tente de novo.",
         $"Not enough disk space. Free up at least {Gigabytes(required)} and try again.");
+
+    public string AchievementsEmptyHelp(string shortcut) => In(
+        $"Clique em um campo de texto, aperte {shortcut} e fale. Aperte de novo para terminar.",
+        $"Click a text field, press {shortcut} and speak. Press it again to finish.");
+
+    public string WordsDictated(long words) => words == 1 ? In("palavra ditada", "word dictated") : In("palavras ditadas", "words dictated");
+
+    public string Number(long number) => number.ToString("N0", Culture);
+
+    public string Duration(TimeSpan time) => time switch
+    {
+        { TotalMinutes: < 1 } => $"{time.Seconds} s",
+        { TotalHours: < 1 } => $"{time.Minutes} min",
+        _ => $"{Number((long)time.TotalHours)} h {time.Minutes} min",
+    };
 
     public string RemoveNamed(string name) => In($"Remover {name}", $"Remove {name}");
 
@@ -135,12 +165,14 @@ public sealed class Strings
         _ => In("Esse termo já está na lista.", "This term is already in the list."),
     };
 
+    private System.Globalization.CultureInfo Culture =>
+        System.Globalization.CultureInfo.GetCultureInfo(_portuguese ? "pt-BR" : "en-US");
+
     private string In(string portuguese, string english) => _portuguese ? portuguese : english;
 
     /// <summary>Rounded up, so the space asked for is never too small.</summary>
     private string Gigabytes(long bytes)
     {
-        var culture = System.Globalization.CultureInfo.GetCultureInfo(_portuguese ? "pt-BR" : "en-US");
-        return (Math.Ceiling(bytes / 1e8) / 10).ToString("0.0", culture) + " GB";
+        return (Math.Ceiling(bytes / 1e8) / 10).ToString("0.0", Culture) + " GB";
     }
 }

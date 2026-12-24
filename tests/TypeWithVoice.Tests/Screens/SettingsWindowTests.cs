@@ -8,6 +8,7 @@ using TypeWithVoice.App.Views;
 using TypeWithVoice.Core.Cloud;
 using TypeWithVoice.Core.Models;
 using TypeWithVoice.Core.Settings;
+using TypeWithVoice.Core.Stats;
 using TypeWithVoice.Core.Terms;
 using Xunit;
 
@@ -18,6 +19,7 @@ public sealed class SettingsWindowTests : IDisposable
     private readonly string _folder = Directory.CreateTempSubdirectory("twv-settings-").FullName;
     private readonly SettingsStore _store;
     private readonly TermDictionary _terms;
+    private readonly UsageStats _stats;
     private SettingsWindow _window;
     private Screen _screen;
     private bool _shortcutIsFree = true;
@@ -27,6 +29,7 @@ public sealed class SettingsWindowTests : IDisposable
         _store = new SettingsStore(Path.Combine(_folder, "settings.json"));
         _store.Save(new AppSettings { Language = "pt-BR" });
         _terms = new TermDictionary(Path.Combine(_folder, "terms.json"));
+        _stats = new UsageStats(Path.Combine(_folder, "stats.json"));
         _window = OpenWindow();
         _screen = new Screen(_window);
     }
@@ -34,7 +37,8 @@ public sealed class SettingsWindowTests : IDisposable
     private SettingsWindow OpenWindow() => Ui.Run(() =>
         {
             var window = new SettingsWindow(new SettingsParts(
-                _store, _terms, new ApiKeyStore(Path.Combine(_folder, "key.bin")), () => ["Microfone do notebook", "Fone USB"], () => ["notepad", "code"],
+                _store, _terms, new ApiKeyStore(Path.Combine(_folder, "key.bin")),
+                _stats, () => ["Microfone do notebook", "Fone USB"], () => ["notepad", "code"],
                 _ => Task.FromResult(_shortcutIsFree),
                 (language, _, _) =>
                 {
@@ -59,6 +63,7 @@ public sealed class SettingsWindowTests : IDisposable
     public void Every_control_is_reachable(string language)
     {
         Assert.Null(_terms.Add(new string('W', TermDictionary.MaxLength), "uma variante bem comprida que ocupa muito espaço na linha"));
+        _stats.Add("uma fala", TimeSpan.Zero);
         for (var i = 0; i < 30; i++)
         {
             Assert.Null(_terms.Add($"Termo {i}", "variante"));
@@ -225,6 +230,22 @@ public sealed class SettingsWindowTests : IDisposable
 
         Ui.Run(() => microphones.SelectedItem = "Padrão do Windows");
         Assert.Null(_store.Load().MicrophoneId);
+    }
+
+    [Fact(DisplayName = "CARD-01 CARD-06 the achievements section invites to dictate, and shows the card after a dictation")]
+    public void Shows_achievements()
+    {
+        Open("AchievementsSection");
+        Assert.Contains(_screen.Texts, t => t.Contains("aperte Ctrl + Alt + Espaço e fale", StringComparison.Ordinal));
+        Assert.DoesNotContain("palavras ditadas", _screen.Texts);
+
+        Open("TermsSection");
+        _stats.Add("Até amanhã", TimeSpan.FromSeconds(1));
+        Open("AchievementsSection");
+
+        Assert.Contains("palavras ditadas", _screen.Texts);
+        Assert.DoesNotContain(_screen.Texts, t => t.Contains("aperte Ctrl", StringComparison.Ordinal));
+        _screen.Picture("settings-achievements");
     }
 
     [Fact(DisplayName = "SETUP-06 changing the language in the settings changes the whole window")]

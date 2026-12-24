@@ -7,6 +7,7 @@ using TypeWithVoice.App.Localization;
 using TypeWithVoice.Core.Cloud;
 using TypeWithVoice.Core.Models;
 using TypeWithVoice.Core.Settings;
+using TypeWithVoice.Core.Stats;
 using TypeWithVoice.Core.Terms;
 using TypeWithVoice.Core.Tones;
 
@@ -17,6 +18,7 @@ public sealed record SettingsParts(
     SettingsStore Store,
     TermDictionary Terms,
     ApiKeyStore Keys,
+    UsageStats Stats,
     Func<IReadOnlyList<string>> Microphones,
     Func<IReadOnlyList<string>> OpenPrograms,
     Func<Hotkey, Task<bool>> TrySetHotkey,
@@ -36,6 +38,7 @@ public partial class SettingsWindow : Window
         var language = parts.Store.Load().Language ?? ModelCatalog.Portuguese;
         _strings = Strings.For(language);
         InitializeComponent();
+        Achievements.Prepare(parts.Stats);
         OpenRouter.Prepare(parts.Store, parts.Keys);
         Languages.Prepare(language, language, parts.SwitchLanguage, parts.BytesOf, strings => strings.ChangeLanguage);
         Languages.Switched += ShowTexts;
@@ -54,6 +57,7 @@ public partial class SettingsWindow : Window
         DataContext = _strings;
         Languages.ShowTexts(_strings);
         OpenRouter.Fill(_strings);
+        Achievements.Fill(_strings, _parts.Store.Load().Hotkey);
         ShortcutResult.Text = "";
         TermProblem.Visibility = Visibility.Collapsed;
         Fill();
@@ -125,6 +129,7 @@ public partial class SettingsWindow : Window
         {
             Change(s => s with { Hotkey = hotkey });
             ShortcutBox.Text = HotkeyText.Of(hotkey, _strings.Language);
+            Achievements.Fill(_strings, hotkey);
         }
 
         ShortcutResult.Text = accepted ? _strings.ShortcutSaved : _strings.ShortcutInUse;
