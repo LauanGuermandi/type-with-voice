@@ -596,8 +596,8 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] Sem espaço, para com mensagem e não baixa nada
-- [ ] Gate full passa, sem reduzir o total de testes
+- [x] Sem espaço, para com mensagem e não baixa nada
+- [x] Gate full passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: full

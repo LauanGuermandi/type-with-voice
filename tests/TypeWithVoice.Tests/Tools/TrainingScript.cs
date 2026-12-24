@@ -8,10 +8,18 @@ internal static class TrainingScript
 {
     public static readonly string Folder = Path.Combine(Root(), "tools", "training");
 
-    public static async Task<(int ExitCode, string Output)> RunAsync(
-        string script, IEnumerable<string> arguments, Dictionary<string, string>? environment = null)
+    public static Task<(int ExitCode, string Output)> RunAsync(
+        string script, IEnumerable<string> arguments, Dictionary<string, string>? environment = null) =>
+        PythonAsync([Path.Combine(Folder, script), .. arguments], environment);
+
+    /// <summary>Runs one line of Python that can import the scripts.</summary>
+    public static Task<(int ExitCode, string Output)> EvaluateAsync(string code) =>
+        PythonAsync(["-c", code], new() { ["PYTHONPATH"] = Folder });
+
+    private static async Task<(int ExitCode, string Output)> PythonAsync(
+        IEnumerable<string> arguments, Dictionary<string, string>? environment)
     {
-        var start = new ProcessStartInfo("python", ["-B", Path.Combine(Folder, script), .. arguments])
+        var start = new ProcessStartInfo("python", ["-B", .. arguments])
         {
             RedirectStandardOutput = true,
             RedirectStandardError = true,
