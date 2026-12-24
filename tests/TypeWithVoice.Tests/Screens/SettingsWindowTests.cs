@@ -103,6 +103,56 @@ public sealed class SettingsWindowTests : IDisposable
         Assert.InRange(seen, 60, 500);
     }
 
+    [Theory(DisplayName = "BRAND-04 every text of every section is readable on what is behind it, in both themes")]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Every_text_is_readable(bool dark)
+    {
+        Assert.Null(_terms.Add("PostgreSQL", "pósgres"));
+        _stats.Add("uma fala", TimeSpan.Zero);
+        var seen = Ui.Run(() => Ui.InTheme(dark, () =>
+        {
+            var count = 0;
+            foreach (TabItem section in ((TabControl)_window.FindName("Sections")).Items)
+            {
+                section.IsSelected = true;
+                _window.UpdateLayout();
+                foreach (var text in Ui.All<TextBlock>(_window).Where(t => t is { IsVisible: true, IsEnabled: true, Text.Length: > 0 }))
+                {
+                    if (text.Foreground is SolidColorBrush ink && Behind(text) is { } back)
+                    {
+                        Assert.True(BrandTests.Contrast(ink.Color, back) >= 4.5, $"{section.Name}: {text.Text} {ink.Color} {back}");
+                        count++;
+                    }
+                }
+            }
+
+            return count;
+        }));
+
+        Assert.InRange(seen, 60, 500);
+    }
+
+    /// <summary>Null inside the achievements card, which is painted with gradients.</summary>
+    private static Color? Behind(DependencyObject element)
+    {
+        for (var at = VisualTreeHelper.GetParent(element); at is not null; at = VisualTreeHelper.GetParent(at))
+        {
+            var brush = at switch { Border b => b.Background, Panel p => p.Background, Control c => c.Background, _ => null };
+            if (at is AchievementCard)
+            {
+                return null;
+            }
+
+            if (brush is SolidColorBrush { Color.A: 255 } solid)
+            {
+                return solid.Color;
+            }
+        }
+
+        throw new InvalidOperationException("nothing is painted behind this text");
+    }
+
     [Fact(DisplayName = "TERM-06 an empty dictionary invites the user to add the first term")]
     public void Empty_dictionary_invites()
     {
@@ -252,6 +302,7 @@ public sealed class SettingsWindowTests : IDisposable
     public void Changes_language()
     {
         Open("LanguageSection");
+        Assert.Equal("Português (Brasil)", Ui.Run(() => Ui.All<RadioButton>(_window).Single(r => r.IsChecked == true).Content));
         _screen.Picture("settings-language");
         _screen.Choose("English");
         _screen.Press("Trocar idioma");

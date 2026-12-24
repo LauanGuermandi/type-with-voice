@@ -4,6 +4,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using TypeWithVoice.App.Brand;
 using Xunit;
 
 namespace TypeWithVoice.Tests.Screens;
@@ -52,6 +53,21 @@ public static class Ui
         return picture;
     }
 
+    /// <summary>Must run inside <see cref="Run(Action)"/>, so no other test sees the theme change.</summary>
+    public static T InTheme<T>(bool dark, Func<T> action)
+    {
+        var before = Theme.IsDark;
+        Theme.Apply(Application.Current.Resources, dark);
+        try
+        {
+            return action();
+        }
+        finally
+        {
+            Theme.Apply(Application.Current.Resources, before);
+        }
+    }
+
     private static Dispatcher Start()
     {
         var ready = new TaskCompletionSource<Dispatcher>();
@@ -63,6 +79,7 @@ public static class Ui
             {
                 Source = new Uri("pack://application:,,,/TypeWithVoice;component/Brand/Brand.xaml"),
             });
+            Theme.Apply(app.Resources, Environment.GetEnvironmentVariable("TWV_DARK") == "1");
             ready.SetResult(Dispatcher.CurrentDispatcher);
             Dispatcher.Run();
         })

@@ -2,11 +2,11 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>
-        <TextBlock x:Name="Question" Style="{StaticResource Brand.Label}" FontSize="16" Text="{Binding ChooseLanguage}" />
+        <TextBlock x:Name="Question" Style="{StaticResource Brand.Label}" Text="{Binding ChooseLanguage}" />
         <UniformGrid Columns="2" Margin="-5,4,-5,0">
-            <RadioButton x:Name="Portuguese" Style="{StaticResource Brand.Choice}" Margin="5,0" GroupName="Language"
+            <RadioButton x:Name="Portuguese" Style="{StaticResource Brand.Choice}" Margin="5,0"
                          Content="Português (Brasil)" Checked="OnChosen" />
-            <RadioButton x:Name="English" Style="{StaticResource Brand.Choice}" Margin="5,0" GroupName="Language"
+            <RadioButton x:Name="English" Style="{StaticResource Brand.Choice}" Margin="5,0"
                          Content="English" Checked="OnChosen" />
         </UniformGrid>
         <TextBlock Style="{StaticResource Brand.Help}" Margin="0,10,0,0" Text="{Binding LanguageHelp}" />

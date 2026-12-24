@@ -650,9 +650,9 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36 → T37
 
 **Done when**:
 
-- [ ] Cada tela fotografada e olhada nos dois temas
-- [ ] Texto de cada seção legível sobre o fundo real, nos dois temas
-- [ ] Gate full passa, sem reduzir o total de testes
+- [x] Cada tela fotografada e olhada nos dois temas
+- [x] Texto de cada seção legível sobre o fundo real, nos dois temas
+- [x] Gate full passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: full

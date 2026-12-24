@@ -5,17 +5,17 @@
         Style="{StaticResource Brand.Window}"
         Title="{StaticResource Brand.Name}"
         Width="860" Height="640" MinWidth="640" MinHeight="420" WindowStartupLocation="CenterScreen">
-    <TabControl x:Name="Sections" TabStripPlacement="Left" Background="Transparent" BorderThickness="0">
+    <TabControl x:Name="Sections" TabStripPlacement="Left" Foreground="{DynamicResource Brand.Ink}" Background="Transparent" BorderThickness="0">
         <TabControl.Template>
             <ControlTemplate TargetType="TabControl">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="210" />
+                        <ColumnDefinition Width="216" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Border BorderBrush="{StaticResource Brand.Line}" BorderThickness="0,0,1,0">
-                        <DockPanel Margin="16,24">
-                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,0,22">
+                    <Border Background="{DynamicResource Brand.Sidebar}">
+                        <DockPanel Margin="12,20">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,0,0,20">
                                 <Image Source="{StaticResource Brand.Logo}" Width="28" Height="28" />
                                 <TextBlock Text="{StaticResource Brand.Name}" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" />
                             </StackPanel>
@@ -25,81 +25,98 @@
                         </DockPanel>
                     </Border>
                     <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Focusable="False">
-                        <ContentPresenter ContentSource="SelectedContent" Margin="36,28" />
+                        <ContentPresenter ContentSource="SelectedContent" Margin="40,32" />
                     </ScrollViewer>
                 </Grid>
             </ControlTemplate>
         </TabControl.Template>
 
-        <TabItem x:Name="DictationSection" Style="{StaticResource Brand.Section}" Header="{Binding Dictation}">
+        <TabItem x:Name="DictationSection" Tag="{StaticResource Icon.Dictation}" Style="{StaticResource Brand.Section}" Header="{Binding Dictation}">
             <StackPanel>
                 <TextBlock Style="{StaticResource Brand.Title}" Text="{Binding Dictation}" Margin="0,0,0,20" />
-                <TextBlock x:Name="ShortcutLabel" Style="{StaticResource Brand.Label}" Text="{Binding Shortcut}" />
-                <TextBox x:Name="ShortcutBox" Width="280" HorizontalAlignment="Left" IsReadOnly="True" IsUndoEnabled="False"
-                         AutomationProperties.LabeledBy="{Binding ElementName=ShortcutLabel}" PreviewKeyDown="OnShortcutKey" />
-                <TextBlock Style="{StaticResource Brand.Help}" Margin="0,6,0,0" Text="{Binding ShortcutHelp}" />
-                <TextBlock x:Name="ShortcutResult" Margin="0,6,0,0" AutomationProperties.LiveSetting="Assertive" />
-                <TextBlock x:Name="MicrophoneLabel" Style="{StaticResource Brand.Label}" Margin="0,24,0,6" Text="{Binding Microphone}" />
-                <ComboBox x:Name="Microphones" SelectionChanged="OnMicrophone"
-                          AutomationProperties.LabeledBy="{Binding ElementName=MicrophoneLabel}" />
+                <Border Style="{StaticResource Brand.Group}">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBox x:Name="ShortcutBox" DockPanel.Dock="Right" Style="{StaticResource Brand.Keys}" Margin="12,0,0,0"
+                                     AutomationProperties.LabeledBy="{Binding ElementName=ShortcutLabel}" PreviewKeyDown="OnShortcutKey" />
+                            <TextBlock x:Name="ShortcutLabel" VerticalAlignment="Center" Text="{Binding Shortcut}" />
+                        </DockPanel>
+                        <Border Style="{StaticResource Brand.Divider}" />
+                        <DockPanel>
+                            <ComboBox x:Name="Microphones" DockPanel.Dock="Right" MaxWidth="300" Margin="12,0,0,0" SelectionChanged="OnMicrophone"
+                                      AutomationProperties.LabeledBy="{Binding ElementName=MicrophoneLabel}" />
+                            <TextBlock x:Name="MicrophoneLabel" VerticalAlignment="Center" Text="{Binding Microphone}" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+                <TextBlock Style="{StaticResource Brand.Help}" Margin="0,10,0,0" Text="{Binding ShortcutHelp}" />
+                <TextBlock x:Name="ShortcutResult" Margin="0,8,0,0" AutomationProperties.LiveSetting="Assertive" />
             </StackPanel>
         </TabItem>
 
-        <TabItem x:Name="TonesSection" Style="{StaticResource Brand.Section}" Header="{Binding Tones}">
+        <TabItem x:Name="TonesSection" Tag="{StaticResource Icon.Tones}" Style="{StaticResource Brand.Section}" Header="{Binding Tones}">
             <StackPanel>
                 <TextBlock Style="{StaticResource Brand.Title}" Text="{Binding Tones}" />
                 <TextBlock Style="{StaticResource Brand.Help}" Margin="0,6,0,20" Text="{Binding TonesHelp}" />
                 <TextBlock Style="{StaticResource Brand.Label}" Text="{Binding TonesByApp}" />
-                <StackPanel x:Name="AppTones" />
-                <TextBlock x:Name="AddProgramLabel" Style="{StaticResource Brand.Label}" Margin="0,16,0,6" Text="{Binding AddProgram}" />
+                <Border Style="{StaticResource Brand.Group}">
+                    <StackPanel x:Name="AppTones" />
+                </Border>
+                <TextBlock x:Name="AddProgramLabel" Style="{StaticResource Brand.Label}" Margin="0,22,0,8" Text="{Binding AddProgram}" />
                 <WrapPanel>
                     <ComboBox x:Name="OpenPrograms" Margin="0,0,10,8" DropDownOpened="OnListPrograms"
                               AutomationProperties.LabeledBy="{Binding ElementName=AddProgramLabel}" />
                     <Button x:Name="AddProgramButton" Margin="0,0,0,8" Content="{Binding Add}" Click="OnAddProgram" />
                 </WrapPanel>
-                <TextBlock x:Name="DefaultToneLabel" Style="{StaticResource Brand.Label}" Margin="0,16,0,6" Text="{Binding DefaultTone}" />
+                <TextBlock x:Name="DefaultToneLabel" Style="{StaticResource Brand.Label}" Margin="0,14,0,8" Text="{Binding DefaultTone}" />
                 <ComboBox x:Name="DefaultTone" SelectionChanged="OnDefaultTone"
                           AutomationProperties.LabeledBy="{Binding ElementName=DefaultToneLabel}" />
             </StackPanel>
         </TabItem>
 
-        <TabItem x:Name="TermsSection" Style="{StaticResource Brand.Section}" Header="{Binding Terms}">
+        <TabItem x:Name="TermsSection" Tag="{StaticResource Icon.Terms}" Style="{StaticResource Brand.Section}" Header="{Binding Terms}">
             <StackPanel>
                 <TextBlock Style="{StaticResource Brand.Title}" Text="{Binding Terms}" />
                 <TextBlock Style="{StaticResource Brand.Help}" Margin="0,6,0,20" Text="{Binding TermsHelp}" />
-                <Border x:Name="TermsInvitation" Background="{StaticResource Brand.AccentSoft}" CornerRadius="9" Padding="20,16" Margin="0,0,0,20">
+                <Border x:Name="TermsInvitation" Style="{StaticResource Brand.Invitation}" Margin="0,0,0,20">
                     <StackPanel>
                         <TextBlock FontWeight="SemiBold" FontSize="16" Text="{Binding TermsEmpty}" />
                         <TextBlock Margin="0,4,0,0" Text="{Binding TermsEmptyHelp}" />
                     </StackPanel>
                 </Border>
+                <Border Style="{StaticResource Brand.Group}" Padding="20,16" Margin="0,0,0,20">
+                    <StackPanel>
                 <TextBlock x:Name="TermLabel" Style="{StaticResource Brand.Label}" Text="{Binding TermText}" />
                 <TextBox x:Name="TermBox" KeyDown="OnTermKey" AutomationProperties.LabeledBy="{Binding ElementName=TermLabel}" />
                 <TextBlock x:Name="VariantsLabel" Style="{StaticResource Brand.Label}" Margin="0,12,0,6" Text="{Binding TermVariants}" />
                 <TextBox x:Name="VariantsBox" KeyDown="OnTermKey" AutomationProperties.LabeledBy="{Binding ElementName=VariantsLabel}" />
                 <TextBlock x:Name="TermProblem" Style="{StaticResource Brand.Error}" Margin="0,8,0,0" Visibility="Collapsed"
                            AutomationProperties.LiveSetting="Assertive" />
-                <Button x:Name="AddTermButton" Style="{StaticResource Brand.Primary}" HorizontalAlignment="Left" Margin="0,14,0,22"
+                <Button x:Name="AddTermButton" Style="{StaticResource Brand.Primary}" HorizontalAlignment="Left" Margin="0,16,0,0"
                         Content="{Binding Add}" Click="OnAddTerm" />
-                <StackPanel x:Name="TermList" />
+                    </StackPanel>
+                </Border>
+                <Border x:Name="TermListGroup" Style="{StaticResource Brand.Group}">
+                    <StackPanel x:Name="TermList" />
+                </Border>
             </StackPanel>
         </TabItem>
 
-        <TabItem x:Name="AchievementsSection" Style="{StaticResource Brand.Section}" Header="{Binding Achievements}">
+        <TabItem x:Name="AchievementsSection" Tag="{StaticResource Icon.Achievements}" Style="{StaticResource Brand.Section}" Header="{Binding Achievements}">
             <StackPanel>
-                <TextBlock Style="{StaticResource Brand.Title}" Text="{Binding Achievements}" Margin="0,0,0,20" />
+                <TextBlock Style="{StaticResource Brand.Title}" Text="{Binding Achievements}" Margin="0,0,0,6" />
                 <views:AchievementsView x:Name="Achievements" />
             </StackPanel>
         </TabItem>
 
-        <TabItem x:Name="OpenRouterSection" Style="{StaticResource Brand.Section}" Header="{Binding OpenRouterTitle}">
+        <TabItem x:Name="OpenRouterSection" Tag="{StaticResource Icon.Cloud}" Style="{StaticResource Brand.Section}" Header="{Binding OpenRouterTitle}">
             <StackPanel>
                 <TextBlock Style="{StaticResource Brand.Title}" Text="{Binding OpenRouterTitle}" Margin="0,0,0,6" />
                 <views:OpenRouterPanel x:Name="OpenRouter" />
             </StackPanel>
         </TabItem>
 
-        <TabItem x:Name="LanguageSection" Style="{StaticResource Brand.Section}" Header="{Binding LanguageTitle}">
+        <TabItem x:Name="LanguageSection" Tag="{StaticResource Icon.Language}" Style="{StaticResource Brand.Section}" Header="{Binding LanguageTitle}">
             <StackPanel>
                 <TextBlock Style="{StaticResource Brand.Title}" Text="{Binding LanguageTitle}" Margin="0,0,0,20" />
                 <views:LanguagePanel x:Name="Languages" />

@@ -13,7 +13,18 @@ public partial class AchievementCard : UserControl
 {
     public const int Side = 1080;
 
-    public AchievementCard() => InitializeComponent();
+    private const int TicketWidth = 760;
+    private const int TicketHeight = 640;
+    private static readonly Geometry Ticket = DrawTicket();
+    private static readonly Geometry Engraving = DrawEngraving();
+
+    public AchievementCard()
+    {
+        InitializeComponent();
+        Edge.Data = Face.Data = Border.Data = Ticket;
+        Waves.Data = Engraving;
+        Waves.Clip = Ticket;
+    }
 
     public void Fill(UsageTotals totals, Strings strings)
     {
@@ -23,7 +34,6 @@ public partial class AchievementCard : UserControl
         TimeSavedLabel.Text = strings.TimeSaved;
         AudioSent.Text = strings.NoAudioSent;
         AudioSentLabel.Text = strings.ToAnyServer;
-        Slogan.Text = strings.Slogan;
     }
 
     public static BitmapSource Draw(UsageTotals totals, Strings strings)
@@ -45,5 +55,57 @@ public partial class AchievementCard : UserControl
         encoder.Frames.Add(BitmapFrame.Create(picture));
         using var file = File.Create(path);
         encoder.Save(file);
+    }
+
+    /// <summary>Round corners at the top, and at the bottom the half holes that are left when a ticket is torn.</summary>
+    private static Geometry DrawTicket()
+    {
+        const int Corner = 40, Holes = 20, Radius = 12, Side = 20;
+        const double Step = (TicketWidth - 2.0 * Side) / Holes;
+        var ticket = new StreamGeometry();
+        using (var pen = ticket.Open())
+        {
+            pen.BeginFigure(new Point(0, Corner), isFilled: true, isClosed: true);
+            Arc(new Point(Corner, 0), Corner, SweepDirection.Clockwise);
+            pen.LineTo(new Point(TicketWidth - Corner, 0), true, false);
+            Arc(new Point(TicketWidth, Corner), Corner, SweepDirection.Clockwise);
+            pen.LineTo(new Point(TicketWidth, TicketHeight), true, false);
+            for (var center = TicketWidth - Side - Step / 2; center > Side; center -= Step)
+            {
+                pen.LineTo(new Point(center + Radius, TicketHeight), true, false);
+                Arc(new Point(center - Radius, TicketHeight), Radius, SweepDirection.Counterclockwise);
+            }
+
+            pen.LineTo(new Point(0, TicketHeight), true, false);
+
+            void Arc(Point end, double radius, SweepDirection turn) =>
+                pen.ArcTo(end, new Size(radius, radius), 0, false, turn, true, false);
+        }
+
+        ticket.Freeze();
+        return ticket;
+    }
+
+    /// <summary>Fine lines, like the ones of security paper. They are the same for everyone and say nothing about the voice.</summary>
+    private static Geometry DrawEngraving()
+    {
+        var lines = new StreamGeometry();
+        using (var pen = lines.Open())
+        {
+            for (var line = 0; line < 16; line++)
+            {
+                pen.BeginFigure(At(0, line), isFilled: false, isClosed: false);
+                pen.PolyLineTo([.. Enumerable.Range(1, TicketWidth / 10).Select(i => At(i * 10, line))], true, true);
+            }
+        }
+
+        lines.Freeze();
+        return lines;
+
+        static Point At(double x, int line)
+        {
+            var swell = Math.Exp(-Math.Pow((x - TicketWidth * 0.72) / 230, 2));
+            return new Point(x, 250 + (line - 7.5) * (5 + 9 * swell) + Math.Sin(x / 46 + line * 0.16) * 70 * swell);
+        }
     }
 }

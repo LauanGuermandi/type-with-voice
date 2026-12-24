@@ -78,7 +78,8 @@ public sealed class SetupWindowTests : IDisposable
         _download.SetResult();
 
         await _screen.WaitFor("Tudo pronto para ditar");
-        Assert.Contains("Ctrl + Alt + Espaço", _screen.Texts);
+        Assert.Equal("Ctrl + Alt + Espaço", Ui.Run(() => ((TextBox)_window.FindName("Shortcut")).Text));
+        Assert.Equal(["Ctrl", "Alt", "Espaço"], _screen.Texts.Where(t => t is "Ctrl" or "Alt" or "Espaço"));
         Assert.True(Ui.Run(() => _window.Finished));
         _screen.Picture("setup-ready");
     }

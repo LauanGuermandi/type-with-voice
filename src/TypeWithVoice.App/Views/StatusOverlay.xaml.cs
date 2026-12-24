@@ -2,6 +2,8 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Automation.Peers;
 using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using TypeWithVoice.App.Localization;
 using TypeWithVoice.Core.Dictation;
@@ -84,6 +86,11 @@ public partial class StatusOverlay : Window
         var hasText = outcome.Text.Length > 0;
         var toCopy = hasText && !outcome.Inserted;
 
+        if (!toCopy)
+        {
+            Draw(notice.Length == 0 ? "Done" : "Alert");
+        }
+
         Headline.Text = toCopy ? _strings.NotInserted : hasText && notice.Length == 0 ? _strings.TextInserted : notice;
         Fill(Detail, string.Join("\n", new[] { toCopy ? notice : "", missing }.Where(t => t.Length > 0)));
         FinalText.Text = toCopy ? outcome.Text : "";
@@ -99,7 +106,11 @@ public partial class StatusOverlay : Window
     }
 
     /// <summary>Text can go to OpenRouter in any stage, even while the person still speaks, so this has its own line.</summary>
-    public void ShowSending(bool sending) => Show(Sending, sending);
+    public void ShowSending(bool sending)
+    {
+        Show(Sending, sending);
+        Shape();
+    }
 
     /// <summary>Something outside a dictation, such as the app still getting ready.</summary>
     public void ShowMessage(string text)
@@ -125,6 +136,12 @@ public partial class StatusOverlay : Window
         Headline.Text = DictationMessages.Of(stage, tone, _strings.Language);
         Fill(Detail, deletedBefore ? "✓ " + DictationMessages.Of(DictationStage.AudioDeleted, tone, _strings.Language) : "");
         Show(Recording, stage == DictationStage.Listening);
+        Show(Working, stage is DictationStage.Transcribing or DictationStage.Generating);
+        if (IconOf(stage) is { } icon)
+        {
+            Draw(icon, stage == DictationStage.TranscriptionFailed ? "Brand.OnNightDanger" : "Brand.Signal");
+        }
+
         Show(Hint, stage == DictationStage.Listening);
         Show(RetryButton, stage == DictationStage.TranscriptionFailed);
         Show(DiscardButton, stage == DictationStage.TranscriptionFailed);
@@ -137,7 +154,7 @@ public partial class StatusOverlay : Window
         _hiding.Stop();
         FinalText.Text = "";
         foreach (var part in new UIElement[]
-            { Recording, Hint, CloseButton, Detail, FinalTextArea, CopyButton, RetryButton, DiscardButton, CopyOriginalButton })
+            { Recording, Working, Symbol, Hint, CloseButton, Detail, FinalTextArea, CopyButton, RetryButton, DiscardButton, CopyOriginalButton })
         {
             Show(part, false);
         }
@@ -151,8 +168,11 @@ public partial class StatusOverlay : Window
         }
 
         Show(Actions, Actions.Children.Cast<UIElement>().Any(b => b.Visibility == Visibility.Visible));
+        Shape();
+        var appearing = !IsVisible;
         Show();
         Place();
+        Animate(appearing);
         (UIElementAutomationPeer.FromElement(Headline) ?? UIElementAutomationPeer.CreatePeerForElement(Headline))
             ?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
     }
@@ -162,6 +182,7 @@ public partial class StatusOverlay : Window
         _waiting.Clear();
         _readable.Stop();
         Reset();
+        Animate(appearing: false);
         Hide();
     }
 
@@ -169,7 +190,57 @@ public partial class StatusOverlay : Window
     {
         var area = SystemParameters.WorkArea;
         Left = area.Left + (area.Width - ActualWidth) / 2;
-        Top = area.Bottom - ActualHeight - 24;
+        Top = area.Bottom - ActualHeight - 24 + ((FrameworkElement)Content).Margin.Bottom;
+    }
+
+    /// <summary>One line is a pill; more lines are a plate.</summary>
+    private void Shape() => Plate.CornerRadius = new CornerRadius(
+        new UIElement[] { Actions, Detail, Sending }.Any(p => p.Visibility == Visibility.Visible) ? 20 : 26);
+
+    private static string? IconOf(DictationStage stage) => stage switch
+    {
+        DictationStage.DeletingAudio => "Trash",
+        DictationStage.AudioDeleted => "Check",
+        DictationStage.TranscriptionFailed => "Alert",
+        _ => null,
+    };
+
+    private void Draw(string icon, string color = "Brand.Signal")
+    {
+        Symbol.Data = (Geometry)FindResource("Icon." + icon);
+        Symbol.Stroke = (Brush)FindResource(color);
+        Show(Symbol, true);
+    }
+
+    /// <summary>Few frames per second: the processor is busy with the dictation. Still when Windows is set to show no animations.</summary>
+    private void Animate(bool appearing)
+    {
+        var moves = SystemParameters.ClientAreaAnimation;
+        Working.RenderTransform.BeginAnimation(RotateTransform.AngleProperty,
+            moves && Working.Visibility == Visibility.Visible ? Forever(new DoubleAnimation(0, 360, TimeSpan.FromSeconds(1.1))) : null);
+        var bars = Recording.Children.Cast<FrameworkElement>().ToList();
+        for (var i = 0; i < bars.Count; i++)
+        {
+            var scale = new ScaleTransform();
+            bars[i].RenderTransform = scale;
+            if (moves && Recording.Visibility == Visibility.Visible)
+            {
+                scale.BeginAnimation(ScaleTransform.ScaleYProperty, Forever(
+                    new DoubleAnimation(1, 0.45, TimeSpan.FromMilliseconds(420 + 90 * (i * 2 % 5))) { AutoReverse = true }));
+            }
+        }
+
+        if (moves && appearing)
+        {
+            BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(160)) { EasingFunction = new CubicEase() });
+        }
+    }
+
+    private static DoubleAnimation Forever(DoubleAnimation animation)
+    {
+        animation.RepeatBehavior = RepeatBehavior.Forever;
+        Timeline.SetDesiredFrameRate(animation, 20);
+        return animation;
     }
 
     private static void Show(UIElement element, bool visible) =>

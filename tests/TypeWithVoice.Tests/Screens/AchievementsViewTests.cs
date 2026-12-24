@@ -89,7 +89,7 @@ public sealed class AchievementsViewTests : AchievementsTestBase
 
         var strings = Strings.For("pt-BR");
         var card = Ui.Run(() => Ui.All<TextBlock>((AchievementCard)_view.FindName("Card")).Select(t => t.Text).Order().ToList());
-        Assert.Equal(new[] { "7", strings.WordsDictated(7), "8 s", strings.TimeSaved, strings.NoAudioSent, strings.ToAnyServer, strings.Slogan, "Type With Voice" }.Order(), card);
+        Assert.Equal(new[] { "7", strings.WordsDictated(7), "8 s", strings.TimeSaved, strings.NoAudioSent, strings.ToAnyServer, "Type With Voice" }.Order(), card);
         Assert.Equal(["IDAT", "IEND", "IHDR", "gAMA", "pHYs", "sRGB"], Chunks(File.ReadAllBytes(_chosen)).Distinct().Order(StringComparer.Ordinal));
     }
 

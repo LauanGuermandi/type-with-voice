@@ -214,7 +214,7 @@ public sealed class StatusOverlayTests : IDisposable
     private void Press(string name) => Ui.Run(() =>
         Ui.All<Button>(_overlay).Single(b => b.IsVisible && (string)b.Content == name).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent)));
 
-    private void Picture(string name) => Ui.Run(() => Ui.Picture((FrameworkElement)_overlay.Content, name));
+    private void Picture(string name) => Ui.Run(() => Ui.Picture((FrameworkElement)System.Windows.Media.VisualTreeHelper.GetChild(_overlay, 0), name));
 
     private static async Task WaitFor(Func<bool> condition)
     {

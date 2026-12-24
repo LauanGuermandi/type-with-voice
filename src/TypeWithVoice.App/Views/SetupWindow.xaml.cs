@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Windows;
+using TypeWithVoice.App.Brand;
 using TypeWithVoice.App.Localization;
 using TypeWithVoice.Core.Settings;
 
@@ -14,6 +15,7 @@ public partial class SetupWindow : Window
     {
         _hotkey = hotkey;
         InitializeComponent();
+        Theme.DressTitleBar(this);
         Languages.Chosen += ShowTexts;
         Languages.Switched += ShowReady;
         Languages.Prepare(suggestedLanguage, null, switchLanguage, bytesOf, strings => strings.Download);

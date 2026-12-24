@@ -6,17 +6,43 @@
         WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
         ShowActivated="False" ShowInTaskbar="False" Topmost="True" Focusable="False"
         SizeToContent="WidthAndHeight">
-    <Border Background="{StaticResource Brand.Night}" BorderBrush="{StaticResource Brand.NightLine}" BorderThickness="1"
-            CornerRadius="14" Padding="18,14" MinWidth="280" MaxWidth="460">
-        <StackPanel>
-            <DockPanel>
-                <Ellipse x:Name="Recording" DockPanel.Dock="Left" Width="12" Height="12" Margin="0,0,12,0"
-                         Fill="{StaticResource Brand.Signal}" VerticalAlignment="Center" />
+    <Window.Resources>
+        <Style x:Key="Bar" TargetType="Rectangle">
+            <Setter Property="Width" Value="3" />
+            <Setter Property="Margin" Value="0,0,3,0" />
+            <Setter Property="RadiusX" Value="1.5" />
+            <Setter Property="RadiusY" Value="1.5" />
+            <Setter Property="Fill" Value="{StaticResource Brand.Signal}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        </Style>
+    </Window.Resources>
+    <!-- The margin is the room of the shadow. The code that places the window knows its size. -->
+    <Grid Margin="32,24,32,40" MaxWidth="480">
+        <Border x:Name="Plate" Background="{StaticResource Brand.Night}" BorderBrush="{StaticResource Brand.NightLine}" BorderThickness="1"
+                CornerRadius="26" Effect="{StaticResource Brand.NightShadow}" />
+        <StackPanel Margin="22,10">
+            <DockPanel MinHeight="32">
+                <StackPanel x:Name="Recording" DockPanel.Dock="Left" Orientation="Horizontal" Height="22" Margin="0,0,12,0">
+                    <Rectangle Style="{StaticResource Bar}" Height="7" />
+                    <Rectangle Style="{StaticResource Bar}" Height="13" />
+                    <Rectangle Style="{StaticResource Bar}" Height="20" />
+                    <Rectangle Style="{StaticResource Bar}" Height="13" />
+                    <Rectangle Style="{StaticResource Bar}" Height="7" />
+                </StackPanel>
+                <Path x:Name="Working" DockPanel.Dock="Left" Width="18" Height="18" Margin="0,0,12,0" VerticalAlignment="Center"
+                      Data="M0,0 M18,18 M15,4 A7.8,7.8 0 1 0 15,14" Stroke="{StaticResource Brand.Signal}" StrokeThickness="2"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" RenderTransformOrigin="0.5,0.5">
+                    <Path.RenderTransform>
+                        <RotateTransform />
+                    </Path.RenderTransform>
+                </Path>
+                <Path x:Name="Symbol" DockPanel.Dock="Left" Style="{StaticResource Brand.Icon}" Margin="0,0,12,0" />
                 <Button x:Name="CloseButton" DockPanel.Dock="Right" Style="{StaticResource Brand.NightButton}" Focusable="False"
-                        Margin="16,0,0,0" Padding="10,4" Content="{Binding Close}" Click="OnClose" />
+                        Margin="20,0,-8,0" Content="{Binding Close}" Click="OnClose" />
                 <TextBlock x:Name="Hint" DockPanel.Dock="Right" Margin="24,0,0,0" VerticalAlignment="Center"
-                           Foreground="{StaticResource Brand.OnNightMuted}" Text="{Binding EscCancels}" />
-                <TextBlock x:Name="Headline" Foreground="{StaticResource Brand.OnNight}" FontSize="16" FontWeight="SemiBold"
+                           FontSize="14" Foreground="{StaticResource Brand.OnNightMuted}" Text="{Binding EscCancels}" />
+                <TextBlock x:Name="Headline" Foreground="{StaticResource Brand.OnNight}" FontWeight="SemiBold"
                            VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
             </DockPanel>
             <TextBlock x:Name="Detail" Margin="0,6,0,0" Foreground="{StaticResource Brand.OnNightMuted}" />
@@ -26,9 +52,9 @@
                 <TextBlock x:Name="FinalText" Foreground="{StaticResource Brand.OnNight}" />
             </ScrollViewer>
             <WrapPanel x:Name="Actions" Margin="0,12,0,0">
-                <Button x:Name="CopyButton" Style="{StaticResource Brand.Primary}" Focusable="False" Margin="0,0,8,0"
+                <Button x:Name="CopyButton" Style="{StaticResource Brand.NightPrimary}" Focusable="False" Margin="0,0,8,0"
                         Content="{Binding Copy}" Click="OnCopy" />
-                <Button x:Name="RetryButton" Style="{StaticResource Brand.Primary}" Focusable="False" Margin="0,0,8,0"
+                <Button x:Name="RetryButton" Style="{StaticResource Brand.NightPrimary}" Focusable="False" Margin="0,0,8,0"
                         Content="{Binding TryAgain}" Click="OnRetry" />
                 <Button x:Name="DiscardButton" Style="{StaticResource Brand.NightButton}" Focusable="False" Margin="0,0,8,0"
                         Content="{Binding Discard}" Click="OnDiscard" />
@@ -36,5 +62,5 @@
                         Content="{Binding CopyOriginal}" Click="OnCopyOriginal" />
             </WrapPanel>
         </StackPanel>
-    </Border>
+    </Grid>
 </Window>

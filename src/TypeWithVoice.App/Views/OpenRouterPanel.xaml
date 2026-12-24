@@ -4,6 +4,8 @@
     <StackPanel>
         <TextBlock Style="{StaticResource Brand.Help}" Margin="0,0,0,20" Text="{Binding OpenRouterHelp}" />
 
+        <Border Style="{StaticResource Brand.Group}" Padding="20,16">
+            <StackPanel>
         <TextBlock x:Name="KeyLabel" Style="{StaticResource Brand.Label}" Text="{Binding OpenRouterKey}" />
         <PasswordBox x:Name="KeyBox" AutomationProperties.LabeledBy="{Binding ElementName=KeyLabel}" />
         <WrapPanel x:Name="SavedKey" Margin="0,8,0,0">
@@ -14,13 +16,15 @@
         <TextBox x:Name="ModelBox" AutomationProperties.LabeledBy="{Binding ElementName=ModelLabel}" />
         <TextBlock Style="{StaticResource Brand.Help}" Margin="0,6,0,0" Text="{Binding OpenRouterModelHelp}" />
         <Button x:Name="SaveButton" HorizontalAlignment="Left" Margin="0,14,0,0" Content="{Binding Save}" Click="OnSave" />
+            </StackPanel>
+        </Border>
         <TextBlock x:Name="Result" Style="{StaticResource Brand.Help}" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite" />
 
         <TextBlock x:Name="State" Margin="0,16,0,10" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite" />
         <Button x:Name="TurnOnButton" Style="{StaticResource Brand.Primary}" HorizontalAlignment="Left"
                 Content="{Binding TurnOn}" Click="OnTurnOn" />
         <Button x:Name="TurnOffButton" HorizontalAlignment="Left" Content="{Binding TurnOff}" Click="OnTurnOff" />
-        <Border x:Name="Confirmation" Background="{StaticResource Brand.AccentSoft}" CornerRadius="9" Padding="20,16">
+        <Border x:Name="Confirmation" Style="{StaticResource Brand.Invitation}">
             <StackPanel>
                 <TextBlock x:Name="Question" FontWeight="SemiBold" FontSize="16" Text="{Binding OpenRouterQuestion}"
                            AutomationProperties.LiveSetting="Assertive" />

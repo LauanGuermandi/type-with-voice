@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
+using TypeWithVoice.App.Brand;
 using TypeWithVoice.App.Localization;
 using TypeWithVoice.Core.Cloud;
 using TypeWithVoice.Core.Models;
@@ -38,6 +39,7 @@ public partial class SettingsWindow : Window
         var language = parts.Store.Load().Language ?? ModelCatalog.Portuguese;
         _strings = Strings.For(language);
         InitializeComponent();
+        Theme.DressTitleBar(this);
         Achievements.Prepare(parts.Stats);
         OpenRouter.Prepare(parts.Store, parts.Keys);
         Languages.Prepare(language, language, parts.SwitchLanguage, parts.BytesOf, strings => strings.ChangeLanguage);
@@ -178,22 +180,36 @@ public partial class SettingsWindow : Window
 
     private void AddToneRow(string key, string name, Tone tone, bool removable)
     {
-        var row = new DockPanel { Margin = new Thickness(0, 0, 0, 8), LastChildFill = false };
-        var label = new TextBlock { Text = name, Width = 150, VerticalAlignment = VerticalAlignment.Center };
+        var row = new DockPanel { LastChildFill = false };
+        var label = new TextBlock { Text = name, MaxWidth = 170, VerticalAlignment = VerticalAlignment.Center };
         var choice = new ComboBox { MinWidth = 160, ItemsSource = ToneChoices(), SelectedIndex = IndexOf(tone) };
         AutomationProperties.SetName(choice, name);
         choice.SelectionChanged += (_, _) => SaveAppTone(key, ToneNames.Offered[choice.SelectedIndex]);
-        row.Children.Add(label);
-        row.Children.Add(choice);
+        DockPanel.SetDock(choice, Dock.Right);
         if (removable)
         {
-            row.Children.Add(RemoveButton(name, () => Change(s => s with
+            var remove = RemoveButton(name, () => Change(s => s with
             {
                 AppTones = s.AppTones.Where(t => t.Key != key).ToDictionary(),
-            })));
+            }));
+            DockPanel.SetDock(remove, Dock.Right);
+            row.Children.Add(remove);
         }
 
-        AppTones.Children.Add(row);
+        row.Children.Add(choice);
+        row.Children.Add(label);
+        AddRow(AppTones, row);
+    }
+
+    /// <summary>A row of a list, with a line between it and the one before.</summary>
+    private void AddRow(StackPanel list, UIElement row)
+    {
+        if (list.Children.Count > 0)
+        {
+            list.Children.Add(new Border { Style = (Style)FindResource("Brand.Divider") });
+        }
+
+        list.Children.Add(row);
     }
 
     private void SaveAppTone(string key, Tone tone) =>
@@ -229,11 +245,12 @@ public partial class SettingsWindow : Window
 
     private void FillTerms()
     {
+        TermListGroup.Visibility = _parts.Terms.Terms.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         TermsInvitation.Visibility = _parts.Terms.Terms.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         TermList.Children.Clear();
         foreach (var term in _parts.Terms.Terms)
         {
-            var row = new DockPanel { Margin = new Thickness(0, 0, 0, 10) };
+            var row = new DockPanel();
             var remove = RemoveButton(term.Text, () => _parts.Terms.Remove(term.Text));
             DockPanel.SetDock(remove, Dock.Right);
             row.Children.Add(remove);
@@ -245,7 +262,7 @@ public partial class SettingsWindow : Window
             }
 
             row.Children.Add(texts);
-            TermList.Children.Add(row);
+            AddRow(TermList, row);
         }
     }
 

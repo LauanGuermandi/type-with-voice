@@ -5,23 +5,20 @@
         Style="{StaticResource Brand.Window}"
         Title="{StaticResource Brand.Name}"
         Width="700" SizeToContent="Height" MinHeight="440" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen">
-    <StackPanel Margin="44,36">
-        <StackPanel Orientation="Horizontal">
-            <Image Source="{StaticResource Brand.Logo}" Width="36" Height="36" />
-            <TextBlock Text="{StaticResource Brand.Name}" FontWeight="SemiBold" FontSize="16" Margin="12,0,0,0" VerticalAlignment="Center" />
-        </StackPanel>
+    <StackPanel Margin="40,28,40,32">
+        <views:VoiceWave Bar="{DynamicResource Brand.Accent}" CursorBar="{DynamicResource Brand.Cursor}" />
         <StackPanel x:Name="Choosing">
-            <TextBlock Style="{StaticResource Brand.Headline}" Margin="0,28,0,0" Text="{Binding Slogan}" />
-            <TextBlock Margin="0,10,0,30" FontSize="15" Text="{Binding SetupPromise}" />
+            <TextBlock Style="{StaticResource Brand.Headline}" Margin="0,20,0,0" Text="{Binding Slogan}" />
+            <TextBlock Margin="0,8,0,26" Foreground="{DynamicResource Brand.Muted}" Text="{Binding SetupPromise}" />
             <views:LanguagePanel x:Name="Languages" />
         </StackPanel>
         <StackPanel x:Name="Ready" Visibility="Collapsed">
-            <TextBlock Style="{StaticResource Brand.Headline}" Margin="0,28,0,0" Text="{Binding ReadyTitle}" />
-            <Border Background="{StaticResource Brand.AccentSoft}" CornerRadius="9" Padding="20,16" Margin="0,22,0,0" HorizontalAlignment="Left">
-                <TextBlock x:Name="Shortcut" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource Brand.Accent}" />
-            </Border>
-            <TextBlock Margin="0,18,0,0" FontSize="15" Text="{Binding ReadyWhere}" />
-            <TextBlock Style="{StaticResource Brand.Help}" Margin="0,8,0,0" Text="{Binding ReadyTray}" />
+            <TextBlock Style="{StaticResource Brand.Headline}" Margin="0,20,0,0" Text="{Binding ReadyTitle}" />
+            <TextBlock x:Name="Where" Margin="0,8,0,0" Text="{Binding ReadyWhere}" />
+            <TextBox x:Name="Shortcut" Style="{StaticResource Brand.Keys}" BorderThickness="0" Padding="0" Margin="0,22,0,0"
+                     Focusable="False" Cursor="Arrow" HorizontalAlignment="Left"
+                     AutomationProperties.LabeledBy="{Binding ElementName=Where}" />
+            <TextBlock Style="{StaticResource Brand.Help}" Margin="0,16,0,0" Text="{Binding ReadyTray}" />
             <Button x:Name="StartButton" Style="{StaticResource Brand.Primary}" Margin="0,28,0,0" HorizontalAlignment="Left"
                     Content="{Binding Start}" Click="OnStart" />
         </StackPanel>
