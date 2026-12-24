@@ -8,6 +8,8 @@ using System.Windows.Threading;
 using TypeWithVoice.App.Localization;
 using TypeWithVoice.App.Views;
 using TypeWithVoice.Core.Audio;
+using TypeWithVoice.Core.Cleaning;
+using TypeWithVoice.Core.Cloud;
 using TypeWithVoice.Core.Diagnostics;
 using TypeWithVoice.Core.Dictation;
 using TypeWithVoice.Core.Models;
@@ -32,6 +34,7 @@ public sealed class AppHost : IDisposable
     private readonly SettingsStore _settings;
     private readonly TermDictionary _terms;
     private readonly PrivacyLog _log;
+    private readonly ApiKeyStore _keys;
     private readonly ModelInstaller _installer;
     private readonly DictationFactory _factory;
     private readonly LanguageSwitcher _switcher;
@@ -48,8 +51,9 @@ public sealed class AppHost : IDisposable
         _terms = new TermDictionary(Path.Combine(dataFolder, "terms.json"));
         _log = new PrivacyLog(Path.Combine(dataFolder, "logs", "app.log"));
         _installer = new ModelInstaller(_http, modelsFolder, folder => new DriveInfo(Path.GetPathRoot(folder)!).AvailableFreeSpace);
+        _keys = new ApiKeyStore(Path.Combine(dataFolder, "key.bin"));
         _factory = new DictationFactory((language, transcriber, cleaner) => new DictationParts(
-            language, new AudioRecorder(() => _openMicrophone(_settings.Load().MicrophoneId)), transcriber, cleaner, _terms,
+            language, new AudioRecorder(() => _openMicrophone(_settings.Load().MicrophoneId)), transcriber, Optional(cleaner, language), _terms,
             _inserter, ActiveWindowReader.Read, _settings.Load, CopyToClipboard), _log);
         _switcher = new LanguageSwitcher(_installer, _factory, _settings, ModelCatalog.For);
         _strings = Strings.For(_settings.Load().Language ?? SuggestedLanguage());
@@ -227,6 +231,15 @@ public sealed class AppHost : IDisposable
         {
             _log.Error(e);
         }
+    }
+
+    /// <summary>The local cleaner, with OpenRouter in front of it for when the user turns it on.</summary>
+    private OpenRouterCleaner Optional(ITextCleaner local, string language)
+    {
+        var cleaner = new OpenRouterCleaner(_http, local, () => OpenRouterAccess.From(_settings.Load(), _keys), language);
+        cleaner.Sending += sending => _dispatcher.BeginInvoke(() => _overlay?.ShowSending(sending));
+        cleaner.Failed += _log.Error;
+        return cleaner;
     }
 
     private void Follow(DictationSession session)

@@ -55,6 +55,9 @@ public sealed class Strings
     public string Discard => In("Descartar", "Discard");
     public string Close => In("Fechar", "Close");
 
+    // OpenRouter
+    public string SendingToOpenRouter => In("Enviando texto ao OpenRouter", "Sending text to OpenRouter");
+
     // Settings
     public string Settings => In("Configurações", "Settings");
     public string Dictation => In("Ditado", "Dictation");

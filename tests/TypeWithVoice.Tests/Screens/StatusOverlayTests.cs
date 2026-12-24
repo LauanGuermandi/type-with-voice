@@ -57,6 +57,27 @@ public sealed class StatusOverlayTests : IDisposable
         Picture("overlay-generating");
     }
 
+    [Theory(DisplayName = "CLOUD-04 the overlay says that text is being sent, in every stage and only during the request")]
+    [InlineData("pt-BR", "Enviando texto ao OpenRouter")]
+    [InlineData("en", "Sending text to OpenRouter")]
+    public void Shows_sending(string language, string message)
+    {
+        Ui.Run(_overlay.Close);
+        _overlay = Ui.Run(() => new StatusOverlay(Strings.For(language), Readable));
+        foreach (var stage in new[] { DictationStage.Listening, DictationStage.Generating })
+        {
+            Ui.Run(() => _overlay.ShowStage(stage, Tone.Neutral));
+            Assert.DoesNotContain(message, Visible());
+            Ui.Run(() => _overlay.ShowSending(true));
+            Assert.Contains(message, Visible());
+            Ui.Run(() => _overlay.ShowStage(stage, Tone.Prompting));
+            Assert.Contains(message, Visible());
+            Picture("overlay-sending");
+            Ui.Run(() => _overlay.ShowSending(false));
+            Assert.DoesNotContain(message, Visible());
+        }
+    }
+
     [Fact(DisplayName = "PRIV-09 a failed transcription offers to retry or discard")]
     public void Offers_retry_and_discard()
     {
@@ -133,6 +154,36 @@ public sealed class StatusOverlayTests : IDisposable
         Ui.Run(() => _overlay.ShowStage(DictationStage.Idle, Tone.Neutral));
 
         Assert.False(Ui.Run(() => _overlay.IsVisible));
+    }
+
+    [Fact(DisplayName = "OVERLAY a stage that arrives after it was closed is ignored")]
+    public async Task Ignores_stages_after_closing()
+    {
+        var errors = new List<Exception>();
+        void Note(object _, System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
+        {
+            errors.Add(e.Exception);
+            e.Handled = true;
+        }
+
+        Ui.Run(() =>
+        {
+            Application.Current.Dispatcher.UnhandledException += Note;
+            _overlay.ShowStage(DictationStage.Transcribing, Tone.Neutral);
+            _overlay.ShowStage(DictationStage.Generating, Tone.Neutral);
+            _overlay.Close();
+        });
+        await Task.Delay(Readable * 4, TestContext.Current.CancellationToken);
+        Ui.Run(() =>
+        {
+            _overlay.ShowStage(DictationStage.Listening, Tone.Neutral);
+            _overlay.ShowMessage("Preparando");
+            _overlay.ShowSending(true);
+        });
+        await Task.Delay(Readable * 4, TestContext.Current.CancellationToken);
+        Ui.Run(() => Application.Current.Dispatcher.UnhandledException -= Note);
+
+        Assert.Empty(errors);
     }
 
     [Fact(DisplayName = "OVERLAY never takes the focus from the app in use")]

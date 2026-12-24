@@ -42,6 +42,7 @@ public sealed class ApiKeyStoreTests : IDisposable
     public void No_key()
     {
         var store = new ApiKeyStore(KeyFile);
+        store.Save("");
         Assert.Null(store.Load());
 
         store.Save(Key);

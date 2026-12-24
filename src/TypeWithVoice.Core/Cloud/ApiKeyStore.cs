@@ -25,13 +25,13 @@ public sealed class ApiKeyStore(string path)
     public void Save(string key)
     {
         key = key.Trim();
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         if (key.Length == 0)
         {
             File.Delete(path);
             return;
         }
 
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var temporary = path + ".tmp";
         File.WriteAllBytes(temporary, ProtectedData.Protect(Encoding.UTF8.GetBytes(key), null, DataProtectionScope.CurrentUser));
         File.Move(temporary, path, overwrite: true);

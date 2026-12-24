@@ -20,6 +20,8 @@
                            VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
             </DockPanel>
             <TextBlock x:Name="Detail" Margin="0,6,0,0" Foreground="{StaticResource Brand.OnNightMuted}" />
+            <TextBlock x:Name="Sending" Margin="0,6,0,0" Foreground="{StaticResource Brand.OnNightMuted}" Visibility="Collapsed"
+                       Text="{Binding SendingToOpenRouter}" AutomationProperties.LiveSetting="Polite" />
             <ScrollViewer x:Name="FinalTextArea" Margin="0,10,0,0" MaxHeight="180" VerticalScrollBarVisibility="Auto" Focusable="False">
                 <TextBlock x:Name="FinalText" Foreground="{StaticResource Brand.OnNight}" />
             </ScrollViewer>

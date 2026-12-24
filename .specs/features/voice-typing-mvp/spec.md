@@ -320,10 +320,10 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | CLOUD-01 | P2: OpenRouter | - | Implementing |
 | CLOUD-02 | P2: OpenRouter | - | Pending |
 | CLOUD-03 | P2: OpenRouter | - | Implementing |
-| CLOUD-04 | P2: OpenRouter | - | Pending |
-| CLOUD-05 | P2: OpenRouter | - | Pending |
-| CLOUD-06 | P2: OpenRouter | - | Pending |
-| CLOUD-07 | P2: OpenRouter | - | Pending |
+| CLOUD-04 | P2: OpenRouter | - | Implementing |
+| CLOUD-05 | P2: OpenRouter | - | Implementing |
+| CLOUD-06 | P2: OpenRouter | - | Implementing |
+| CLOUD-07 | P2: OpenRouter | - | Implementing |
 | MODEL-01 | P1: Ajustar o modelo | Design | Implementing |
 | MODEL-02 | P1: Ajustar o modelo | Design | Implementing |
 | MODEL-03 | P1: Ajustar o modelo | Design | Pending |

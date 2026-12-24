@@ -21,6 +21,7 @@ public partial class StatusOverlay : Window
     private readonly DispatcherTimer _readable;
     private readonly DispatcherTimer _hiding = new() { Interval = TimeSpan.FromSeconds(4) };
     private bool _audioDeleted;
+    private bool _closed;
 
     /// <param name="readableFor">Some stages last microseconds. Each message stays at least this long; the dictation does not wait.</param>
     public StatusOverlay(Strings strings, TimeSpan? readableFor = null)
@@ -43,6 +44,16 @@ public partial class StatusOverlay : Window
     public event Action? DiscardRequested;
     public event Action? CopyOriginalRequested;
     public event Action<string>? CopyRequested;
+
+    /// <summary>The language can change, or the app can quit, while a dictation still sends stages.</summary>
+    protected override void OnClosed(EventArgs e)
+    {
+        _closed = true;
+        _waiting.Clear();
+        _readable.Stop();
+        _hiding.Stop();
+        base.OnClosed(e);
+    }
 
     public void ShowStage(DictationStage stage, Tone tone)
     {
@@ -86,6 +97,9 @@ public partial class StatusOverlay : Window
             _hiding.Start();
         }
     }
+
+    /// <summary>Text can go to OpenRouter in any stage, even while the person still speaks, so this has its own line.</summary>
+    public void ShowSending(bool sending) => Show(Sending, sending);
 
     /// <summary>Something outside a dictation, such as the app still getting ready.</summary>
     public void ShowMessage(string text)
@@ -131,6 +145,11 @@ public partial class StatusOverlay : Window
 
     private void Appear()
     {
+        if (_closed)
+        {
+            return;
+        }
+
         Show(Actions, Actions.Children.Cast<UIElement>().Any(b => b.Visibility == Visibility.Visible));
         Show();
         Place();
