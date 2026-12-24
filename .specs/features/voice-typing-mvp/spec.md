@@ -274,13 +274,13 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | SETUP-06 | P1: Instalar em um idioma | Design | Implementing |
 | DICT-01 | P1: Ditar em qualquer app | Design | Pending |
 | DICT-02 | P1: Ditar em qualquer app | Design | Pending |
-| DICT-03 | P1: Ditar em qualquer app | Design | Pending |
-| DICT-04 | P1: Ditar em qualquer app | Design | Pending |
+| DICT-03 | P1: Ditar em qualquer app | Design | Implementing |
+| DICT-04 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-05 | P1: Ditar em qualquer app | Design | Pending |
 | DICT-06 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-07 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-08 | P1: Ditar em qualquer app | Design | Implementing |
-| DICT-09 | P1: Ditar em qualquer app | Design | Pending |
+| DICT-09 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-10 | P1: Ditar em qualquer app | Design | Pending |
 | DICT-11 | P1: Ditar em qualquer app | Design | Pending |
 | DICT-12 | P1: Ditar em qualquer app | Design | Implementing |

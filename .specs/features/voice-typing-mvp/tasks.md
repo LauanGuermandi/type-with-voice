@@ -331,9 +331,9 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] Uma janela de teste recebe o texto real
-- [ ] 3 requisito(s) com teste próprio, de sucesso e de falha quando houver
-- [ ] Gate full passa, sem reduzir o total de testes
+- [x] Uma janela de teste recebe o texto real
+- [x] 3 requisito(s) com teste próprio, de sucesso e de falha quando houver
+- [x] Gate full passa, sem reduzir o total de testes
 
 **Tests**: integration
 **Gate**: full
