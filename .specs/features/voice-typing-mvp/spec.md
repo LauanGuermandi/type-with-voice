@@ -266,7 +266,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| SETUP-01 | P1: Instalar em um idioma | Design | Pending |
+| SETUP-01 | P1: Instalar em um idioma | Design | Implementing |
 | SETUP-02 | P1: Instalar em um idioma | Design | Implementing |
 | SETUP-03 | P1: Instalar em um idioma | Design | Implementing |
 | SETUP-04 | P1: Instalar em um idioma | Design | Implementing |
@@ -335,7 +335,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | CARD-05 | P2: Cartão de conquistas | - | Pending |
 | CARD-06 | P2: Cartão de conquistas | - | Pending |
 | BRAND-01 | P2: Marca | - | Pending |
-| BRAND-02 | P2: Marca | - | Pending |
+| BRAND-02 | P2: Marca | - | Implementing |
 | BRAND-03 | P2: Marca | - | Implementing |
 | EDGE-01 | Edge Cases | Design | Implementing |
 | EDGE-02 | Edge Cases | Design | Implementing |

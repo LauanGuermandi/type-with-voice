@@ -1,7 +1,10 @@
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using Xunit;
 
 namespace TypeWithVoice.Tests.Screens;
 
@@ -64,4 +67,42 @@ public static class Ui
         thread.Start();
         return ready.Task.GetAwaiter().GetResult();
     }
+}
+
+/// <summary>What a person can see and press in a window.</summary>
+public sealed class Screen(Window window)
+{
+    public IReadOnlyList<string> Texts => Ui.Run(() =>
+    {
+        window.UpdateLayout();
+        return Ui.All<TextBlock>(window).Where(t => t.IsVisible && t.Text.Length > 0).Select(t => t.Text).ToList();
+    });
+
+    public void Press(string name) => Ui.Run(() =>
+    {
+        window.UpdateLayout();
+        Ui.All<ButtonBase>(window).First(b => b.IsVisible && b.IsEnabled && Equals(b.Content, name))
+            .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+    });
+
+    public void Choose(string name) => Ui.Run(() =>
+    {
+        window.UpdateLayout();
+        Ui.All<RadioButton>(window).Single(b => b.IsVisible && Equals(b.Content, name)).IsChecked = true;
+    });
+
+    public T Find<T>(string name) where T : FrameworkElement =>
+        Ui.Run(() => Ui.All<T>(window).Single(e => e.Name == name));
+
+    public async Task WaitFor(string text)
+    {
+        for (var i = 0; i < 200 && !Texts.Any(t => t.Contains(text, StringComparison.Ordinal)); i++)
+        {
+            await Task.Delay(20);
+        }
+
+        Assert.Contains(Texts, t => t.Contains(text, StringComparison.Ordinal));
+    }
+
+    public void Picture(string name) => Ui.Run(() => Ui.Picture((FrameworkElement)VisualTreeHelper.GetChild(window, 0), name));
 }
