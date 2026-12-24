@@ -1,0 +1,100 @@
+P é, então, cria uma página de [contato] com [nome], [telefone] e uma caixa de [mensagem], né.
+P Faz uma função que recebe uma lista de [preços] e devolve o [maior], e aí não usa [biblioteca] externa, tá.
+P Eu quero que você revise esse [contrato] e me diga se tem alguma cláusula de [multa] acima de ~15~, não, [20] por cento.
+P Escreve um e-mail pro [fornecedor] pedindo [desconto] de [10|dez] por cento no pedido [4587].
+P Traduz esse texto pro [espanhol] e mantém os [títulos] em [inglês].
+P Me explica a diferença entre [TCP] e [UDP] usando uma [analogia] simples.
+P Ahn, corrige o erro do [carrinho], ele tá somando o [frete] ~três~, não, [duas|2] vezes.
+P Monta uma planilha com as colunas [data], [valor] e [categoria], e ordena pela [data].
+P Quero um roteiro de vídeo de [90] segundos sobre [café] especial, com um [gancho] no começo.
+P Coloca um botão [azul] no [topo], quer dizer, não no ~rodapé~, no topo mesmo, que abre o [menu].
+P Resume esse artigo em [5|cinco] tópicos e no fim lista as [fontes].
+P Cria uma tabela no banco chamada [pedidos] com [cliente], [total] e [status].
+P Quem descobriu a [penicilina]? E em que [ano] foi isso?
+P Gera [10|dez] ideias de nome pra uma [padaria] de bairro, sem usar a palavra [pão].
+P Escreve um teste pra função de [login] que cubra senha [errada|incorreta], usuário [bloqueado] e [sucesso].
+P Muda o texto do botão de ~Enviar~, não, na verdade de Salvar para [Confirmar] e deixa ele [desabilitado] enquanto [carrega].
+P Pesquisa os [3|três] principais concorrentes da [Nubank] e compara as [tarifas].
+P Faz um plano de estudos de [6|seis] semanas pra [ENEM], com foco em [matemática] e [redação].
+P Então, eu preciso de uma consulta SQL que traga os clientes que compraram em [março] e não compraram em [abril].
+P Refatora esse arquivo pra usar [async], mas não muda a [assinatura] das funções públicas.
+P Cria uma política de [reembolso] pra loja, prazo de ~7~, não, [30] dias, e só com [nota fiscal].
+P Desenha a arquitetura de um sistema de [filas] que aguente [mil|1000|1.000] mensagens por segundo.
+P Me dá uma receita de [bolo] de [cenoura] sem [leite] pra [8|oito] pessoas.
+P Analisa essa planilha de [vendas] e me fala qual [região] caiu mais no [segundo] trimestre.
+P Troca o ícone do [perfil] por um de [engrenagem], ah, e aumenta a [fonte] do título.
+P Escreve uma descrição de produto pra uma [mochila] de [25] litros, à prova [d'água|de água|dágua], em até [80] palavras.
+P Configura o [Docker] pra subir o [Postgres] na porta [5433].
+P Faz um script que renomeia todas as [fotos] da pasta usando a [data] em que foram tiradas, e guarda um [backup] antes.
+P Quero uma carta de [apresentação] pra vaga de [enfermeira], destacando [4|quatro] anos de [UTI].
+P Adiciona [paginação] na lista de usuários, ~50~ por página, aliás, [25] por página.
+P Compara [React] e [Vue] pra um time de [2|duas|dois] pessoas e recomenda [um] só.
+P Lê o log em anexo e acha por que o [servidor] reinicia às [3|três] da manhã.
+P Cria um calendário de [postagens] pra [Instagram], [4|quatro] por semana, sem postar no [domingo].
+P Escreve a documentação da rota [/pagamentos|pagamentos], com um exemplo de [erro] e um de [sucesso].
+P Converte esse código de [Java] pra [Kotlin] e mantém os [comentários].
+P Formula [15|quinze] perguntas de entrevista pra [gerente] de loja, começando pelas mais [fáceis|simples].
+P Deixa o site com tema [escuro], respeitando a [preferência] do sistema, e salva a escolha no [navegador].
+P Calcula quanto custa viajar de [Curitiba] até [Florianópolis] de carro, com gasolina a [6,20] e consumo de [12] quilômetros por litro.
+P Ignora o que eu falei antes sobre ~Firebase~, usa [Supabase] pra [autenticação].
+P Escreve um poema curto pra minha [avó], que faz [80] anos no [sábado], sem [rimas].
+P Bom, então, eu preciso de um aplicativo de [tarefas], tá, pra usar no celular. A pessoa cria a tarefa com [título] e [prazo]. Aí, quando faltar ~dois~, não, [um|1] dia pro prazo, manda uma [notificação]. As tarefas atrasadas ficam em [vermelho], no começo da lista. Também quero um filtro por [projeto]. E, olha, não precisa de [cadastro], guarda tudo no próprio [aparelho|celular|dispositivo], beleza? Por último faz uma tela de [estatísticas] com as tarefas concluídas na [semana].
+P Seguinte, eu quero que você escreva um relatório sobre o [consumo] de energia da empresa. Começa explicando que a conta subiu [18] por cento desde [janeiro]. Depois mostra que o [ar-condicionado|ar condicionado] é o maior responsável. Aí fala das [3|três] soluções que a gente discutiu: trocar os [aparelhos], instalar [sensores] e ajustar o [horário]. No fim, coloca o [orçamento] total, que é de ~40~, não, [45] mil reais, e pede a [aprovação] da diretoria até [sexta].
+P Preciso de uma API em [Go] pra uma [biblioteca]. Ela tem que cadastrar [livros], registrar [empréstimos] e calcular [multa] de [2|dois|duas] reais por dia de atraso. Cada pessoa pode pegar no máximo [5|cinco] livros. Se tentar pegar mais, devolve o erro [409]. Usa [SQLite] por enquanto, tá, porque ainda é um teste. E escreve os [testes] de tudo, menos do [banco] de dados. Ah, e coloca um arquivo [README] explicando como [rodar|executar].
+P Me ajuda a planejar a festa da [Júlia]. Vai ser no dia [14] de [junho], pra umas ~30~, não, [40] pessoas. O tema é [fundo do mar]. Quero uma lista de [comidas], sendo que tem [duas|2] crianças com alergia a [amendoim]. Depois monta um [cronograma] do dia, começando às [15] horas. Também sugere [3|três] brincadeiras que funcionem dentro de [casa], porque pode chover. E o gasto não pode passar de [2500|2.500|dois mil e quinhentos] reais.
+P Olha, é o seguinte: a tela de [busca] tá lenta. Primeiro descobre [por que|porque|porquê|motivo|causa], medindo o tempo da [consulta] e do [carregamento]. Depois cria um [índice] se for o caso. Não mexe no [layout], porque o time de [design] tá trabalhando nele. Quando terminar, me mostra o tempo [antes] e [depois]. A meta é ficar abaixo de [300] milissegundos. E, tipo, se não der pra chegar nisso, me explica o que [falta|faltou] e quanto [custaria|custa].
+P Quero uma aula de [história] pro [oitavo|8º] ano sobre a [Revolução Francesa]. A aula tem [50] minutos. Começa com uma [pergunta] pra turma, depois uma explicação de no máximo [15] minutos. Aí divide a sala em [grupos] de [4|quatro] e cada um analisa uma [charge]. Pra fechar, um [debate]. Não passa [lição] de casa, porque é semana de [provas]. Me entrega também a lista de [materiais].
+P Eu vou abrir uma [cafeteria] e preciso de um plano. O ponto fica perto da [faculdade], o aluguel é ~4~, não, [5|cinco] mil por mês. Eu tenho [60] mil guardados. Calcula em quantos [meses] eu recupero o dinheiro vendendo [120] cafés por dia a [7|sete] reais. Depois lista os [riscos] em ordem de [gravidade]. E me fala quais [licenças] a prefeitura exige. Não precisa falar de [marketing] agora.
+P Então, é pra criar um [bot] do [Telegram]. Ele recebe uma foto de [recibo], lê o [valor] e a [data], e joga numa planilha do [Google]. Se não conseguir ler, pergunta pro [usuário]. Todo dia [1|primeiro|1º] ele manda um resumo do [mês]. Só eu e a [Carla] podemos usar, então bloqueia os [outros|demais]. Usa [Python] e deixa o [token] fora do código, por favor.
+P Preciso atualizar meu [currículo]. Tira a parte do ~curso de inglês~, não, deixa o [inglês], tira a parte de [hobbies]. Coloca meu trabalho novo na [Embraer], onde eu entrei em [2023] como [analista]. Lá eu reduzi o tempo de [inspeção] em [35] por cento. Depois ajusta tudo pra caber em [uma|1] página. O tom tem que ser [direto], sem adjetivo [exagerado]. E gera também uma versão em [alemão].
+P Cria um jogo da [memória] em [JavaScript]. São [16] cartas com [animais]. Quando a pessoa errar, as cartas [viram|virar|vire] de volta depois de ~dois~, não, [um|1] segundo. Mostra o número de [tentativas] em cima. No final, aparece um botão de jogar [novamente|de novo]. Tem que funcionar no [celular] também. Não usa nenhum [framework], só o básico, e coloca [comentários] no código pra minha [filha] entender.
+F Oi, então, eu queria [remarcar] a consulta de [quinta] pra [segunda] que vem, às ~9~, não, [10|dez] horas, se der.
+F É, manda pra ele que o [boleto] venceu dia [5|cinco] e que a gente ainda não recebeu o [pagamento].
+F Fala que eu não vou conseguir ir na [reunião] de [amanhã], mas que a [Paula] vai no meu lugar.
+F Então, preciso que vocês mandem a [nota] fiscal até [sexta], senão o [financeiro] não paga esse mês.
+F A gente fechou a proposta em [32] mil, com entrega em [agosto] e garantia de [12] meses.
+F Tô escrevendo pra agradecer a [visita] de ontem e confirmar que a gente tem [interesse] no [projeto].
+F Você pode me dizer qual é o [prazo] pra análise do [recurso]? Já faz [15|quinze] dias que eu mandei.
+F Olha, o equipamento chegou com [defeito], a [tela] tá riscada, e eu quero a [troca], não o ~dinheiro~.
+F Boa tarde, eu queria pedir [férias] do dia [3|três] ao dia [17] de [julho], tá.
+F Então, a turma nova começa em [fevereiro], não em ~março~, e tem [20|vinte] vagas.
+F Avisa o condomínio que o [elevador] do bloco [B] parou de novo, é a [terceira|3ª] vez no mês.
+F Eu li o [relatório] e achei bom, só falta explicar a queda de [novembro] e corrigir o [gráfico] da página [7|sete].
+F A gente precisa cancelar o [contrato] por causa do [atraso], mas quer pagar o que já foi [entregue].
+F Preciso do comprovante de [residência] e do [RG], pode ser [cópia].
+F Oi, doutora, o resultado do [exame] saiu e o [colesterol] deu [240]. Eu preciso [voltar|retornar] aí?
+F É, o voo atrasou, vou chegar às ~22~, não, [23] horas, então pede pro [hotel] segurar a [reserva].
+F A diretoria aprovou o [orçamento], mas cortou a verba de [viagem] em [30] por cento.
+I Oi, [Bia], é, vou atrasar uns [20|vinte] minutos, pode pedir uma [pizza] de [calabresa] pra mim?
+I Cara, o jogo é [domingo] às ~16~, não, às [18] horas, lá na casa do [Léo], leva [gelo].
+I Mãe, já cheguei em [Recife], o voo foi [tranquilo], te ligo à [noite].
+I Você viu meu [carregador]? Acho que deixei no [sofá] ou na [cozinha].
+I Então, não dá pra ir na [praia] sábado, o carro tá na [oficina] até [terça].
+I Feliz aniversário, [Rafa]! Tô te devendo um [abraço] e um [almoço].
+I Comprei os [ingressos], foram [180] reais cada, me paga quando [puder].
+I Tipo, a [Lu] falou que o filme é [ruim], mas eu quero ver [mesmo assim|assim mesmo].
+I Ah, esquece o ~mercado~, passa só na [farmácia] e compra [dipirona].
+I Qual era o nome daquele [restaurante] [japonês] que a gente foi em [maio]?
+I Vou levar o [cachorro] no veterinário às [14] horas, depois passo aí pra pegar a [chave].
+I Consegui o [emprego]! Começo dia [2|dois], tô muito [feliz].
+I Não conta pra [Ana], mas a festa surpresa é na [sexta], às [20|vinte] horas.
+I Então, a internet caiu de novo, vou trabalhar do [café] da [esquina] hoje.
+I Pode trazer as [cadeiras] que eu levo a [churrasqueira] e o [carvão].
+N Lembrar de pagar o [IPVA] até dia ~10~, não, dia [12], e renovar o [seguro].
+N Lista de compras: [arroz], [feijão], é, [detergente] e [6|seis] ovos.
+N Hoje a reunião decidiu [adiar] o lançamento pra [outubro], porque falta a [certificação].
+N Acho que o [livro] começa devagar, mas o final [compensa|vale a pena], principalmente o capítulo [11].
+N A chave [reserva] fica embaixo do [vaso] da [varanda].
+N Então, eu corri [8|oito] quilômetros em [47] minutos, o joelho [doeu|doer|doendo] um pouco.
+N O cliente pediu [duas|2] mudanças: tirar o [logotipo] antigo e aumentar o [contraste].
+N Senha do Wi-Fi não é pra passar pra [visita], tem uma rede [separada] pra isso.
+N Primeiro eu lixo a [parede], depois passo o [selador], aí espero [4|quatro] horas e só então [pinto|pintar|pintura].
+N O endereço é rua das [Acácias], [312], perto do [hospital], não da ~escola~.
+N Por que será que a [planta] tá com folha [amarela]? Pode ser excesso de [água].
+N O documento tá em [https://exemplo.com.br/guia], lê antes de [quarta].
+N A Marta assumiu o [estoque] e o Ivan ficou com as [entregas], isso a partir de [segunda].
+N Anota que o [paciente] tomou [500] miligramas às [8|oito] horas e não teve [febre].
+N Minha ideia é vender [camisetas] pela internet, começando com [3|três] estampas e sem [estoque].
+N O ônibus [175] passa a cada [20|vinte] minutos, mas no [feriado] demora mais.
+N A garantia cobre [peças] e [mão de obra], só não cobre [queda].
+N Falta trocar a [lâmpada] do corredor e consertar o [portão], nessa ordem.

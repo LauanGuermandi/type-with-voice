@@ -324,8 +324,8 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | CLOUD-05 | P2: OpenRouter | - | Pending |
 | CLOUD-06 | P2: OpenRouter | - | Pending |
 | CLOUD-07 | P2: OpenRouter | - | Pending |
-| MODEL-01 | P1: Ajustar o modelo | Design | Pending |
-| MODEL-02 | P1: Ajustar o modelo | Design | Pending |
+| MODEL-01 | P1: Ajustar o modelo | Design | Implementing |
+| MODEL-02 | P1: Ajustar o modelo | Design | Implementing |
 | MODEL-03 | P1: Ajustar o modelo | Design | Pending |
 | MODEL-04 | P1: Ajustar o modelo | Design | Pending |
 | CARD-01 | P2: Cartão de conquistas | - | Pending |

@@ -5,4 +5,5 @@
   <Project Path="src/TypeWithVoice.Core/TypeWithVoice.Core.csproj" />
   <Project Path="src/TypeWithVoice.App/TypeWithVoice.App.csproj" />
   <Project Path="tests/TypeWithVoice.Tests/TypeWithVoice.Tests.csproj" />
+  <Project Path="tools/Evaluate/Evaluate.csproj" />
 </Solution>

@@ -1,0 +1,100 @@
+P um, so, build a [contact] page with [name], [phone] and a [message] box, you know.
+P Write a function that takes a list of [prices] and returns the [highest|maximum|largest], and don't use any external [library], okay.
+P I want you to review this [contract] and tell me if there's any [penalty] clause above ~15~, no, [20] percent.
+P Write an email to the [supplier] asking for a [10|ten] percent [discount] on order [4587].
+P Translate this text into [Spanish] and keep the [headings] in [English].
+P Explain the difference between [TCP] and [UDP] using a simple [analogy].
+P Uh, fix the [cart] bug, it's adding the [shipping] ~three times~, no, [twice|two times|2 times].
+P Make a spreadsheet with columns for [date], [amount] and [category], and sort it by [date].
+P I want a [90] second video script about specialty [coffee], with a [hook] at the start.
+P Put a [blue] button at the [top], I mean, not the ~footer~, the top, that opens the [menu].
+P Summarize this article in [5|five] points and list the [sources] at the end.
+P Create a database table called [orders] with [customer], [total] and [status].
+P Who discovered [penicillin]? And what [year] was that?
+P Give me [10|ten] name ideas for a neighborhood [bakery], without using the word [bread].
+P Write a test for the [login] function that covers a [wrong|incorrect] password, a [locked] user and [success].
+P Change the button text to [Confirm] instead of Save, and keep it [disabled] while it [loads|loading].
+P Research the top [3|three] competitors of [Stripe] and compare their [fees].
+P Make a [6|six] week study plan for the [SAT], focused on [math] and [writing].
+P So I need a SQL query that returns customers who bought in [March] and did not buy in [April].
+P Refactor this file to use [async], but don't change the [signature] of the public functions.
+P Write a [refund] policy for the store, the limit is ~7~, no, [30] days, and only with a [receipt].
+P Design the architecture of a [queue] system that handles [1000|1,000|a thousand|one thousand] messages per second.
+P Give me a recipe for [carrot] [cake] without [milk] for [8|eight] people.
+P Analyze this [sales] spreadsheet and tell me which [region] dropped the most in the [second] quarter.
+P Replace the [profile] icon with a [gear] one, oh, and make the title [font] bigger.
+P Write a product description for a [25] liter [waterproof] [backpack], up to [80] words.
+P Set up [Docker] to run [Postgres] on port [5433].
+P Write a script that renames all the [photos] in the folder using the [date] they were taken, and saves a [backup] first.
+P I want a [cover] letter for a [nurse] position, highlighting [4|four] years in the [ICU].
+P Add [pagination] to the user list, ~50~ per page, actually, [25] per page.
+P Compare [React] and [Vue] for a team of [2|two] and recommend only [one].
+P Read the attached log and find out why the [server] restarts at [3|three] in the morning.
+P Create a [posting] calendar for [Instagram], [4|four] per week, with nothing on [Sunday].
+P Write the documentation for the [payments] route, with one [error] example and one [success] example.
+P Convert this code from [Java] to [Kotlin] and keep the [comments].
+P Write [15|fifteen] interview questions for a store [manager], starting with the [easiest|easy] ones.
+P Give the site a [dark] theme that follows the system [preference], and save the choice in the [browser].
+P Calculate the cost of driving from [Denver] to [Omaha], with gas at [3.20] and [28] miles per gallon.
+P Ignore what I said before about ~Firebase~, use [Supabase] for [authentication].
+P Write a short poem for my [grandmother], who turns [80] on [Saturday], without [rhymes].
+P Okay so I need a [task] app, right, for the phone. The person creates a task with a [title] and a [deadline]. Then, when there's ~two~, no, [one|1] day left, send a [notification]. Late tasks show in [red] at the top of the list. I also want a filter by [project]. And, look, it doesn't need [accounts|account], just store everything on the [device|phone]. Lastly, make a [statistics] screen with the tasks finished in the [week].
+P Here's the thing, I want you to write a report about the company's energy [consumption]. Start by explaining that the bill went up [18] percent since [January]. Then show that the [air conditioning] is the main cause. Then talk about the [3|three] solutions we discussed: replacing the [units], installing [sensors] and adjusting the [schedule]. At the end, put the total [budget], which is ~40~, no, [45] thousand dollars, and ask for the board's [approval] by [Friday].
+P I need an API in [Go] for a [library]. It has to register [books], record [loans] and calculate a [fine] of [2|two] dollars per late day. Each person can take at most [5|five] books. If they try to take more, return error [409]. Use [SQLite] for now, okay, because it's still a test. And write [tests] for everything except the [database]. Oh, and add a [README] file explaining how to [run] it.
+P Help me plan [Julia]'s party. It's on [June] [14], for around ~30~, no, [40] people. The theme is [under the sea]. I want a list of [food], and there are [two|2] kids allergic to [peanuts]. Then put together a [timeline] for the day, starting at [3|three] in the afternoon. Also suggest [three|3] games that work [indoors|inside], because it may rain. And the total can't go over [800] dollars.
+P Look, here's the deal: the [search] screen is slow. First find out [why|reason|cause], measuring the time of the [query] and the [loading]. Then create an [index] if needed. Don't touch the [layout], because the [design] team is working on it. When you're done, show me the time [before] and [after]. The goal is to stay under [300] milliseconds. And, like, if you can't get there, explain what's [missing] and how much it would [cost].
+P I want a [history] lesson for [eighth|8th] grade about the [French Revolution]. The class is [50] minutes. Start with a [question] for the class, then an explanation of at most [15] minutes. Then split the room into [groups] of [four|4] and each one analyzes a [cartoon]. To close, a [debate]. Don't give any [homework], because it's [exam] week. Also give me the list of [materials].
+P I'm going to open a [coffee shop] and I need a plan. The place is near the [college], the rent is ~4~, no, [5|five] thousand a month. I have [60] thousand saved. Calculate how many [months] it takes to get the money back selling [120] coffees a day at [4|four] dollars. Then list the [risks] in order of [severity]. And tell me which [licenses] the city requires. No need to talk about [marketing] now.
+P So, build a [Telegram] [bot]. It gets a photo of a [receipt], reads the [amount] and the [date], and puts them in a [Google] sheet. If it can't read it, it asks the [user]. On the [first|1st] of every month it sends a [summary]. Only [Carla] and I can use it, so block everyone [else]. Use [Python] and keep the [token] out of the code, please.
+P I need to update my [resume]. Remove the ~language section~, no, keep the languages, remove the [hobbies] section. Add my new job at [Boeing], where I started in [2023] as an [analyst]. There I cut [inspection] time by [35] percent. Then adjust everything to fit on [one|1] page. The tone has to be [direct], without [exaggerated] adjectives. And also produce a version in [German].
+P Make a [memory] game in [JavaScript]. It has [16] cards with [animals]. When the person misses, the cards [flip] back after ~two~, no, [one|1] second. Show the number of [attempts] at the top. At the end, show a play [again] button. It has to work on [mobile|phone|phones] too. Don't use any [framework], just the basics, and put [comments] in the code so my [daughter] can understand it.
+F Hi, so, I'd like to [reschedule|move] my [Thursday] appointment to next [Monday], at ~9~, no, [10|ten], if possible.
+F Um, tell him the [invoice] was due on the [5th|fifth|5] and we still haven't received the [payment].
+F Say that I can't make it to the [meeting] [tomorrow], but [Paula] is going in my place.
+F So, I need you to send the [invoice] by [Friday], otherwise [finance] won't pay it this month.
+F We closed the proposal at [32] thousand, with delivery in [August] and a [12] month warranty.
+F I'm writing to say thanks for yesterday's [visit] and to confirm we're [interested|interest] in the [project].
+F Can you tell me the [deadline] for reviewing the [appeal]? It's been [15|fifteen] days since I sent it.
+F Look, the equipment arrived [damaged|broken], the [screen] is scratched, and I want a [replacement], not a ~discount~.
+F Good afternoon, I'd like to ask for [vacation] from [July] [3] to July [17], okay.
+F So the new class starts in [February], not ~March~, and it has [20|twenty] spots.
+F Tell the building manager that the [elevator] in block [B] stopped again, it's the [third] time this month.
+F I read the [report] and liked it, it just needs to explain the drop in [November] and fix the [chart] on page [7|seven].
+F We need to cancel the [contract] because of the [delay], but we want to pay for what was already [delivered].
+F I need proof of [address] and your [ID], a [copy] is fine.
+F Hi doctor, the [test] results came out and my [cholesterol] was [240]. Do I need to come [back|return]?
+F Uh, the flight is late, I'll arrive at ~10~, no, [11|eleven], so ask the [hotel] to hold the [reservation].
+F The board approved the [budget], but cut the [travel] money by [30] percent.
+I Hey [Bia], um, I'm running [20|twenty] minutes late, can you order me a [pepperoni] [pizza]?
+I Dude, the game is on [Sunday] at ~4~, no, at [6|six], at [Leo]'s place, bring [ice].
+I Mom, I'm in [Boston], the flight was [smooth|fine], I'll call you [tonight].
+I Have you seen my [charger]? I think I left it on the [couch] or in the [kitchen].
+I So I can't go to the [beach] on Saturday, the car is in the [shop] until [Tuesday].
+I Happy birthday, [Rafa]! I owe you a [hug] and a [lunch].
+I I got the [tickets], they were [45] dollars each, pay me back when you [can].
+I Like, [Lu] said the movie is [bad], but I want to see it [anyway].
+I Oh, forget the ~supermarket~, just stop by the [pharmacy] and get some [aspirin].
+I What was the name of that [Japanese] [restaurant] we went to in [May]?
+I I'm taking the [dog] to the vet at [2|two], then I'll come by to get the [key].
+I I got the [job]! I start on the [2nd|second|2], I'm so [happy].
+I Don't tell [Ana], but the surprise party is on [Friday] at [8|eight].
+I So the internet went down again, I'm working from the [cafe|café] on the [corner] today.
+I You bring the [chairs] and I'll take the [grill] and the [charcoal].
+N Remember to pay the car [tax] by the ~10th~, no, the [12th|twelfth|12], and renew the [insurance].
+N Shopping list: [rice], [beans], um, [detergent] and [6|six] eggs.
+N Today the meeting decided to [postpone] the launch to [October], because the [certification] is missing.
+N I think the [book] starts slow, but the ending is [worth] it, mostly chapter [11|eleven].
+N The [spare] key is under the [vase|pot] on the [balcony].
+N So I ran [8|eight] kilometers in [47] minutes, my [knee] hurt a little.
+N The client asked for [two|2] changes: remove the old [logo] and increase the [contrast].
+N The Wi-Fi password isn't for [guests], there's a [separate] network for that.
+N First I sand the [wall], then I apply the [sealer], then I wait [4|four] hours and only then I [paint].
+N The address is [312] [Acacia] Street, near the [hospital], not the ~school~.
+N Why does the [plant] have [yellow] leaves? It may be too much [water].
+N The document is at [https://example.com/guide], read it before [Wednesday].
+N Marta took over the [stock] and Ivan got the [deliveries], starting on [Monday].
+N Note that the [patient] took [500] milligrams at [8|eight] and had no [fever].
+N My idea is to sell [T-shirts|shirts|tshirts] online, starting with [3|three] designs and no [inventory].
+N Bus [175] comes every [20|twenty] minutes, but on [holidays] it takes longer.
+N The warranty covers [parts] and [labor], it just doesn't cover [drops].
+N I still have to change the hallway [bulb] and fix the [gate], in that order.
