@@ -300,7 +300,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | PRIV-02 | P1: Ver o que acontece com a voz | Design | Implementing |
 | PRIV-03 | P1: Ver o que acontece com a voz | Design | Implementing |
 | PRIV-04 | P1: Ver o que acontece com a voz | Design | Pending |
-| PRIV-05 | P1: Ver o que acontece com a voz | Design | Pending |
+| PRIV-05 | P1: Ver o que acontece com a voz | Design | Implementing |
 | PRIV-06 | P1: Ver o que acontece com a voz | Design | Pending |
 | PRIV-07 | P1: Ver o que acontece com a voz | Design | Pending |
 | PRIV-08 | P1: Ver o que acontece com a voz | Design | Pending |
