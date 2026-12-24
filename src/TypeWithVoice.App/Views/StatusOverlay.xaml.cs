@@ -87,6 +87,15 @@ public partial class StatusOverlay : Window
         }
     }
 
+    /// <summary>Something outside a dictation, such as the app still getting ready.</summary>
+    public void ShowMessage(string text)
+    {
+        Reset();
+        Headline.Text = text;
+        Appear();
+        _hiding.Start();
+    }
+
     private void ShowNext()
     {
         _readable.Stop();

@@ -2,10 +2,14 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>TypeWithVoice</AssemblyName>
     <RootNamespace>TypeWithVoice.App</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Windows Forms is only used for the tray icon; its names would hide the WPF ones. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
     <InternalsVisibleTo Include="TypeWithVoice.Tests" />
   </ItemGroup>
   <ItemGroup>

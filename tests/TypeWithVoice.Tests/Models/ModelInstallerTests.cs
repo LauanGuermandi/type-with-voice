@@ -46,6 +46,20 @@ public sealed class ModelInstallerTests : IDisposable
         Assert.Equal(ptBytes, await File.ReadAllBytesAsync(files[0], Token));
     }
 
+    [Fact(DisplayName = "SETUP-04 a server that stops answering counts as an interrupted download")]
+    public async Task Silent_server_interrupts()
+    {
+        using var silent = new TcpListener(IPAddress.Loopback, 0);
+        silent.Start();
+        var package = new ModelPackage("pt-BR", [new ModelFile("voice.bin", new Uri($"http://{silent.LocalEndpoint}/voice.bin"), 10, "")]);
+        var installer = new ModelInstaller(_http, _root, _ => long.MaxValue, TimeSpan.FromMilliseconds(200));
+
+        var error = await Assert.ThrowsAsync<ModelDownloadException>(
+            () => installer.InstallAsync(package, null, Token).WaitAsync(TimeSpan.FromSeconds(10), Token));
+
+        Assert.Equal(ModelDownloadFailure.Interrupted, error.Failure);
+    }
+
     [Fact(DisplayName = "SETUP-04 resumes an interrupted download from the saved bytes")]
     public async Task Resumes_from_saved_bytes()
     {

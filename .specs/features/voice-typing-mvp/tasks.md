@@ -521,8 +521,8 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] App ditando de ponta a ponta com o modelo pronto
-- [ ] Gate quick passa, sem reduzir o total de testes
+- [x] App ditando de ponta a ponta com o modelo pronto
+- [x] Gate quick passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: quick

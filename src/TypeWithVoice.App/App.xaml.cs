@@ -1,5 +1,41 @@
+using System.IO;
 using System.Windows;
+using TypeWithVoice.Core.Audio;
 
 namespace TypeWithVoice.App;
 
-public partial class App : Application;
+public partial class App : Application
+{
+    private const string OpenSignal = @"Local\TypeWithVoice.Open";
+
+    private AppHost? _host;
+    private EventWaitHandle? _open;
+
+    protected override async void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        _open = new EventWaitHandle(false, EventResetMode.AutoReset, OpenSignal, out var first);
+        if (!first)
+        {
+            // The app is already running: it shows its window and this second copy leaves.
+            _open.Set();
+            Shutdown();
+            return;
+        }
+
+        var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TypeWithVoice");
+        _host = new AppHost(folder, Path.Combine(folder, "models"), Microphone.Open);
+        _host.QuitRequested += Shutdown;
+        DispatcherUnhandledException += (_, error) => _host.LogError(error.Exception);
+        ThreadPool.RegisterWaitForSingleObject(
+            _open, (_, _) => Dispatcher.BeginInvoke(_host.Open), null, Timeout.Infinite, executeOnlyOnce: false);
+        await _host.StartAsync();
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _host?.Dispose();
+        _open?.Dispose();
+        base.OnExit(e);
+    }
+}

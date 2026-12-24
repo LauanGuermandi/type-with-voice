@@ -127,6 +127,15 @@ public partial class SettingsWindow : Window
         ShortcutResult.Style = (Style)FindResource(accepted ? "Brand.Help" : "Brand.Error");
     }
 
+    /// <summary>The saved shortcut could not be registered: asks for another one.</summary>
+    public void AskForAnotherShortcut()
+    {
+        DictationSection.IsSelected = true;
+        ShortcutResult.Text = _strings.ShortcutInUse;
+        ShortcutResult.Style = (Style)FindResource("Brand.Error");
+        ShortcutBox.Focus();
+    }
+
     private void OnMicrophone(object sender, SelectionChangedEventArgs e)
     {
         if (!_filling && Microphones.SelectedIndex >= 0)

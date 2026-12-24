@@ -90,9 +90,6 @@ public sealed class Strings
 
     // Tray
     public string Quit => In("Sair", "Quit");
-    public string AlreadyRunning => In(
-        "O Type With Voice já está aberto, perto do relógio.", "Type With Voice is already open, near the clock.");
-
     public string DownloadSize(long bytes) => In($"Download de {Gigabytes(bytes)}", $"{Gigabytes(bytes)} download");
 
     public string DownloadProgress(long done, long total) => In($"{Gigabytes(done)} de {Gigabytes(total)}", $"{Gigabytes(done)} of {Gigabytes(total)}");

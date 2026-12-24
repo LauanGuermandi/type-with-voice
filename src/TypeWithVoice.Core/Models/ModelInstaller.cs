@@ -27,8 +27,12 @@ public sealed class ModelDownloadException(ModelDownloadFailure failure, long re
     public long RequiredBytes { get; } = requiredBytes;
 }
 
-public sealed class ModelInstaller(HttpClient http, string modelsRoot, Func<string, long> freeBytes)
+/// <param name="silenceLimit">How long the server may send nothing before the download counts as interrupted.</param>
+public sealed class ModelInstaller(
+    HttpClient http, string modelsRoot, Func<string, long> freeBytes, TimeSpan? silenceLimit = null)
 {
+    private readonly TimeSpan _silenceLimit = silenceLimit ?? TimeSpan.FromSeconds(30);
+
     public string FolderOf(string language) => Path.Combine(modelsRoot, language);
 
     public bool IsInstalled(ModelPackage package) => package.Files.All(f => IsComplete(package, f));
@@ -81,7 +85,8 @@ public sealed class ModelInstaller(HttpClient http, string modelsRoot, Func<stri
                 await FetchAsync(file, part, report, cancellationToken);
             }
         }
-        catch (Exception e) when (e is HttpRequestException or IOException)
+        catch (Exception e) when (e is HttpRequestException or IOException
+            || (e is OperationCanceledException && !cancellationToken.IsCancellationRequested))
         {
             throw new ModelDownloadException(ModelDownloadFailure.Interrupted, inner: e);
         }
@@ -104,7 +109,9 @@ public sealed class ModelInstaller(HttpClient http, string modelsRoot, Func<stri
             request.Headers.Range = new RangeHeaderValue(target.Length, null);
         }
 
-        using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+        using var silence = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        silence.CancelAfter(_silenceLimit);
+        using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, silence.Token);
         response.EnsureSuccessStatusCode();
         if (response.StatusCode != HttpStatusCode.PartialContent)
         {
@@ -115,8 +122,9 @@ public sealed class ModelInstaller(HttpClient http, string modelsRoot, Func<stri
         await using var source = await response.Content.ReadAsStreamAsync(cancellationToken);
         var buffer = new byte[81_920];
         int read;
-        while ((read = await source.ReadAsync(buffer, cancellationToken)) > 0)
+        while ((read = await source.ReadAsync(buffer, silence.Token)) > 0)
         {
+            silence.CancelAfter(_silenceLimit);
             await target.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
             report(target.Length);
         }
