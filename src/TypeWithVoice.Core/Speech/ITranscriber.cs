@@ -9,6 +9,8 @@ public interface ITranscriber
 public interface ITranscription : IDisposable
 {
     event Action<string>? SegmentReady;
+
+    /// <summary>Takes ownership of the samples and zeroes them after use.</summary>
     void Accept(float[] samples);
 
     /// <summary>Waits for the pending audio and returns the whole transcript, empty when nobody spoke.</summary>

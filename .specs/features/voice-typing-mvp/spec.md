@@ -272,16 +272,16 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | SETUP-04 | P1: Instalar em um idioma | Design | Implementing |
 | SETUP-05 | P1: Instalar em um idioma | Design | Implementing |
 | SETUP-06 | P1: Instalar em um idioma | Design | Implementing |
-| DICT-01 | P1: Ditar em qualquer app | Design | Pending |
-| DICT-02 | P1: Ditar em qualquer app | Design | Pending |
+| DICT-01 | P1: Ditar em qualquer app | Design | Implementing |
+| DICT-02 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-03 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-04 | P1: Ditar em qualquer app | Design | Implementing |
-| DICT-05 | P1: Ditar em qualquer app | Design | Pending |
+| DICT-05 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-06 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-07 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-08 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-09 | P1: Ditar em qualquer app | Design | Implementing |
-| DICT-10 | P1: Ditar em qualquer app | Design | Pending |
+| DICT-10 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-11 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-12 | P1: Ditar em qualquer app | Design | Implementing |
 | TEXT-01 | P1: Transformar a fala | Design | Pending |
@@ -293,18 +293,18 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | TEXT-07 | P1: Transformar a fala | Design | Implementing |
 | TEXT-08 | P1: Transformar a fala | Design | Implementing |
 | TEXT-09 | P1: Transformar a fala | Design | Implementing |
-| TEXT-10 | P1: Transformar a fala | Design | Pending |
-| TEXT-11 | P1: Transformar a fala | Design | Pending |
+| TEXT-10 | P1: Transformar a fala | Design | Implementing |
+| TEXT-11 | P1: Transformar a fala | Design | Implementing |
 | TEXT-12 | P1: Transformar a fala | Design | Implementing |
-| PRIV-01 | P1: Ver o que acontece com a voz | Design | Pending |
-| PRIV-02 | P1: Ver o que acontece com a voz | Design | Pending |
+| PRIV-01 | P1: Ver o que acontece com a voz | Design | Implementing |
+| PRIV-02 | P1: Ver o que acontece com a voz | Design | Implementing |
 | PRIV-03 | P1: Ver o que acontece com a voz | Design | Implementing |
 | PRIV-04 | P1: Ver o que acontece com a voz | Design | Pending |
 | PRIV-05 | P1: Ver o que acontece com a voz | Design | Pending |
 | PRIV-06 | P1: Ver o que acontece com a voz | Design | Pending |
 | PRIV-07 | P1: Ver o que acontece com a voz | Design | Pending |
 | PRIV-08 | P1: Ver o que acontece com a voz | Design | Pending |
-| PRIV-09 | P1: Ver o que acontece com a voz | Design | Pending |
+| PRIV-09 | P1: Ver o que acontece com a voz | Design | Implementing |
 | TONE-01 | P1: Adaptar o tom | Design | Implementing |
 | TONE-02 | P1: Adaptar o tom | Design | Implementing |
 | TONE-03 | P1: Adaptar o tom | Design | Implementing |

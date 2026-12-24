@@ -27,7 +27,7 @@ public sealed class AudioRecorder(Func<IAudioSource?> openMicrophone)
     private readonly List<float> _samples = [];
     private IAudioSource? _source;
 
-    /// <summary>Each captured block, in order, for transcription during the recording.</summary>
+    /// <summary>Each captured block, in order. The receiver owns the array.</summary>
     public event Action<float[]>? Captured;
 
     public event Action<RecordingEnd>? Ended;

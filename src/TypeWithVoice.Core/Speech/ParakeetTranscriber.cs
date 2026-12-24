@@ -95,6 +95,8 @@ public sealed class ParakeetTranscriber : ITranscriber, IDisposable
                         DecodeReady(detector, segments);
                     }
                 }
+
+                Array.Clear(block);
             }
 
             Array.Clear(window, filled, DetectorWindow - filled);

@@ -369,9 +369,9 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] Toda transição de estado tem teste
-- [ ] 9 requisito(s) com teste próprio, de sucesso e de falha quando houver
-- [ ] Gate quick passa, sem reduzir o total de testes
+- [x] Toda transição de estado tem teste
+- [x] 9 requisito(s) com teste próprio, de sucesso e de falha quando houver
+- [x] Gate quick passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: quick
