@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using System.Text.RegularExpressions;
+using LLama;
+using LLama.Native;
 using TypeWithVoice.Core.Cleaning;
 using TypeWithVoice.Evaluate;
 
@@ -9,10 +11,18 @@ if (args is ["chat", var examples, var chats])
     return 0;
 }
 
+if (args is ["quantize", var whole, var small])
+{
+    // The library of the app writes the file, so the app can always open it.
+    NativeApi.llama_empty_call(); // finds and loads the native library
+    return LLamaQuantizer.Quantize(whole, small, LLamaFtype.MOSTLY_Q4_K_M) ? 0 : 1;
+}
+
 if (args.Length < 4)
 {
     Console.Error.WriteLine("Usage: Evaluate <model name> <pt-BR|en> <reports folder> <model.gguf> [--no-examples]");
     Console.Error.WriteLine("       Evaluate chat <examples.jsonl> <chats.jsonl>");
+    Console.Error.WriteLine("       Evaluate quantize <whole.gguf> <small.gguf>");
     return 1;
 }
 

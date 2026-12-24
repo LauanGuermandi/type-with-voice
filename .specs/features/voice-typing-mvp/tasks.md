@@ -632,8 +632,8 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] O modelo de 10 passos abre no LocalCleaner
-- [ ] Gate full passa, sem reduzir o total de testes
+- [x] O modelo de 10 passos abre no LocalCleaner
+- [x] Gate full passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: full
