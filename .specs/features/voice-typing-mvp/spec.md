@@ -311,11 +311,11 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | TONE-04 | P1: Adaptar o tom | Design | Pending |
 | TONE-05 | P1: Adaptar o tom | Design | Pending |
 | TONE-06 | P1: Adaptar o tom | Design | Pending |
-| TERM-01 | P1: Ensinar termos | Design | Pending |
-| TERM-02 | P1: Ensinar termos | Design | Pending |
-| TERM-03 | P1: Ensinar termos | Design | Pending |
-| TERM-04 | P1: Ensinar termos | Design | Pending |
-| TERM-05 | P1: Ensinar termos | Design | Pending |
+| TERM-01 | P1: Ensinar termos | Design | Implementing |
+| TERM-02 | P1: Ensinar termos | Design | Implementing |
+| TERM-03 | P1: Ensinar termos | Design | Implementing |
+| TERM-04 | P1: Ensinar termos | Design | Implementing |
+| TERM-05 | P1: Ensinar termos | Design | Implementing |
 | TERM-06 | P1: Ensinar termos | Design | Pending |
 | CLOUD-01 | P2: OpenRouter | - | Implementing |
 | CLOUD-02 | P2: OpenRouter | - | Pending |
