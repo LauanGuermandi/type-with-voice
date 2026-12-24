@@ -290,7 +290,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | TEXT-04 | P1: Transformar a fala | Design | Pending |
 | TEXT-05 | P1: Transformar a fala | Design | Pending |
 | TEXT-06 | P1: Transformar a fala | Design | Implementing |
-| TEXT-07 | P1: Transformar a fala | Design | Pending |
+| TEXT-07 | P1: Transformar a fala | Design | Implementing |
 | TEXT-08 | P1: Transformar a fala | Design | Implementing |
 | TEXT-09 | P1: Transformar a fala | Design | Pending |
 | TEXT-10 | P1: Transformar a fala | Design | Pending |
