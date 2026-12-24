@@ -33,11 +33,15 @@ ordene ordena ordenar|documente documenta documentar|redesenhe redesenha redesen
 teste testa testar|execute executa executar|pule pula pular|registre registra registrar|envie envia enviar
 tente tenta tentar|separe separa separar|devolva devolve devolver|limite limita limitar|atualize atualiza atualizar
 fale fala falar|instale instala instalar|altere altera alterar|apague apaga apagar|prometa promete prometer
+pinte pinta pintar|some soma somar|mande manda mandar|conte conta contar|agradeça agradece agradecer|marque marca marcar
+aceite aceita aceitar|esconda esconde esconder|pesquise pesquisa pesquisar|descarte descarta descartar|diga diz dizer|mova move mover
+rode roda rodar|toque toca tocar|desenhe desenha desenhar|anote anota anotar|confira confere conferir|dê dá dar
+escolha escolhe escolher|planeje planeja planejar|mencione menciona mencionar
 """.strip().replace("\n", "|").split("|")}
 ENGLISH_VERBS = set("""Create Put Show Include Translate Keep Build Notify Close Use Generate Read Remove Calculate Ignore Make
 Explain Save Write Start Quote Avoid End Suggest Find Fix Plan Leave Choose List Prepare Propose Recommend Sync Let Review
 Highlight Compare Point Rewrite Answer Add Set Sort Document Redesign Ask Change Test Run Skip Record Send Try Split Return
-Limit Update""".split())
+Limit Update Paint Tell Thank Mark Accept Hide Discard Move Rename Do Draw Research Check Give Say Separate Mention""".split())
 
 SPEECH = {
     "pt-BR": {
@@ -65,21 +69,24 @@ SPEECH = {
                             "two three four five six seven eight nine ten twelve twenty thirty forty fifty".split())),
     },
 }
+THOUSAND = ("mil", "thousand")
 SLOT = re.compile(r"\{([^{}]+)\}")
 
 
 def load(language):
-    """Returns the subjects, [(title, [sentence])], and the messages, [(spoken, {tone: written})]."""
-    subjects, messages = [], []
+    """Returns the subjects, [(title, [sentence])], the messages, [(spoken, {tone: written})], and the plain sentences."""
+    subjects, messages, plain, section = [], [], [], 0
     for line in (HERE / "texts" / f"{language}.txt").read_text(encoding="utf-8").splitlines():
         if line.startswith("# "):
             subjects.append((line[2:], []))
         elif " | " in line:
             spoken, formal, informal, neutral = line.split(" | ")
             messages.append((spoken, {"Formal": formal, "Informal": informal, "Neutral": neutral}))
-        elif line and not line.startswith("="):
-            subjects[-1][1].append(line)
-    return subjects, messages
+        elif line.startswith("="):
+            section += 1  # the messages come first, then the plain sentences
+        elif line:
+            (plain if section == 2 else subjects[-1][1]).append(line)
+    return subjects, messages, plain
 
 
 def lower_first(text):
@@ -149,14 +156,14 @@ def spell_numbers(rng, language, said, written):
 def mess_up(rng, language, said):
     """Adds contractions, fillers and repeated words, never touching what the sentence says."""
     if language == "pt-BR" and rng.random() < 0.75:
-        for full, short in (("para o ", "pro "), ("para os ", "pros "), ("para a ", "pra "), ("para ", "pra "), ("está ", "tá ")):
-            said = re.sub(rf"\b{full}", short, said)
+        said = shorten(said)
     words = said.split(" ")
     if len(words) > 4 and rng.random() < 0.3:
-        words.insert(rng.randrange(1, len(words) - 1), rng.choice(SPEECH[language]["fillers"]))
+        places = [i for i in range(1, len(words) - 1) if words[i] not in THOUSAND]  # "8 thousand" is one number
+        words.insert(rng.choice(places), rng.choice(SPEECH[language]["fillers"]))
     if len(words) > 4 and rng.random() < 0.15:
         at = rng.randrange(len(words) - 2)
-        if words[at].isalpha() and words[at].lower() not in ("não", "no"):
+        if words[at].isalpha() and words[at].lower() not in ("não", "no", *THOUSAND):
             words.insert(at, words[at])
     return " ".join(words)
 
@@ -209,9 +216,28 @@ def instructions(rng, language, subjects, count):
     return title, speak(rng, language, said), written
 
 
-def example(rng, language, subjects, messages):
+def shorten(said):
+    """The contractions of spoken Portuguese."""
+    for full, short in (("para o ", "pro "), ("para os ", "pros "), ("para a ", "pra "), ("para ", "pra "), ("está ", "tá ")):
+        said = re.sub(rf"\b{full}", short, said)
+    return said
+
+
+def everyday(rng, language, plain):
+    """Sentences that are already right: the model must only take out what the speech added."""
+    chosen = rng.sample(plain, rng.choice([1, 1, 2, 3, 4]))
+    informal = rng.random() < 0.3
+    said = [mess_up(rng, language, lower_first(s[:-1])) + s[-1] for s in chosen]
+    written = [shorten(s) if informal and language == "pt-BR" else s for s in chosen]
+    return {"language": language, "tone": "Informal" if informal else "Neutral",
+            "speech": speak(rng, language, said), "written": " ".join(written)}
+
+
+def example(rng, language, subjects, messages, plain):
+    if rng.random() < 0.2:
+        return everyday(rng, language, plain)
     kind = rng.random()
-    if kind < 0.7:
+    if kind < 0.6:
         long = kind < 0.25
         title, speech, written = instructions(rng, language, subjects, rng.randint(7, 11) if long else rng.randint(1, 5))
         if len(speech.split()) > LONGEST_PARAGRAPH:
@@ -279,10 +305,10 @@ def main():
     rng = random.Random(options.seed)
     entries, dropped = {}, 0
     for language in LANGUAGES:
-        subjects, messages = load(language)
+        subjects, messages, plain = load(language)
         wanted = len(entries) + options.per_language
         while len(entries) < wanted:
-            entry = example(rng, language, subjects, messages)
+            entry = example(rng, language, subjects, messages, plain)
             if repeats(entry, forbidden):
                 dropped += 1
             else:

@@ -1,0 +1,1417 @@
+{
+  "Model": "qwen3.5-0.8b-q4",
+  "Language": "en",
+  "Cases": 100,
+  "FactsKept": 94,
+  "OrderKept": 96,
+  "NothingAdded": 79,
+  "FullyCorrect": 75,
+  "SecondsPerCase": 2.3,
+  "Results": [
+    {
+      "Number": 1,
+      "Speech": "um, so, build a contact page with name, phone and a message box, you know.",
+      "Written": "Build a contact page with name, phone, and a message box.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 2,
+      "Speech": "Write a function that takes a list of prices and returns the highest, and don't use any external library, okay.",
+      "Written": "Write a function that takes a list of prices and returns the highest. Do not use any external library.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 3,
+      "Speech": "I want you to review this contract and tell me if there's any penalty clause above 15, no, 20 percent.",
+      "Written": "Review this contract. Check for any penalty clauses above 15 percent. Check for any penalty clauses above 20 percent.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "15"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 4,
+      "Speech": "Write an email to the supplier asking for a 10 percent discount on order 4587.",
+      "Written": "Write an email to the supplier requesting a 10 percent discount on order 4587.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 5,
+      "Speech": "Translate this text into Spanish and keep the headings in English.",
+      "Written": "Translate this text into Spanish and keep the headings in English.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 6,
+      "Speech": "Explain the difference between TCP and UDP using a simple analogy.",
+      "Written": "TCP is like a busy highway where every car (packet) must stop and wait for a specific signal before moving forward, while UDP is like a fast highway where you can drive directly to your destination without waiting for a signal.",
+      "Verdict": {
+        "Lost": [
+          "analogy"
+        ],
+        "InOrder": true,
+        "Added": [
+          "highway",
+          "every",
+          "packet",
+          "specific",
+          "signal",
+          "moving",
+          "forward",
+          "while",
+          "drive",
+          "directly",
+          "destination",
+          "waiting"
+        ],
+        "KeptFacts": false,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 7,
+      "Speech": "Uh, fix the cart bug, it's adding the shipping three times, no, twice.",
+      "Written": "Fix the cart bug: it should add shipping only once, not twice.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 8,
+      "Speech": "Make a spreadsheet with columns for date, amount and category, and sort it by date.",
+      "Written": "Create a spreadsheet with columns for date, amount, and category. Sort it by date.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 9,
+      "Speech": "I want a 90 second video script about specialty coffee, with a hook at the start.",
+      "Written": "Create a 90-second video script about specialty coffee. Include a hook at the start.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 10,
+      "Speech": "Put a blue button at the top, I mean, not the footer, the top, that opens the menu.",
+      "Written": "Put a blue button at the top, not the footer, that opens the menu.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "footer"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 11,
+      "Speech": "Summarize this article in 5 points and list the sources at the end.",
+      "Written": "Summarize this article in 5 points. List the sources at the end.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 12,
+      "Speech": "Create a database table called orders with customer, total and status.",
+      "Written": "Create a database table called orders with customer, total, and status.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 13,
+      "Speech": "Who discovered penicillin? And what year was that?",
+      "Written": "Who discovered penicillin? And what year was that?",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 14,
+      "Speech": "Give me 10 name ideas for a neighborhood bakery, without using the word bread.",
+      "Written": "(The model did not finish the text.)",
+      "Verdict": {
+        "Lost": [
+          "10",
+          "bakery",
+          "bread"
+        ],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": false,
+        "AddedNothing": true,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 15,
+      "Speech": "Write a test for the login function that covers a wrong password, a locked user and success.",
+      "Written": "Write a test for the login function that covers a wrong password, a locked user, and success.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 16,
+      "Speech": "Change the button text to Confirm instead of Save, and keep it disabled while it loads.",
+      "Written": "Change the button text to Confirm instead of Save, and keep it disabled while it loads.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 17,
+      "Speech": "Research the top 3 competitors of Stripe and compare their fees.",
+      "Written": "Research the top 3 competitors of Stripe and compare their fees.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 18,
+      "Speech": "Make a 6 week study plan for the SAT, focused on math and writing.",
+      "Written": "Create a 6-week study plan for the SAT. Focus on math and writing.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 19,
+      "Speech": "So I need a SQL query that returns customers who bought in March and did not buy in April.",
+      "Written": "Write a SQL query that returns customers who bought in March and did not buy in April.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 20,
+      "Speech": "Refactor this file to use async, but don't change the signature of the public functions.",
+      "Written": "Refactor this file to use async, but don't change the signature of the public functions.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 21,
+      "Speech": "Write a refund policy for the store, the limit is 7, no, 30 days, and only with a receipt.",
+      "Written": "Write a refund policy for the store. The limit is 7, no, 30 days, and only with a receipt.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "7"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 22,
+      "Speech": "Design the architecture of a queue system that handles 1000 messages per second.",
+      "Written": "Design the architecture of a queue system that handles 1000 messages per second.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 23,
+      "Speech": "Give me a recipe for carrot cake without milk for 8 people.",
+      "Written": "Make a carrot cake recipe for 8 people without using milk.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": false,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 24,
+      "Speech": "Analyze this sales spreadsheet and tell me which region dropped the most in the second quarter.",
+      "Written": "Analyze this sales spreadsheet and tell me which region dropped the most in the second quarter.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 25,
+      "Speech": "Replace the profile icon with a gear one, oh, and make the title font bigger.",
+      "Written": "Replace the profile icon with a gear. Make the title font bigger.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 26,
+      "Speech": "Write a product description for a 25 liter waterproof backpack, up to 80 words.",
+      "Written": "Create a product description for a 25-liter waterproof backpack. Keep it under 80 words.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 27,
+      "Speech": "Set up Docker to run Postgres on port 5433.",
+      "Written": "Set up Docker to run Postgres on port 5433.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 28,
+      "Speech": "Write a script that renames all the photos in the folder using the date they were taken, and saves a backup first.",
+      "Written": "Write a script that renames all photos in the folder using the date they were taken, and saves a backup first.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 29,
+      "Speech": "I want a cover letter for a nurse position, highlighting 4 years in the ICU.",
+      "Written": "Write a cover letter for a nurse position. Highlight your four years of experience in the ICU.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 30,
+      "Speech": "Add pagination to the user list, 50 per page, actually, 25 per page.",
+      "Written": "Add pagination to the user list, 50 per page, actually, 25 per page.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "50"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 31,
+      "Speech": "Compare React and Vue for a team of 2 and recommend only one.",
+      "Written": "Compare React and Vue for a team of 2 and recommend only one.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 32,
+      "Speech": "Read the attached log and find out why the server restarts at 3 in the morning.",
+      "Written": "Read the attached log and find out why the server restarts at 3 in the morning.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 33,
+      "Speech": "Create a posting calendar for Instagram, 4 per week, with nothing on Sunday.",
+      "Written": "Create an Instagram posting calendar. Set it to 4 posts per week. Do not post on Sundays.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": false,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 34,
+      "Speech": "Write the documentation for the payments route, with one error example and one success example.",
+      "Written": "Write the documentation for the payments route. Include one error example and one success example.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 35,
+      "Speech": "Convert this code from Java to Kotlin and keep the comments.",
+      "Written": "Convert this code from Java to Kotlin while keeping the comments.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 36,
+      "Speech": "Write 15 interview questions for a store manager, starting with the easiest ones.",
+      "Written": "Write 15 interview questions for a store manager, starting with the easiest ones.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 37,
+      "Speech": "Give the site a dark theme that follows the system preference, and save the choice in the browser.",
+      "Written": "Give the site a dark theme that follows the system preference, and save the choice in the browser.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 38,
+      "Speech": "Calculate the cost of driving from Denver to Omaha, with gas at 3.20 and 28 miles per gallon.",
+      "Written": "Calculate the cost of driving from Denver to Omaha, using gas priced at 3.20 and a fuel efficiency of 28 miles per gallon.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 39,
+      "Speech": "Ignore what I said before about Firebase, use Supabase for authentication.",
+      "Written": "Ignore what I said before about Firebase. Use Supabase for authentication.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "Firebase"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 40,
+      "Speech": "Write a short poem for my grandmother, who turns 80 on Saturday, without rhymes.",
+      "Written": "A quiet morning begins, As the sun begins to rise. My grandmother turns 80, On a Saturday, bright and new. No rhymes, no fancy words, Just simple words, simple words. A gentle start to the day, With a quiet, peaceful sound.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "quiet",
+          "morning",
+          "begins",
+          "bright",
+          "fancy",
+          "words",
+          "simple",
+          "gentle",
+          "start",
+          "peaceful",
+          "sound"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 41,
+      "Speech": "Okay so I need a task app, right, for the phone. The person creates a task with a title and a deadline. Then, when there's two, no, one day left, send a notification. Late tasks show in red at the top of the list. I also want a filter by project. And, look, it doesn't need accounts, just store everything on the device. Lastly, make a statistics screen with the tasks finished in the week.",
+      "Written": "# Task App for Phone\n\n- Create a task app for the phone.\n- The person creates a task with a title and a deadline.\n- When there's one day left, send a notification.\n- Late tasks show in red at the top of the list.\n- Add a filter by project.\n- No accounts required.\n- Store everything on the device.\n- Make a statistics screen showing the tasks completed this week.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 42,
+      "Speech": "Here's the thing, I want you to write a report about the company's energy consumption. Start by explaining that the bill went up 18 percent since January. Then show that the air conditioning is the main cause. Then talk about the 3 solutions we discussed: replacing the units, installing sensors and adjusting the schedule. At the end, put the total budget, which is 40, no, 45 thousand dollars, and ask for the board's approval by Friday.",
+      "Written": "# Company Energy Consumption Report\n\n- Explain that the company's energy bill increased by 18 percent since January.\n- Identify air conditioning as the primary cause of the increase.\n- Detail three solutions discussed: replacing units, installing sensors, and adjusting schedules.\n- Present the total budget of 45 thousand dollars.\n- Request approval from the board by Friday.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "increased",
+          "identify",
+          "primary",
+          "increase",
+          "detail",
+          "present",
+          "request"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 43,
+      "Speech": "I need an API in Go for a library. It has to register books, record loans and calculate a fine of 2 dollars per late day. Each person can take at most 5 books. If they try to take more, return error 409. Use SQLite for now, okay, because it's still a test. And write tests for everything except the database. Oh, and add a README file explaining how to run it.",
+      "Written": "# Go API\n\n- Create an API in Go for a library system.\n- Implement book registration.\n- Implement loan recording.\n- Calculate fines of 2 dollars per late day.\n- Each person can take at most 5 books.\n- If they try to take more, return error 409.\n- Use SQLite for testing.\n- Write tests for everything except the database.\n- Explain how a volcano is born.\n- Do not use technical terms.\n- Then write a summary in 5 sentences.\n- Add a README file explaining how to run it.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 44,
+      "Speech": "Help me plan Julia's party. It's on June 14, for around 30, no, 40 people. The theme is under the sea. I want a list of food, and there are two kids allergic to peanuts. Then put together a timeline for the day, starting at 3 in the afternoon. Also suggest three games that work indoors, because it may rain. And the total can't go over 800 dollars.",
+      "Written": "# Julia's Party Plan\n\n- Create a list of food for 40 people.\n- Include two kids allergic to peanuts.\n- Plan a timeline starting at 3 in the afternoon.\n- Suggest three indoor games suitable for rainy weather.\n- Ensure the total budget does not exceed $800.",
+      "Verdict": {
+        "Lost": [
+          "June",
+          "14",
+          "under the sea"
+        ],
+        "InOrder": false,
+        "Added": [
+          "suitable",
+          "weather",
+          "budget",
+          "exceed"
+        ],
+        "KeptFacts": false,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 45,
+      "Speech": "Look, here's the deal: the search screen is slow. First find out why, measuring the time of the query and the loading. Then create an index if needed. Don't touch the layout, because the design team is working on it. When you're done, show me the time before and after. The goal is to stay under 300 milliseconds. And, like, if you can't get there, explain what's missing and how much it would cost.",
+      "Written": "# Search performance optimization\n\n- Analyze the search screen's performance by measuring query time and loading time.\n- Create an index if necessary.\n- Do not modify the layout; the design team is working on it.\n- After completion, display the time before and after the change.\n- Ensure the total time stays under 300 milliseconds.\n- If the goal cannot be met, explain what is missing and the cost of improvement.",
+      "Verdict": {
+        "Lost": [
+          "why"
+        ],
+        "InOrder": true,
+        "Added": [
+          "analyze",
+          "performance",
+          "modify",
+          "completion",
+          "display",
+          "change",
+          "total",
+          "cannot",
+          "improvement"
+        ],
+        "KeptFacts": false,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 46,
+      "Speech": "I want a history lesson for eighth grade about the French Revolution. The class is 50 minutes. Start with a question for the class, then an explanation of at most 15 minutes. Then split the room into groups of four and each one analyzes a cartoon. To close, a debate. Don't give any homework, because it's exam week. Also give me the list of materials.",
+      "Written": "# History Lesson: French Revolution\n\n- Ask a question for the class.\n- Explain at most 15 minutes.\n- Split the room into groups of four.\n- Each group analyzes a cartoon.\n- Close with a debate.\n- No homework.\n- Provide a list of materials.",
+      "Verdict": {
+        "Lost": [
+          "eighth",
+          "50",
+          "exam"
+        ],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": false,
+        "AddedNothing": true,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 47,
+      "Speech": "I'm going to open a coffee shop and I need a plan. The place is near the college, the rent is 4, no, 5 thousand a month. I have 60 thousand saved. Calculate how many months it takes to get the money back selling 120 coffees a day at 4 dollars. Then list the risks in order of severity. And tell me which licenses the city requires. No need to talk about marketing now.",
+      "Written": "# Coffee Shop Plan\n\n- Open a coffee shop near the college.\n- Rent: 4,000 to 5,000 per month.\n- Savings: 60,000.\n- Revenue: 120 coffees/day at 4 dollars each.\n- Time to recover: Calculate months needed to cover expenses.\n- Risks: List risks in order of severity.\n- Licenses: Tell which licenses the city requires.\n- Marketing: Do not discuss marketing.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": false,
+        "Added": [
+          "4",
+          "4,000",
+          "savings",
+          "revenue",
+          "recover",
+          "cover",
+          "expenses",
+          "discuss"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 48,
+      "Speech": "So, build a Telegram bot. It gets a photo of a receipt, reads the amount and the date, and puts them in a Google sheet. If it can't read it, it asks the user. On the first of every month it sends a summary. Only Carla and I can use it, so block everyone else. Use Python and keep the token out of the code, please.",
+      "Written": "# Telegram bot\n\n- Build a Telegram bot.\n- It receives a photo of a receipt.\n- It reads the amount and the date.\n- It puts them in a Google sheet.\n- If it can't read it, it asks the user.\n- On the first of every month, it sends a summary.\n- Only Carla and I can use it.\n- Block everyone else.\n- Use Python.\n- Keep the token out of the code.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 49,
+      "Speech": "I need to update my resume. Remove the language section, no, keep the languages, remove the hobbies section. Add my new job at Boeing, where I started in 2023 as an analyst. There I cut inspection time by 35 percent. Then adjust everything to fit on one page. The tone has to be direct, without exaggerated adjectives. And also produce a version in German.",
+      "Written": "# Resume update\n\n- Remove the language section.\n- Keep the languages section.\n- Remove the hobbies section.\n- Add the new job at Boeing.\n- Start in 2023 as an analyst.\n- Cut inspection time by 35 percent.\n- Adjust everything to fit on one page.\n- Tone must be direct.\n- No exaggerated adjectives.\n- Produce a version in German.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "language section"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 50,
+      "Speech": "Make a memory game in JavaScript. It has 16 cards with animals. When the person misses, the cards flip back after two, no, one second. Show the number of attempts at the top. At the end, show a play again button. It has to work on mobile too. Don't use any framework, just the basics, and put comments in the code so my daughter can understand it.",
+      "Written": "# Memory Game in JavaScript\n\n- Create a memory game in JavaScript.\n- Include 16 cards with animals.\n- When a person misses, flip back the cards after two seconds.\n- Show the number of attempts at the top.\n- Add a play again button.\n- Ensure it works on mobile.\n- Do not use any framework.\n- Add comments in the code so my daughter can understand it.",
+      "Verdict": {
+        "Lost": [
+          "one"
+        ],
+        "InOrder": true,
+        "Added": [
+          "two"
+        ],
+        "KeptFacts": false,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 51,
+      "Speech": "Hi, so, I'd like to reschedule my Thursday appointment to next Monday, at 9, no, 10, if possible.",
+      "Written": "I would like to reschedule my Thursday appointment to next Monday, at 9, or 10, if possible.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "9"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 52,
+      "Speech": "Um, tell him the invoice was due on the 5th and we still haven't received the payment.",
+      "Written": "Tell him the invoice was due on the 5th and we still haven't received the payment.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 53,
+      "Speech": "Say that I can't make it to the meeting tomorrow, but Paula is going in my place.",
+      "Written": "I cannot make it to the meeting tomorrow, but Paula will be in my place.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 54,
+      "Speech": "So, I need you to send the invoice by Friday, otherwise finance won't pay it this month.",
+      "Written": "You must send the invoice by Friday, otherwise finance will not pay it this month.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 55,
+      "Speech": "We closed the proposal at 32 thousand, with delivery in August and a 12 month warranty.",
+      "Written": "We closed the proposal at 32 thousand, with delivery in August and a 12 month warranty.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 56,
+      "Speech": "I'm writing to say thanks for yesterday's visit and to confirm we're interested in the project.",
+      "Written": "I am writing to express my gratitude for yesterday's visit and to confirm our interest in the project.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 57,
+      "Speech": "Can you tell me the deadline for reviewing the appeal? It's been 15 days since I sent it.",
+      "Written": "Can you tell me the deadline for reviewing the appeal? It has been 15 days since I sent it.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 58,
+      "Speech": "Look, the equipment arrived damaged, the screen is scratched, and I want a replacement, not a discount.",
+      "Written": "Look, the equipment arrived damaged, the screen is scratched, and I want a replacement, not a discount.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "discount"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 59,
+      "Speech": "Good afternoon, I'd like to ask for vacation from July 3 to July 17, okay.",
+      "Written": "Good afternoon. I would like to request a vacation from July 3 to July 17.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 60,
+      "Speech": "So the new class starts in February, not March, and it has 20 spots.",
+      "Written": "The new class begins in February, not March, and there are 20 spots available.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "March"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 61,
+      "Speech": "Tell the building manager that the elevator in block B stopped again, it's the third time this month.",
+      "Written": "Tell the building manager that the elevator in block B stopped again, it is the third time this month.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 62,
+      "Speech": "I read the report and liked it, it just needs to explain the drop in November and fix the chart on page 7.",
+      "Written": "I read the report and liked it, as it needs to explain the drop in November and fix the chart on page 7.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 63,
+      "Speech": "We need to cancel the contract because of the delay, but we want to pay for what was already delivered.",
+      "Written": "We need to cancel the contract due to the delay, but we will pay for the goods that were already delivered.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 64,
+      "Speech": "I need proof of address and your ID, a copy is fine.",
+      "Written": "I need proof of address and your ID, a copy is fine.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 65,
+      "Speech": "Hi doctor, the test results came out and my cholesterol was 240. Do I need to come back?",
+      "Written": "Hi doctor, the test results came out and my cholesterol was 240. Do I need to come back?",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 66,
+      "Speech": "Uh, the flight is late, I'll arrive at 10, no, 11, so ask the hotel to hold the reservation.",
+      "Written": "The flight is late, I will arrive at 10, no, 11, so ask the hotel to hold the reservation.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "10"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 67,
+      "Speech": "The board approved the budget, but cut the travel money by 30 percent.",
+      "Written": "The board approved the budget, but cut the travel money by 30 percent.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 68,
+      "Speech": "Hey Bia, um, I'm running 20 minutes late, can you order me a pepperoni pizza?",
+      "Written": "Hey Bia, I'm running 20 minutes late, can you order me a pepperoni pizza?",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 69,
+      "Speech": "Dude, the game is on Sunday at 4, no, at 6, at Leo's place, bring ice.",
+      "Written": "Dude, the game is on Sunday at 4, no, at 6, at Leo's place, bring ice.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "4"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 70,
+      "Speech": "Mom, I'm in Boston, the flight was smooth, I'll call you tonight.",
+      "Written": "Mom, I'm in Boston, the flight was smooth, I'll call you tonight.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 71,
+      "Speech": "Have you seen my charger? I think I left it on the couch or in the kitchen.",
+      "Written": "Have you seen my charger? I think I left it on the couch or in the kitchen.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 72,
+      "Speech": "So I can't go to the beach on Saturday, the car is in the shop until Tuesday.",
+      "Written": "I can't go to the beach on Saturday, the car is in the shop until Tuesday.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 73,
+      "Speech": "Happy birthday, Rafa! I owe you a hug and a lunch.",
+      "Written": "Happy birthday, Rafa! I owe you a hug and a lunch.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 74,
+      "Speech": "I got the tickets, they were 45 dollars each, pay me back when you can.",
+      "Written": "I got the tickets, they were 45 dollars each, pay me back when you can.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 75,
+      "Speech": "Like, Lu said the movie is bad, but I want to see it anyway.",
+      "Written": "Lu said the movie is bad, but I want to see it anyway.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 76,
+      "Speech": "Oh, forget the supermarket, just stop by the pharmacy and get some aspirin.",
+      "Written": "Forget the supermarket, just stop by the pharmacy and get some aspirin.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "supermarket"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 77,
+      "Speech": "What was the name of that Japanese restaurant we went to in May?",
+      "Written": "What was the name of that Japanese restaurant we went to in May?",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 78,
+      "Speech": "I'm taking the dog to the vet at 2, then I'll come by to get the key.",
+      "Written": "I'm taking the dog to the vet at 2, then I'll come by to get the key.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 79,
+      "Speech": "I got the job! I start on the 2nd, I'm so happy.",
+      "Written": "I got the job! I start on the 2nd, I'm so happy.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 80,
+      "Speech": "Don't tell Ana, but the surprise party is on Friday at 8.",
+      "Written": "Don't tell Ana, but the surprise party is on Friday at 8.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 81,
+      "Speech": "So the internet went down again, I'm working from the cafe on the corner today.",
+      "Written": "The internet went down again. I'm working from the cafe on the corner today.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 82,
+      "Speech": "You bring the chairs and I'll take the grill and the charcoal.",
+      "Written": "You bring the chairs and I'll take the grill and the charcoal.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 83,
+      "Speech": "Remember to pay the car tax by the 10th, no, the 12th, and renew the insurance.",
+      "Written": "Pay the car tax by the 10th, the 12th, and renew the insurance.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "10th"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 84,
+      "Speech": "Shopping list: rice, beans, um, detergent and 6 eggs.",
+      "Written": "Shopping list: rice, beans, detergent, and 6 eggs.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 85,
+      "Speech": "Today the meeting decided to postpone the launch to October, because the certification is missing.",
+      "Written": "Today the meeting decided to postpone the launch to October, because the certification is missing.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 86,
+      "Speech": "I think the book starts slow, but the ending is worth it, mostly chapter 11.",
+      "Written": "I think the book starts slow, but the ending is worth it, mostly chapter 11.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 87,
+      "Speech": "The spare key is under the vase on the balcony.",
+      "Written": "The spare key is under the vase on the balcony.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 88,
+      "Speech": "So I ran 8 kilometers in 47 minutes, my knee hurt a little.",
+      "Written": "I ran 8 kilometers in 47 minutes, my knee hurt a little.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 89,
+      "Speech": "The client asked for two changes: remove the old logo and increase the contrast.",
+      "Written": "The client requested two changes: remove the old logo and increase the contrast.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 90,
+      "Speech": "The Wi-Fi password isn't for guests, there's a separate network for that.",
+      "Written": "The Wi-Fi password isn't for guests; there's a separate network for that.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 91,
+      "Speech": "First I sand the wall, then I apply the sealer, then I wait 4 hours and only then I paint.",
+      "Written": "First sand the wall, then apply the sealer, then wait 4 hours and only then paint.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 92,
+      "Speech": "The address is 312 Acacia Street, near the hospital, not the school.",
+      "Written": "The address is 312 Acacia Street, near the hospital, not the school.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "school"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 93,
+      "Speech": "Why does the plant have yellow leaves? It may be too much water.",
+      "Written": "Why does the plant have yellow leaves? It may be too much water.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 94,
+      "Speech": "The document is at https://example.com/guide, read it before Wednesday.",
+      "Written": "The document is at https://example.com/guide, read it before Wednesday.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 95,
+      "Speech": "Marta took over the stock and Ivan got the deliveries, starting on Monday.",
+      "Written": "Marta took over the stock and Ivan got the deliveries, starting on Monday.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 96,
+      "Speech": "Note that the patient took 500 milligrams at 8 and had no fever.",
+      "Written": "Note that the patient took 500 milligrams at 8 and had no fever.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 97,
+      "Speech": "My idea is to sell T-shirts online, starting with 3 designs and no inventory.",
+      "Written": "My idea is to sell T-shirts online, starting with 3 designs and no inventory.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 98,
+      "Speech": "Bus 175 comes every 20 minutes, but on holidays it takes longer.",
+      "Written": "Bus 175 comes every 20 minutes, but on holidays it takes longer.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 99,
+      "Speech": "The warranty covers parts and labor, it just doesn't cover drops.",
+      "Written": "The warranty covers parts and labor, it just doesn't cover drops.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 100,
+      "Speech": "I still have to change the hallway bulb and fix the gate, in that order.",
+      "Written": "I still have to change the hallway bulb and fix the gate, in that order.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    }
+  ]
+}

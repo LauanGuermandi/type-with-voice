@@ -11,4 +11,7 @@
     <PackageReference Include="NAudio.WinMM" Version="3.4.0" />
     <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.4" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Models\default-model.json" LogicalName="default-model.json" />
+  </ItemGroup>
 </Project>

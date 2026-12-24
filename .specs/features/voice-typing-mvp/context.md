@@ -94,3 +94,26 @@ App de ditado por voz no estilo do Typeless: a pessoa fala e recebe o texto limp
 
 - Arquitetura: ".NET 10 + WPF (Recomendado)".
 - Fine-tuning: "Sim, vira P1 (Recomendado)". Descrição da opção: primeiro o app ditando com o modelo pronto, depois o ajuste do 0,8B, antes de considerar a versão concluída.
+
+---
+
+## Entrega do modelo ajustado (2026-12-24)
+
+- user: "Dentro do instalador (Recomendado)". O modelo de texto ajustado vai no instalador e serve aos dois idiomas; nada é publicado. O app baixa só os arquivos de voz do idioma escolhido.
+- O arquivo fica em `models/text.gguf`, fora do Git. `default-model.json` guarda o SHA-256, conferido pelo teste e por `installer/build.ps1`.
+
+---
+
+## Visual (2026-12-24)
+
+- user: "quero estilo apple premium"; depois "não gostei do verde, use uma cor premium. melhore o cartão, esta muito fraco de leyout, talvez parecer uma cartão real, ticket".
+- Proposta: grafite e champanhe, temas claro e escuro, cartão em formato de ingresso. user: "deixe so a parte de cima do cartão. faça".
+- Consequência: o cartão não tem canhoto, código de barras nem a frase da marca. O app segue o tema do Windows. O aviso flutuante é escuro nos dois temas.
+
+---
+
+## Escolha do modelo ajustado (2026-12-24)
+
+- Casos corretos em 100 (pt-BR/en): original 76/75, primeiro ajuste 95/93, segundo ajuste 93/92. Foi adotado o segundo.
+- Motivo: em 42 falas novas por idioma, lidas uma a uma, o primeiro ajuste escrevia errado ("Precisado que você", "Você se o ônibus") e mudava pedidos. A nota não mede isso, porque só procura palavras.
+- Falha rara do segundo: responder em outro idioma. `LanguageGuard` trata como falha do modelo e vale TEXT-11.

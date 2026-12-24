@@ -6,9 +6,10 @@ using TypeWithVoice.Core.Speech;
 namespace TypeWithVoice.Core.Dictation;
 
 /// <summary>Keeps one language's engines in memory and the dictation session that uses them.</summary>
+/// <param name="textModel">The file of the text model, the same for every language.</param>
 /// <param name="partsFor">Joins the engines with the microphone, the windows and the settings.</param>
 public sealed class DictationFactory(
-    Func<string, ITranscriber, ITextCleaner, DictationParts> partsFor, PrivacyLog log) : IModelHost, IDisposable
+    string textModel, Func<string, ITranscriber, ITextCleaner, DictationParts> partsFor, PrivacyLog log) : IModelHost, IDisposable
 {
     private readonly SemaphoreSlim _oneAtATime = new(1, 1);
     private Engines? _engines;
@@ -46,7 +47,7 @@ public sealed class DictationFactory(
         var transcriber = new ParakeetTranscriber(modelFolder);
         try
         {
-            var cleaner = new LocalCleaner(Path.Combine(modelFolder, ModelCatalog.TextModel), language);
+            var cleaner = new LocalCleaner(textModel, language, DefaultTextModel.Current.WithExamples);
             var session = new DictationSession(partsFor(language, transcriber, cleaner));
             session.StageChanged += log.Stage;
             session.Finished += log.Outcome;

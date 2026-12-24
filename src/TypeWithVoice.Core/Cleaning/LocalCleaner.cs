@@ -21,7 +21,7 @@ public sealed class LocalCleaner : ITextCleaner, IDisposable
 
     static LocalCleaner() => NativeLogConfig.llama_log_set((LLamaLogLevel _, string _) => { });
 
-    public LocalCleaner(string modelPath, string language, bool withExamples = true)
+    public LocalCleaner(string modelPath, string language, bool withExamples)
     {
         _language = language;
         _withExamples = withExamples;
@@ -84,6 +84,11 @@ public sealed class LocalCleaner : ITextCleaner, IDisposable
         if (Tokens(written) >= limit - 1)
         {
             throw new CleaningFailedException("The model did not finish the text.");
+        }
+
+        if (LanguageGuard.IsTranslated(transcript, written, _language))
+        {
+            throw new CleaningFailedException("The model translated the text.");
         }
 
         return PromptBuilder.Finish(transcript, tone, written);

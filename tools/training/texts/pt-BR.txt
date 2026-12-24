@@ -142,6 +142,123 @@ Guarde a resposta em memória por {30/45/90} segundos.
 Escreva a resposta em {JSON/XML}.
 Não mostre detalhes internos nos erros.
 Atualize a documentação.
+# Planilha de gastos
+Eu divido o aluguel com {dois amigos/minha irmã/um colega} e quero controlar os gastos.
+Monte uma planilha de gastos com {três/quatro/cinco} abas, uma para cada pessoa, com o total no fim.
+Pinte de {vermelho/amarelo/laranja} os gastos acima de {80/120/250} reais, mas só os do mês atual.
+Calcule quanto cada um deve pagar, sem contar o {mercado/gás/seguro}.
+Mande o resumo para o nosso grupo todo dia {5/10/28}, em até {três/quatro/seis} linhas.
+Eu comecei a anotar em {maio/agosto/outubro}, então deixe os meses anteriores em branco.
+Não some os gastos repetidos, porque às vezes nós dois anotamos a mesma conta.
+Deixe a planilha protegida com senha, para ninguém mudar as fórmulas sem querer.
+# Discurso
+Escreva um discurso para {o casamento do meu primo/a formatura da minha sobrinha/a aposentadoria do meu chefe}, em no máximo {200/250/350} palavras.
+Conte a história do {acampamento/primeiro emprego/jogo de vôlei}, mas sem citar o apelido dele.
+Faça uma piada leve no meio, sem falar de {dinheiro/idade/futebol}.
+Agradeça {aos meus tios/à equipe/aos professores}, que ajudaram a pagar tudo.
+Termine com um brinde curto, de {uma frase/duas frases}.
+Eu fico nervoso em público, então use frases curtas, fáceis de falar.
+Marque as pausas com {um traço/um asterisco/reticências}, para eu saber onde respirar.
+# Loja virtual
+Eu vendo {velas/bijuterias/cadernos} e quero uma loja virtual simples, com até {15/25/60} produtos.
+Mostre a foto, o preço e o estoque de cada produto, nessa ordem.
+Aceite {Pix e cartão/boleto e Pix}, com parcelas em até {três/seis/dez} vezes sem juros.
+Esconda os produtos sem estoque, mas mantenha a página deles no ar.
+Calcule a entrega pelo CEP, menos para {Santos/Olinda/Pelotas}, onde eu mesma entrego.
+Envie um cupom de {5/8/12} por cento para quem abandonar a compra, só uma vez por cliente.
+Escreva os textos em primeira pessoa, como se eu estivesse conversando.
+Guarde os dados dos clientes por {seis/doze} meses, por causa da lei.
+# Pesquisa
+Pesquise {três/quatro/cinco} marcas de {colchão/bicicleta/impressora} que custem menos de {800/1200/1900} reais.
+Compare a garantia, o peso e a nota dos clientes em uma tabela, com uma linha por marca.
+Descarte as marcas sem assistência em {Londrina/Maceió/Joinville}, mesmo que sejam mais baratas.
+Diga qual você compraria e por quê, em {duas/três} frases.
+Use só fontes de {2024/2025}, com o endereço de cada uma no final.
+Eu tenho dor nas costas, então dê mais peso ao conforto do que ao preço.
+Se duas empatarem, escolha a que entrega mais rápido.
+# Código em equipe
+Trabalho em um projeto com {três/quatro/seis} pessoas, e o código está sem padrão.
+Crie um guia de estilo curto, de uma página, com exemplos de certo e errado.
+Mova as funções de {data/moeda/texto} para um arquivo separado, sem mudar o comportamento.
+Troque os nomes em português por nomes em inglês, exceto nas mensagens para o usuário.
+Rode a verificação antes de cada envio, mas permita pular em caso de urgência.
+Se um teste falhar, mostre o nome dele e a linha do erro, em vez da lista inteira.
+Faça isso em {duas/três/quatro} etapas, começando pela pasta {pagamento/relatorios/estoque}.
+Não toque na pasta {legado/externo/antigo}, porque outra equipe cuida dela.
+# Jardim
+Tenho uma varanda de {4/6/9} metros, com sol só de manhã, e quero plantar {temperos/flores/suculentas}.
+Sugira {cinco/seis/oito} espécies fáceis, que não façam mal para {gatos/cachorros/crianças}.
+Explique quanta água cada uma precisa no {verão/inverno}, em uma frase por planta.
+Desenhe a posição dos vasos em texto, com os maiores no fundo.
+Calcule a terra necessária para {três/cinco/dez} vasos de {8/15/20} litros.
+Avise quais devo comprar já crescidas, em vez de plantar a semente.
+Monte um calendário de adubo até {novembro/março/junho}, sem produtos químicos.
+# Relatório de viagem
+Escreva um relatório da minha viagem a {Recife/Belém/Cuiabá}, em {uma/duas} páginas.
+Eu visitei {quatro/seis/nove} lojas e conversei com os gerentes de todas.
+Fechei {dois/três/cinco} contratos, principalmente com lojas {pequenas/de bairro/de roupa}.
+Perdi um voo na {segunda/quinta/sexta}, por causa da neblina.
+Gastei {640/980/1.300} reais com hotel, sem contar a comida.
+Separe os gastos por dia, em uma tabela.
+Não cite o nome dos gerentes, só o das lojas.
+Termine com {duas/três} sugestões para a próxima viagem.
+# Reforma da cozinha
+Escolha os materiais certos para reformar uma cozinha de {8/11/14} metros.
+Eu já troquei {o piso/a pia/a janela} no ano passado, então isso fica como está.
+Pintei as paredes de {branco/bege/cinza}, mas a tinta descascou perto do fogão.
+Quero armários até o teto, de preferência sem puxador.
+O pedreiro cobrou {3/5/7} mil reais, fora o material.
+Monte a ordem das etapas, da mais suja para a mais limpa.
+Diga o que posso fazer sozinho, mesmo que demore mais.
+# Carta de recomendação
+Escreva uma carta de recomendação para {Beatriz/Leandro/Tainá}, que trabalhou comigo por {três/quatro/seis} anos.
+Nós cuidamos juntos do setor de {compras/qualidade/logística}, em {Joinville/Sorocaba/Londrina}.
+A carta é para uma vaga de {coordenação/pesquisa/supervisão}, fora do Brasil.
+Conte que o time cresceu de {4/6} para {15/20} pessoas nesse período.
+Eu fui chefe direto durante todo o tempo, menos nos últimos {dois/três} meses.
+Mantenha a carta em meia página, com um tom sincero.
+Não mencione salário nem o motivo da saída.
+# Gastos da casa
+Faça uma planilha para controlar os gastos de uma casa com {três/quatro/cinco} pessoas.
+No mês passado nós gastamos {4.200/5.100/6.800} reais, quase tudo com {mercado/remédio/transporte}.
+Separe o que é fixo do que muda, em abas diferentes.
+Pinte de {amarelo/roxo/vermelho} o que passar do limite, inclusive nos meses antigos.
+Eu tentei usar um aplicativo antes, mas desisti porque pedia a senha do banco.
+Some tudo no fim de cada semana, menos o aluguel.
+Faça funcionar no {LibreOffice/Google Sheets/Excel 2016}, sem macros.
+# Discurso de casamento
+Escreva um discurso para o casamento da minha {irmã/prima/amiga}, de no máximo {três/quatro/cinco} minutos.
+Conheci o noivo em {2014/2017/2020}, em um curso de {cerâmica/dança/mergulho}.
+Nós moramos na mesma rua por {cinco/oito/dez} anos, perto da padaria.
+Inclua uma história engraçada, mas que não deixe ninguém com vergonha.
+Agradeça aos pais dos dois, principalmente à minha {avó/tia/madrinha}.
+Evite frases prontas e piadas sobre {sogra/idade/dinheiro}.
+Deixe um espaço no fim para o brinde.
+# Migração de servidor
+Planeje a mudança do nosso servidor de {Windows/Ubuntu/CentOS} para {Debian/Rocky Linux/FreeBSD}.
+Ontem eu copiei {90/140/300} gigas de dados, e a cópia falhou no final.
+Reiniciei a máquina {duas/três} vezes, sem resultado.
+O sistema pode ficar parado por {uma/duas/três} horas, só de madrugada.
+Confira a cópia antes de desligar o servidor antigo, não depois.
+Mantenha os endereços atuais, exceto o de {e-mail/arquivos/testes}.
+Prepare um jeito de voltar atrás, caso algo dê errado.
+Anote cada comando em um arquivo, com a hora.
+# Aulas de violão
+Monte um plano de estudo de violão para {dois/três/seis} meses.
+Eu toquei {teclado/bateria/flauta} quando era criança, mas esqueci quase tudo.
+Comprei um violão {usado/de nylon/elétrico} na semana passada, por {380/520/750} reais.
+Tenho {20/30/45} minutos por dia, menos aos {sábados/domingos}.
+Comece pelos acordes simples, sem teoria.
+Inclua {quatro/seis/oito} músicas brasileiras, de fácil para difícil.
+Indique quando devo trocar as cordas, mesmo que elas não quebrem.
+# Reclamação ao banco
+Escreva uma reclamação ao meu banco sobre uma cobrança de {75/160/290} reais.
+Eu cancelei o {seguro/cartão/pacote} em {março/julho/outubro}, por telefone.
+Liguei {três/quatro/cinco} vezes depois disso, e ninguém resolveu.
+Recebi um protocolo só na última ligação, que durou {40/50} minutos.
+Peça a devolução do valor, com juros.
+Dê um prazo de {cinco/dez/quinze} dias para a resposta.
+Seja firme, sem ameaças.
 = mensagens
 o relatório ficou pronto, eu mando pra você {hoje/amanhã/na segunda} | O relatório ficou pronto. Enviarei a você {1}. | O relatório ficou pronto. Mando pra você {1}. | O relatório ficou pronto. Eu mando para você {1}.
 a gente precisa trocar o horário da aula pras {14/16/19} horas | Precisamos alterar o horário da aula para as {1} horas. | A gente precisa trocar o horário da aula pras {1} horas. | A gente precisa trocar o horário da aula para as {1} horas.
@@ -167,3 +284,145 @@ faltam {5/12/20} minutos pra eu sair {do trabalho/da escola} | Faltam {1} minuto
 eu já paguei {a luz/o condomínio/o seguro}, só falta {a água/o gás/o imposto} | Já paguei {1}. Falta apenas {2}. | Já paguei {1}, só falta {2}. | Eu já paguei {1}. Só falta {2}.
 primeiro a gente mede {a sala/o quintal/a janela}, depois compra o material | Primeiro medimos {1}, depois compramos o material. | Primeiro a gente mede {1}, depois compra o material. | Primeiro a gente mede {1}, depois compra o material.
 o médico mandou tomar o remédio {2/3/4} vezes por dia, sem {café/álcool/leite} | O médico recomendou tomar o remédio {1} vezes por dia, sem {2}. | O médico mandou tomar o remédio {1} vezes por dia, sem {2}. | O médico mandou tomar o remédio {1} vezes por dia, sem {2}.
+oi {Camila/Bruno/Teresa}, você deixou {o guarda-chuva/a jaqueta/os óculos} aqui em casa ontem | Olá, {1}. Você deixou {2} aqui em casa ontem. | Oi {1}, você deixou {2} aqui em casa ontem. | Oi, {1}. Você deixou {2} aqui em casa ontem.
+{Fábio/Lívia/Marina}, a apresentação é na {terça/quinta} às {8/11/14} horas, na sala do segundo andar, traz o projetor | {1}, a apresentação será na {2} às {3} horas, na sala do segundo andar. Por favor, traga o projetor. | {1}, a apresentação é na {2} às {3} horas, na sala do segundo andar. Traz o projetor. | {1}, a apresentação é na {2} às {3} horas, na sala do segundo andar. Traga o projetor.
+não fala nada pro {Caio/Sérgio/Tiago}, mas ele vai ganhar uma {bicicleta/guitarra/câmera} de presente | Não comente nada com o {1}, mas ele ganhará uma {2} de presente. | Não fala nada pro {1}, mas ele vai ganhar uma {2} de presente. | Não fale nada para o {1}, mas ele vai ganhar uma {2} de presente.
+queria trocar minha {matrícula/reserva/consulta} de {abril/maio} para {junho/setembro}, de preferência de manhã | Gostaria de trocar minha {1} de {2} para {3}, de preferência de manhã. | Queria trocar minha {1} de {2} pra {3}, de preferência de manhã. | Queria trocar minha {1} de {2} para {3}, de preferência de manhã.
+comprei {as passagens/os remédios/as tintas}, deu {130/210/460} reais no total, depois a gente divide | Comprei {1}. O total foi de {2} reais. Depois dividimos. | Comprei {1}, deu {2} reais no total, depois a gente divide. | Comprei {1}. Deu {2} reais no total. Depois a gente divide.
+é a {segunda/quarta/quinta} vez que {a internet/o sistema/o alarme} cai essa semana, e ninguém me explicou o motivo | É a {1} vez que {2} cai nesta semana, e ninguém me explicou o motivo. | É a {1} vez que {2} cai essa semana, e ninguém me explicou o motivo. | É a {1} vez que {2} cai nesta semana, e ninguém me explicou o motivo.
+deixa {a janela/a bagagem/o carro} pra lá, só tranca {o portão/a porta/o armário} e leva a chave | Não se preocupe com {1}. Apenas tranque {2} e leve a chave. | Deixa {1} pra lá, só tranca {2} e leva a chave. | Deixe {1} para lá. Só tranque {2} e leve a chave.
+eu quero {o reembolso/uma peça nova/outro técnico}, não {um vale/um pedido de desculpas/mais prazo}, porque já esperei {20/35/60} dias | Quero {1}, não {2}, pois já esperei {3} dias. | Quero {1}, não {2}, porque já esperei {3} dias. | Eu quero {1}, não {2}, porque já esperei {3} dias.
+o manual está em https://exemplo.org/{ajuda/manual/regras}, assina a última página antes de {quinta/sábado/segunda} | O manual está em https://exemplo.org/{1}. Por favor, assine a última página antes de {2}. | O manual tá em https://exemplo.org/{1}, assina a última página antes de {2}. | O manual está em https://exemplo.org/{1}. Assine a última página antes de {2}.
+o {vizinho/gerente/pintor} prometeu terminar em {duas/três} semanas, só que ele ainda nem começou {o muro/a pintura/o piso} | O {1} prometeu terminar em {2} semanas, porém ainda não começou {3}. | O {1} prometeu terminar em {2} semanas, só que ainda nem começou {3}. | O {1} prometeu terminar em {2} semanas, só que ele ainda nem começou {3}.
+preciso que você {assine/revise/devolva} {o recibo/a planta/a procuração} até {segunda/quarta/o dia 20} | Por favor, {1} {2} até {3}. | Preciso que você {1} {2} até {3}. | Preciso que você {1} {2} até {3}.
+eu preciso que alguém {busque/receba/pese} {as caixas/a encomenda/o material} {hoje/amanhã cedo/depois do almoço} | Preciso que alguém {1} {2} {3}. | Preciso que alguém {1} {2} {3}. | Eu preciso que alguém {1} {2} {3}.
+quero que você {leia/corrija/resuma} {o capítulo/o anexo/a ata} antes da {reunião/viagem/entrevista} | Gostaria que você {1} {2} antes da {3}. | Quero que você {1} {2} antes da {3}. | Quero que você {1} {2} antes da {3}.
+eu queria que você {olhasse/medisse/testasse} {o motor/a tomada/o portão} quando puder | Gostaria que você {1} {2} quando puder. | Queria que você {1} {2} quando puder. | Eu queria que você {1} {2} quando puder.
+fala pro {Vítor/Samuel/Antônio} que {a peça/o boleto/a chave} já chegou | Diga ao {1} que {2} já chegou. | Fala pro {1} que {2} já chegou. | Fale para o {1} que {2} já chegou.
+fala pra {Júlia/Rosana/Patrícia} que eu vou {atrasar/faltar/voltar mais cedo} | Diga à {1} que vou {2}. | Fala pra {1} que eu vou {2}. | Fale para a {1} que eu vou {2}.
+pergunta pra {Denise/Aline/Cíntia} se ela viu {meu casaco/o controle/a nota fiscal} | Pergunte à {1} se ela viu {2}. | Pergunta pra {1} se ela viu {2}. | Pergunte para a {1} se ela viu {2}.
+você pode {segurar/embrulhar/pesar} {o pacote/a mala/o bolo} pra mim | Você poderia {1} {2} para mim? | Você pode {1} {2} pra mim? | Você pode {1} {2} para mim?
+quero agradecer a todos pelo {carinho/esforço/convite} | Gostaria de agradecer a todos pelo {1}. | Quero agradecer a todos pelo {1}. | Quero agradecer a todos pelo {1}.
+preciso de {uma escada/um carregador/um tradutor} pra {quinta/hoje à noite/o fim de semana} | Preciso de {1} para {2}. | Preciso de {1} pra {2}. | Preciso de {1} para {2}.
+tô {procurando/vendendo/consertando} {um sofá/uma moto/um violino} e queria sua opinião | Estou {1} {2} e gostaria da sua opinião. | Tô {1} {2} e queria sua opinião. | Estou {1} {2} e queria sua opinião.
+traz {o guarda-sol/a extensão/os copos} e deixa com {a recepção/o Vicente/minha mãe} | Por favor, traga {1} e deixe com {2}. | Traz {1} e deixa com {2}. | Traga {1} e deixe com {2}.
+= frases
+Preciso comprar um presente antes que as lojas fechem.
+Preciso de mais tempo para pensar.
+Preciso saber quem ficou com a chave do depósito.
+Quero dormir cedo hoje porque amanhã tem prova.
+Quero aprender a nadar ainda neste ano.
+Quero agradecer ao professor que me ajudou.
+Queria entender por que a luz fica piscando.
+Queria marcar um jantar com os colegas antigos.
+Queria que as aulas fossem mais curtas.
+Gosto de caminhar na praia quando está vazia.
+Gostei muito da comida, mas o lugar é barulhento.
+Estou lendo um livro sobre a história do sal.
+Estou sem voz desde ontem.
+Estou tentando parar de comer doce.
+Estava chovendo quando a gente saiu do cinema.
+Fui ao mercado e esqueci o que ia comprar.
+Fiz um bolo de milho e levei para a vizinha.
+Vi um gato preto no telhado da padaria.
+Vou pintar o quarto no próximo feriado.
+Vou precisar de ajuda para subir o armário.
+Vamos almoçar naquele lugar perto da estação?
+Vamos deixar a conversa para outro dia.
+Acho que perdi meus óculos no ônibus.
+Acho melhor a gente sair antes do trânsito.
+Não acho justo dividir a conta em partes iguais.
+Não consigo abrir o arquivo que você mandou.
+Não gostei do final do filme.
+Não precisa trazer nada, só venha.
+Não sei cozinhar feijão sem panela de pressão.
+Nunca vi tanta gente em uma fila.
+Nem todo mundo recebeu o convite.
+Ninguém avisou que a rua estava fechada.
+Alguém deixou a torneira aberta a noite toda.
+Todo mundo riu quando o cachorro entrou na sala.
+Cada um leva a própria toalha.
+Quem vai cuidar das crianças na sexta?
+Quando começa o curso de fotografia?
+Onde você guardou a furadeira?
+Como faço para tirar mancha de vinho?
+Por que o elevador está parado de novo?
+Quantas pessoas cabem na van?
+Qual ônibus passa perto do museu?
+Será que ainda tem ingresso para hoje?
+Você viu se a janela ficou aberta?
+Você conhece alguém que conserta relógio?
+Você tinha razão sobre o caminho mais curto.
+Vocês podem começar sem mim.
+Ele disse que volta assim que terminar.
+Ela mora no quinto andar e não tem elevador.
+Ela me ensinou a costurar quando eu era pequeno.
+Eles venderam a casa e foram morar no interior.
+O avô dela faz cem anos em agosto.
+O banco fecha mais cedo na véspera de feriado.
+O barulho vem do ventilador, não da geladeira.
+O café daqui é forte, do jeito que eu gosto.
+O carteiro passou, mas não tinha ninguém em casa.
+O frio chegou de repente e pegou todos de surpresa.
+A bateria do celular não dura nem meio dia.
+A cadeira balança porque um pé é mais curto.
+A gente combinou de se encontrar na praça.
+A menina da recepção foi muito atenciosa.
+A neve cobriu a estrada inteira.
+A reunião terminou sem nenhuma decisão.
+As plantas morreram porque ninguém regou.
+As férias passaram rápido demais.
+Os pães acabam antes das oito.
+Os meninos dormiram no caminho de volta.
+Um amigo meu trabalha com abelhas.
+Uma das lâmpadas queimou durante o jantar.
+Esse remédio dá muito sono.
+Essa música me lembra a casa da minha tia.
+Isso não muda o que combinamos.
+Aquele parque tem um lago com patos.
+Minha irmã chega de trem no sábado.
+Meu dente dói quando tomo água gelada.
+Nosso time perdeu nos últimos segundos.
+Depois do almoço, passo aí para buscar o casaco.
+Antes de sair, feche o gás.
+Hoje de manhã encontrei uma carta antiga.
+Ontem à noite faltou água no prédio.
+Amanhã acordo cedo para ver o sol nascer.
+Às vezes prefiro ficar em silêncio.
+De vez em quando ele aparece sem avisar.
+Se fizer sol, vamos ao clube.
+Se der errado, tentamos de outro jeito.
+Quando eu terminar de lavar a louça, ligo para você.
+Enquanto ela cozinha, eu arrumo a mesa.
+Mesmo cansado, ele ficou até o fim.
+Talvez eu mude de emprego no ano que vem.
+Tomara que o voo não atrase.
+Tenho medo de altura desde criança.
+Tenho dúvidas sobre a segunda parte do texto.
+Tem um buraco enorme na frente da garagem.
+Faz tempo que não chove assim.
+Falta pouco para acabar a obra da escola.
+Esqueci a senha do cofre outra vez.
+Lembra daquele restaurante que tinha música ao vivo?
+Olhe a panela para mim enquanto atendo a porta.
+Coma alguma coisa antes de tomar o comprimido.
+Espere a tinta secar antes de encostar.
+Escolha uma cor clara para a parede do corredor.
+Fale mais devagar, por favor.
+Fale com o síndico sobre o vazamento da garagem.
+Diga a eles que mudei de ideia.
+Conte para sua avó como foi a apresentação.
+Pergunte se eles aceitam cartão.
+Cuidado com o degrau quebrado na entrada.
+Obrigado por ficar com o cachorro no fim de semana.
+Desculpe, não ouvi o telefone tocar.
+Boa sorte na entrevista de amanhã.
+Que bom que vocês fizeram as pazes.
+Combinado, então levo o suco e o gelo.
+Sonhei que estava atrasado para um casamento.
+Pensei em mudar o quadro para a outra parede.
+Trabalhei a semana toda e ainda não terminei.
+Passei três horas esperando o ônibus.
+Achei uma moeda antiga no quintal.
+Comecei a correr para dormir melhor.
+Resolvi vender a bicicleta que ninguém usa.

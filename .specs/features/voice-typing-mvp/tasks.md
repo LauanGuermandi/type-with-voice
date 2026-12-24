@@ -86,7 +86,7 @@ T23 → T24 → T25 → T26 → T27 → T28 → T29 → T30
 ### Phase 7: Nuvem e divulgação
 
 ```
-T30 → T31 → T32 → T33 → T34 → T35 → T36
+T30 → T31 → T32 → T33 → T34 → T35 → T36 → T37
 ```
 
 ---
@@ -640,6 +640,25 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 ---
 
+### T37: Aplicar o visual premium
+
+**What**: Grafite e champanhe nos temas claro e escuro, e cartão em formato de ingresso só com a parte de cima
+**Where**: `src/TypeWithVoice.App/Brand/`
+**Depends on**: T36
+**Reuses**: Telas e estilos de T18 a T35
+**Requirement**: BRAND-01, BRAND-03, BRAND-04, CARD-01, CARD-05
+
+**Done when**:
+
+- [ ] Cada tela fotografada e olhada nos dois temas
+- [ ] Texto de cada seção legível sobre o fundo real, nos dois temas
+- [ ] Gate full passa, sem reduzir o total de testes
+
+**Tests**: unit
+**Gate**: full
+
+---
+
 ### T30: Escolher o modelo padrão
 
 **What**: Treinar por completo e adotar o ajustado somente se vencer
@@ -650,10 +669,10 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] Relatórios dos dois modelos guardados em `tools/Evaluate/reports/`
-- [ ] 10 ditados de aceite passam por inteiro
-- [ ] 5 requisito(s) com teste próprio, de sucesso e de falha quando houver
-- [ ] Gate full passa, sem reduzir o total de testes
+- [x] Relatórios dos dois modelos guardados em `tools/Evaluate/reports/`
+- [x] 10 ditados de aceite passam por inteiro
+- [x] 5 requisito(s) com teste próprio, de sucesso e de falha quando houver
+- [x] Gate full passa, sem reduzir o total de testes
 
 **Tests**: integration
 **Gate**: full
@@ -1001,11 +1020,16 @@ Proof: run models | passed EDGE-03
 **C75** - WHEN the settings window is resized to 800 x 600 THEN the system SHALL keep every control reachable. (EDGE-04, AC 4)
 Proof: run unit | passed EDGE-04
 
+**C76** - WHILE the app is open the system SHALL use the light or dark colors chosen in Windows, including after that choice changes, with a contrast of at least 4.5:1 for text. (BRAND-04, AC 4)
+Proof: run unit | passed BRAND-04
+
 ---
 
 ## Handoff
 
 **Settled mid-build:** user: "existem modelo menores que façam isso?" - a avaliação de T24 também mede um modelo de limpeza de 350M. O usuário não escolheu subagentes: a execução é feita na conversa principal.
+**Order:** T28 foi feita antes do resultado do notebook, que depende do usuário. T31 a T36 foram feitas antes de T30, porque não usam o modelo escolhido e o treino ocupava a placa de vídeo.
+**Added after approval:** T37 e BRAND-04, com o visual aprovado pelo usuário - user: "deixe so a parte de cima do cartão. faça".
 **Dispatched:** none
 **Walked:** none
 

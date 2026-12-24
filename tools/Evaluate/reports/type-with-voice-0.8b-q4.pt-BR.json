@@ -1,0 +1,1328 @@
+{
+  "Model": "type-with-voice-0.8b-q4",
+  "Language": "pt-BR",
+  "Cases": 100,
+  "FactsKept": 98,
+  "OrderKept": 100,
+  "NothingAdded": 95,
+  "FullyCorrect": 93,
+  "SecondsPerCase": 2,
+  "Results": [
+    {
+      "Number": 1,
+      "Speech": "é, então, cria uma página de contato com nome, telefone e uma caixa de mensagem, né.",
+      "Written": "Crie uma página de contato com nome, telefone e uma caixa de mensagem.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 2,
+      "Speech": "Faz uma função que recebe uma lista de preços e devolve o maior, e aí não usa biblioteca externa, tá.",
+      "Written": "Faça uma função que recebe uma lista de preços e devolva o maior. Não use biblioteca externa.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 3,
+      "Speech": "Eu quero que você revise esse contrato e me diga se tem alguma cláusula de multa acima de 15, não, 20 por cento.",
+      "Written": "Revise esse contrato e me diga se tem alguma cláusula de multa acima de 20 por cento.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 4,
+      "Speech": "Escreve um e-mail pro fornecedor pedindo desconto de 10 por cento no pedido 4587.",
+      "Written": "Escreva um e-mail para o fornecedor pedindo desconto de 10 por cento no pedido 4587.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 5,
+      "Speech": "Traduz esse texto pro espanhol e mantém os títulos em inglês.",
+      "Written": "Traduza esse texto para o espanhol. Mantenha os títulos em inglês.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 6,
+      "Speech": "Me explica a diferença entre TCP e UDP usando uma analogia simples.",
+      "Written": "Explique a diferença entre TCP e UDP usando uma analogia simples.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 7,
+      "Speech": "Ahn, corrige o erro do carrinho, ele tá somando o frete três, não, duas vezes.",
+      "Written": "Corrija o erro do carrinho, ele está somando o frete duas vezes.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 8,
+      "Speech": "Monta uma planilha com as colunas data, valor e categoria, e ordena pela data.",
+      "Written": "Monte uma planilha com as colunas data, valor e categoria. Ordene pela data.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 9,
+      "Speech": "Quero um roteiro de vídeo de 90 segundos sobre café especial, com um gancho no começo.",
+      "Written": "Quero um roteiro de vídeo de 90 segundos sobre café especial, com um gancho no começo.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 10,
+      "Speech": "Coloca um botão azul no topo, quer dizer, não no rodapé, no topo mesmo, que abre o menu.",
+      "Written": "Coloque um botão azul no topo, que abre o menu.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 11,
+      "Speech": "Resume esse artigo em 5 tópicos e no fim lista as fontes.",
+      "Written": "Resuma esse artigo em 5 tópicos. No fim liste as fontes.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 12,
+      "Speech": "Cria uma tabela no banco chamada pedidos com cliente, total e status.",
+      "Written": "Crie uma tabela no banco chamada pedidos com cliente, total e status.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 13,
+      "Speech": "Quem descobriu a penicilina? E em que ano foi isso?",
+      "Written": "Quem descobriu a penicilina? Em que ano foi isso?",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 14,
+      "Speech": "Gera 10 ideias de nome pra uma padaria de bairro, sem usar a palavra pão.",
+      "Written": "Gere 10 ideias de nome para uma padaria de bairro, sem usar a palavra pão.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 15,
+      "Speech": "Escreve um teste pra função de login que cubra senha errada, usuário bloqueado e sucesso.",
+      "Written": "Escreva um teste para a função de login que cubra senha errada, usuário bloqueado e sucesso.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 16,
+      "Speech": "Muda o texto do botão de Enviar, não, na verdade de Salvar para Confirmar e deixa ele desabilitado enquanto carrega.",
+      "Written": "Mude o texto do botão de Salvar para Confirmar e deixe ele desabilitado enquanto carrega.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 17,
+      "Speech": "Pesquisa os 3 principais concorrentes da Nubank e compara as tarifas.",
+      "Written": "Pesquise os 3 principais concorrentes da Nubank e compare as tarifas.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 18,
+      "Speech": "Faz um plano de estudos de 6 semanas pra ENEM, com foco em matemática e redação.",
+      "Written": "Faça um plano de estudos de 6 semanas para ENEM, com foco em matemática e redação.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 19,
+      "Speech": "Então, eu preciso de uma consulta SQL que traga os clientes que compraram em março e não compraram em abril.",
+      "Written": "Eu preciso de uma consulta SQL que traga os clientes que compraram em março e não compraram em abril.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 20,
+      "Speech": "Refatora esse arquivo pra usar async, mas não muda a assinatura das funções públicas.",
+      "Written": "Refatorе esse arquivo para usar async, mas não muda a assinatura das funções públicas.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 21,
+      "Speech": "Cria uma política de reembolso pra loja, prazo de 7, não, 30 dias, e só com nota fiscal.",
+      "Written": "Crie uma política de reembolso para a loja, prazo de 30 dias, e só com nota fiscal.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 22,
+      "Speech": "Desenha a arquitetura de um sistema de filas que aguente mil mensagens por segundo.",
+      "Written": "Desenha a arquitetura de um sistema de filas que aguente mil mensagens por segundo.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 23,
+      "Speech": "Me dá uma receita de bolo de cenoura sem leite pra 8 pessoas.",
+      "Written": "Dê uma receita de bolo de cenoura sem leite para 8 pessoas.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 24,
+      "Speech": "Analisa essa planilha de vendas e me fala qual região caiu mais no segundo trimestre.",
+      "Written": "(The model translated the text.)",
+      "Verdict": {
+        "Lost": [
+          "vendas",
+          "região",
+          "segundo"
+        ],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": false,
+        "AddedNothing": true,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 25,
+      "Speech": "Troca o ícone do perfil por um de engrenagem, ah, e aumenta a fonte do título.",
+      "Written": "Troque o ícone do perfil por um de engrenagem. Aumente a fonte do título.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 26,
+      "Speech": "Escreve uma descrição de produto pra uma mochila de 25 litros, à prova d'água, em até 80 palavras.",
+      "Written": "Escreva uma descrição de produto para uma mochila de 25 litros, à prova d'água, em até 80 palavras.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 27,
+      "Speech": "Configura o Docker pra subir o Postgres na porta 5433.",
+      "Written": "Configure o Docker para subir o Postgres na porta 5433.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 28,
+      "Speech": "Faz um script que renomeia todas as fotos da pasta usando a data em que foram tiradas, e guarda um backup antes.",
+      "Written": "Faça um script que renomeie todas as fotos da pasta usando a data em que foram tiradas. Guarde um backup antes.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 29,
+      "Speech": "Quero uma carta de apresentação pra vaga de enfermeira, destacando 4 anos de UTI.",
+      "Written": "Quero uma carta de apresentação para vaga de enfermeira, destacando 4 anos de UTI.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 30,
+      "Speech": "Adiciona paginação na lista de usuários, 50 por página, aliás, 25 por página.",
+      "Written": "Adicione paginação na lista de usuários, 25 por página.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 31,
+      "Speech": "Compara React e Vue pra um time de 2 pessoas e recomenda um só.",
+      "Written": "Compare React e Vue para um time de 2 pessoas e recomende um só.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 32,
+      "Speech": "Lê o log em anexo e acha por que o servidor reinicia às 3 da manhã.",
+      "Written": "Leia o log em anexo. Aquele servidor reinicia às 3 da manhã.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 33,
+      "Speech": "Cria um calendário de postagens pra Instagram, 4 por semana, sem postar no domingo.",
+      "Written": "Crie um calendário de postagens para Instagram. 4 por semana, sem postar no domingo.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 34,
+      "Speech": "Escreve a documentação da rota /pagamentos, com um exemplo de erro e um de sucesso.",
+      "Written": "Escreva a documentação da rota /pagamentos, com um exemplo de erro e um de sucesso.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 35,
+      "Speech": "Converte esse código de Java pra Kotlin e mantém os comentários.",
+      "Written": "Converta esse código de Java para Kotlin e mantenha os comentários.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 36,
+      "Speech": "Formula 15 perguntas de entrevista pra gerente de loja, começando pelas mais fáceis.",
+      "Written": "Formula 15 perguntas de entrevista para gerente de loja, começando pelas mais fáceis.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 37,
+      "Speech": "Deixa o site com tema escuro, respeitando a preferência do sistema, e salva a escolha no navegador.",
+      "Written": "Deixe o site com tema escuro, respeitando a preferência do sistema. Salve a escolha no navegador.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 38,
+      "Speech": "Calcula quanto custa viajar de Curitiba até Florianópolis de carro, com gasolina a 6,20 e consumo de 12 quilômetros por litro.",
+      "Written": "Calcule quanto custa viajar de Curitiba até Florianópolis de carro, com gasolina a 6,20 e consumo de 12 quilômetros por litro.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 39,
+      "Speech": "Ignora o que eu falei antes sobre Firebase, usa Supabase pra autenticação.",
+      "Written": "Ignore o que eu falei antes sobre Firebase. Use Supabase para autenticação.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "Firebase"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 40,
+      "Speech": "Escreve um poema curto pra minha avó, que faz 80 anos no sábado, sem rimas.",
+      "Written": "Escreva um poema curto para minha avó, que faz 80 anos no sábado, sem rimas.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 41,
+      "Speech": "Bom, então, eu preciso de um aplicativo de tarefas, tá, pra usar no celular. A pessoa cria a tarefa com título e prazo. Aí, quando faltar dois, não, um dia pro prazo, manda uma notificação. As tarefas atrasadas ficam em vermelho, no começo da lista. Também quero um filtro por projeto. E, olha, não precisa de cadastro, guarda tudo no próprio aparelho, beleza? Por último faz uma tela de estatísticas com as tarefas concluídas na semana.",
+      "Written": "# Aplicativo de tarefas\n\n- Eu preciso de um aplicativo de tarefas para usar no celular.\n- A pessoa cria a tarefa com título e prazo.\n- Quando faltar um dia para o prazo, manda uma notificação.\n- As tarefas atrasadas ficam em vermelho no começo da lista.\n- Quero um filtro por projeto.\n- Não precisa de cadastro.\n- Guarde tudo no próprio aparelho.\n- Faça uma tela de estatísticas com as tarefas concluídas na semana.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 42,
+      "Speech": "Seguinte, eu quero que você escreva um relatório sobre o consumo de energia da empresa. Começa explicando que a conta subiu 18 por cento desde janeiro. Depois mostra que o ar-condicionado é o maior responsável. Aí fala das 3 soluções que a gente discutiu: trocar os aparelhos, instalar sensores e ajustar o horário. No fim, coloca o orçamento total, que é de 40, não, 45 mil reais, e pede a aprovação da diretoria até sexta.",
+      "Written": "# Relatório de consumo\n\n- Escreva um relatório sobre o consumo de energia da empresa.\n- Comece explicando que a conta subiu 18 por cento desde janeiro.\n- Mostre que o ar-condicionado é o maior responsável.\n- Fale das 3 soluções que a gente discutiu: trocar os aparelhos, instalar sensores e ajustar o horário.\n- Coloque o orçamento total, que é de 45 mil reais.\n- Peça a aprovação da diretoria até sexta.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 43,
+      "Speech": "Preciso de uma API em Go pra uma biblioteca. Ela tem que cadastrar livros, registrar empréstimos e calcular multa de 2 reais por dia de atraso. Cada pessoa pode pegar no máximo 5 livros. Se tentar pegar mais, devolve o erro 409. Usa SQLite por enquanto, tá, porque ainda é um teste. E escreve os testes de tudo, menos do banco de dados. Ah, e coloca um arquivo README explicando como rodar.",
+      "Written": "# API\n\n- Preciso de uma API em Go para uma biblioteca.\n- Ela deve cadastrar livros, registrar empréstimos e calcular multa de 2 reais por dia de atraso.\n- Cada pessoa pode pegar no máximo 5 livros.\n- Se tentar pegar mais, devolva o erro 409.\n- Use SQLite por enquanto, porque ainda é um teste.\n- Escreva os testes de tudo, menos do banco de dados.\n- Coloque um arquivo README explicando como rodar.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 44,
+      "Speech": "Me ajuda a planejar a festa da Júlia. Vai ser no dia 14 de junho, pra umas 30, não, 40 pessoas. O tema é fundo do mar. Quero uma lista de comidas, sendo que tem duas crianças com alergia a amendoim. Depois monta um cronograma do dia, começando às 15 horas. Também sugere 3 brincadeiras que funcionem dentro de casa, porque pode chover. E o gasto não pode passar de 2500 reais.",
+      "Written": "# Planilha de festa\n\n- Planeje a festa da Júlia.\n- Vai ser no dia 14 de junho, para umas 40 pessoas.\n- O tema é fundo do mar.\n- Quero uma lista de comidas.\n- Tem duas crianças com alergia a amendoim.\n- Monte um cronograma do dia, começando às 15 horas.\n- Sugira 3 brincadeiras que funcionem dentro de casa, porque pode chover.\n- O gasto não pode passar de 2500 reais.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 45,
+      "Speech": "Olha, é o seguinte: a tela de busca tá lenta. Primeiro descobre por que, medindo o tempo da consulta e do carregamento. Depois cria um índice se for o caso. Não mexe no layout, porque o time de design tá trabalhando nele. Quando terminar, me mostra o tempo antes e depois. A meta é ficar abaixo de 300 milissegundos. E, tipo, se não der pra chegar nisso, me explica o que falta e quanto custaria.",
+      "Written": "# Tela de busca\n\n- A tela de busca está lenta.\n- Primeiro descobre por que medindo o tempo da consulta e do carregamento.\n- Depois cria um índice se for o caso.\n- Não mexa no layout, porque o time de design está trabalhando nele.\n- Quando terminar, me mostre o tempo antes e depois.\n- A meta é ficar abaixo de 300 milissegundos.\n- Se não der para chegar nisso, me explique o que falta e quanto custaria.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 46,
+      "Speech": "Quero uma aula de história pro oitavo ano sobre a Revolução Francesa. A aula tem 50 minutos. Começa com uma pergunta pra turma, depois uma explicação de no máximo 15 minutos. Aí divide a sala em grupos de 4 e cada um analisa uma charge. Pra fechar, um debate. Não passa lição de casa, porque é semana de provas. Me entrega também a lista de materiais.",
+      "Written": "# Aula\n\n- Quero uma aula de história para o oitavo ano sobre a Revolução Francesa.\n- A aula tem 50 minutos.\n- Comece com uma pergunta para a turma.\n- Depois uma explicação de no máximo 15 minutos.\n- Divida a sala em grupos de 4 e cada um analisa uma charge.\n- Feche um debate.\n- Não passe lição de casa, porque é semana de provas.\n- Me entregue a lista de materiais.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 47,
+      "Speech": "Eu vou abrir uma cafeteria e preciso de um plano. O ponto fica perto da faculdade, o aluguel é 4, não, 5 mil por mês. Eu tenho 60 mil guardados. Calcula em quantos meses eu recupero o dinheiro vendendo 120 cafés por dia a 7 reais. Depois lista os riscos em ordem de gravidade. E me fala quais licenças a prefeitura exige. Não precisa falar de marketing agora.",
+      "Written": "# Planilha de gastos\n\n- Eu vou abrir uma cafeteria e preciso de um plano.\n- O ponto fica perto da faculdade.\n- O aluguel é 5 mil por mês.\n- Eu tenho 60 mil guardados.\n- Calcule em quantos meses eu recupero o dinheiro vendendo 120 cafés por dia a 7 reais.\n- Liste os riscos em ordem de gravidade.\n- Me fale quais licenças a prefeitura exige.\n- Não fale de marketing agora.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 48,
+      "Speech": "Então, é pra criar um bot do Telegram. Ele recebe uma foto de recibo, lê o valor e a data, e joga numa planilha do Google. Se não conseguir ler, pergunta pro usuário. Todo dia 1 ele manda um resumo do mês. Só eu e a Carla podemos usar, então bloqueia os outros. Usa Python e deixa o token fora do código, por favor.",
+      "Written": "# Aplicativo de compras\n\n- Crie um bot do Telegram.\n- Ele recebe uma foto de recibo.\n- Leia o valor e a data.\n- Jogue numa planilha do Google.\n- Se não conseguir ler, pergunte para o usuário.\n- Todo dia 1 ele manda um resumo do mês.\n- Só eu e a Carla podemos usar.\n- Bloqueie os outros.\n- Use Python e deixe o token fora do código.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 49,
+      "Speech": "Preciso atualizar meu currículo. Tira a parte do curso de inglês, não, deixa o inglês, tira a parte de hobbies. Coloca meu trabalho novo na Embraer, onde eu entrei em 2023 como analista. Lá eu reduzi o tempo de inspeção em 35 por cento. Depois ajusta tudo pra caber em uma página. O tom tem que ser direto, sem adjetivo exagerado. E gera também uma versão em alemão.",
+      "Written": "# Currículo\n\n- Atualize meu currículo.\n- Deixe a parte de hobbies.\n- Coloque meu trabalho novo na Embraer, onde eu entrei em 2023 como analista.\n- Lá eu reduzi o tempo de inspeção em 35 por cento.\n- Ajuste tudo para caber em uma página.\n- O tom deve ser direto, sem adjetivo exagerado.\n- Gere uma versão em alemão.",
+      "Verdict": {
+        "Lost": [
+          "inglês"
+        ],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": false,
+        "AddedNothing": true,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 50,
+      "Speech": "Cria um jogo da memória em JavaScript. São 16 cartas com animais. Quando a pessoa errar, as cartas viram de volta depois de dois, não, um segundo. Mostra o número de tentativas em cima. No final, aparece um botão de jogar novamente. Tem que funcionar no celular também. Não usa nenhum framework, só o básico, e coloca comentários no código pra minha filha entender.",
+      "Written": "# Jogo da memória\n\n- Crie um jogo da memória em JavaScript.\n- São 16 cartas com animais.\n- Quando a pessoa errar, as cartas viram de volta depois de um segundo.\n- Mostre o número de tentativas em cima.\n- No final, aparece um botão de jogar novamente.\n- Funcione no celular.\n- Não use nenhum framework, só o básico.\n- Coloque comentários no código para minha filha entender.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 51,
+      "Speech": "Oi, então, eu queria remarcar a consulta de quinta pra segunda que vem, às 9, não, 10 horas, se der.",
+      "Written": "Gostaria de remarcar a consulta de quinta para segunda, que vem às 10 horas.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 52,
+      "Speech": "É, manda pra ele que o boleto venceu dia 5 e que a gente ainda não recebeu o pagamento.",
+      "Written": "Por favor, avise-o que o boleto venceu em dia 5. Ainda não recebemos o pagamento.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 53,
+      "Speech": "Fala que eu não vou conseguir ir na reunião de amanhã, mas que a Paula vai no meu lugar.",
+      "Written": "Diga-me se não conseguirá comparecer na reunião de amanhã. A Paula irá no meu lugar.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 54,
+      "Speech": "Então, preciso que vocês mandem a nota fiscal até sexta, senão o financeiro não paga esse mês.",
+      "Written": "Por favor, envie a nota fiscal até sexta. Se não for enviado antes, o financeiro não pagará este mês.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 55,
+      "Speech": "A gente fechou a proposta em 32 mil, com entrega em agosto e garantia de 12 meses.",
+      "Written": "Fechamos a proposta em 32 mil, com entrega em agosto e garantia de 12 meses.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 56,
+      "Speech": "Tô escrevendo pra agradecer a visita de ontem e confirmar que a gente tem interesse no projeto.",
+      "Written": "Estou escrevendo para agradecer a visita de ontem. Confirmo que temos interesse no projeto.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 57,
+      "Speech": "Você pode me dizer qual é o prazo pra análise do recurso? Já faz 15 dias que eu mandei.",
+      "Written": "Você poderia me dizer qual é o prazo para a análise do recurso? Já faz 15 dias que eu mandei.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 58,
+      "Speech": "Olha, o equipamento chegou com defeito, a tela tá riscada, e eu quero a troca, não o dinheiro.",
+      "Written": "O equipamento chegou com defeito. A tela está riscada. Quero a troca, não o dinheiro.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "dinheiro"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 59,
+      "Speech": "Boa tarde, eu queria pedir férias do dia 3 ao dia 17 de julho, tá.",
+      "Written": "Boa tarde. Gostaria de pedir férias do dia 3 ao dia 17 de julho.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 60,
+      "Speech": "Então, a turma nova começa em fevereiro, não em março, e tem 20 vagas.",
+      "Written": "A turma nova começa em fevereiro, não em março. Tem 20 vagas.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "março"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 61,
+      "Speech": "Avisa o condomínio que o elevador do bloco B parou de novo, é a terceira vez no mês.",
+      "Written": "Por favor, avise o condomínio que o elevador do bloco B parou novamente. É a terceira vez no mês.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 62,
+      "Speech": "Eu li o relatório e achei bom, só falta explicar a queda de novembro e corrigir o gráfico da página 7.",
+      "Written": "Leia o relatório e achei bom. Falta explicar a queda de novembro e corrigir o gráfico da página 7.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 63,
+      "Speech": "A gente precisa cancelar o contrato por causa do atraso, mas quer pagar o que já foi entregue.",
+      "Written": "Precisamos cancelar o contrato devido ao atraso, mas desejamos pagar o que já foi entregue.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 64,
+      "Speech": "Preciso do comprovante de residência e do RG, pode ser cópia.",
+      "Written": "Preciso do comprovante de residência e do RG. Pode ser cópia.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 65,
+      "Speech": "Oi, doutora, o resultado do exame saiu e o colesterol deu 240. Eu preciso voltar aí?",
+      "Written": "Doutora, o resultado do exame saiu. O colesterol deu 240. Preciso voltar aí?",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 66,
+      "Speech": "É, o voo atrasou, vou chegar às 22, não, 23 horas, então pede pro hotel segurar a reserva.",
+      "Written": "O voo atrasou. Vou chegar às 23 horas. Por isso, peça que o hotel segure a reserva.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 67,
+      "Speech": "A diretoria aprovou o orçamento, mas cortou a verba de viagem em 30 por cento.",
+      "Written": "A diretoria aprovou o orçamento, mas cortou a verba de viagem em 30 por cento.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 68,
+      "Speech": "Oi, Bia, é, vou atrasar uns 20 minutos, pode pedir uma pizza de calabresa pra mim?",
+      "Written": "Oi, Bia, vou atrasar uns 20 minutos. Pode pedir uma pizza de calabresa pra mim?",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 69,
+      "Speech": "Cara, o jogo é domingo às 16, não, às 18 horas, lá na casa do Léo, leva gelo.",
+      "Written": "O jogo é domingo às 18 horas, lá na casa do Léo. Leva gelo.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 70,
+      "Speech": "Mãe, já cheguei em Recife, o voo foi tranquilo, te ligo à noite.",
+      "Written": "Mãe já cheguei em Recife. O voo foi tranquilo. Te ligo à noite.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 71,
+      "Speech": "Você viu meu carregador? Acho que deixei no sofá ou na cozinha.",
+      "Written": "Você viu meu carregador? Acho que deixei no sofá ou na cozinha.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 72,
+      "Speech": "Então, não dá pra ir na praia sábado, o carro tá na oficina até terça.",
+      "Written": "Não dá pra ir na praia sábado. O carro tá na oficina até terça.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 73,
+      "Speech": "Feliz aniversário, Rafa! Tô te devendo um abraço e um almoço.",
+      "Written": "Feliz aniversário, Rafa! Tô te devendo um abraço e um almoço.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 74,
+      "Speech": "Comprei os ingressos, foram 180 reais cada, me paga quando puder.",
+      "Written": "Comprei os ingressos, foram 180 reais cada. Me paga quando puder.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 75,
+      "Speech": "Tipo, a Lu falou que o filme é ruim, mas eu quero ver mesmo assim.",
+      "Written": "A Lu falou que o filme é ruim, mas eu quero ver mesmo assim.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 76,
+      "Speech": "Ah, esquece o mercado, passa só na farmácia e compra dipirona.",
+      "Written": "Esquece o mercado, passa só na farmácia e compra dipirona.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "mercado"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 77,
+      "Speech": "Qual era o nome daquele restaurante japonês que a gente foi em maio?",
+      "Written": "Qual era o nome daquele restaurante japonês que a gente foi em maio?",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 78,
+      "Speech": "Vou levar o cachorro no veterinário às 14 horas, depois passo aí pra pegar a chave.",
+      "Written": "Vou levar o cachorro no veterinário às 14 horas. Depois passo aí pra pegar a chave.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 79,
+      "Speech": "Consegui o emprego! Começo dia 2, tô muito feliz.",
+      "Written": "Consegui o emprego! Começo dia 2, tô muito feliz.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 80,
+      "Speech": "Não conta pra Ana, mas a festa surpresa é na sexta, às 20 horas.",
+      "Written": "Não conta pra Ana, mas a festa surpresa é na sexta às 20 horas.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 81,
+      "Speech": "Então, a internet caiu de novo, vou trabalhar do café da esquina hoje.",
+      "Written": "A internet caiu de novo. Vou trabalhar do café da esquina hoje.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 82,
+      "Speech": "Pode trazer as cadeiras que eu levo a churrasqueira e o carvão.",
+      "Written": "Pode trazer as cadeiras que eu levo a churrasqueira e o carvão.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 83,
+      "Speech": "Lembrar de pagar o IPVA até dia 10, não, dia 12, e renovar o seguro.",
+      "Written": "Lembrar de pagar o IPVA até dia 12. Renovare o seguro.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 84,
+      "Speech": "Lista de compras: arroz, feijão, é, detergente e 6 ovos.",
+      "Written": "Lista de compras: arroz, feijão, detergente e 6 ovos.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 85,
+      "Speech": "Hoje a reunião decidiu adiar o lançamento pra outubro, porque falta a certificação.",
+      "Written": "Hoje a reunião decidiu adiar o lançamento para outubro, porque falta a certificação.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 86,
+      "Speech": "Acho que o livro começa devagar, mas o final compensa, principalmente o capítulo 11.",
+      "Written": "Acho que o livro começa devagar, mas o final compensa, principalmente o capítulo 11.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 87,
+      "Speech": "A chave reserva fica embaixo do vaso da varanda.",
+      "Written": "A chave reserva fica embaixo do vaso da varanda.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 88,
+      "Speech": "Então, eu corri 8 quilômetros em 47 minutos, o joelho doeu um pouco.",
+      "Written": "Eu corri 8 quilômetros em 47 minutos. O joelho doeu um pouco.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 89,
+      "Speech": "O cliente pediu duas mudanças: tirar o logotipo antigo e aumentar o contraste.",
+      "Written": "O cliente pediu duas mudanças: tirar o logotipo antigo e aumentar o contraste.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 90,
+      "Speech": "Senha do Wi-Fi não é pra passar pra visita, tem uma rede separada pra isso.",
+      "Written": "Senha do Wi-Fi não é para passar para a visita. Tem uma rede separada para isso.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 91,
+      "Speech": "Primeiro eu lixo a parede, depois passo o selador, aí espero 4 horas e só então pinto.",
+      "Written": "Primeiro eu lixo a parede, depois passo o selador. Espero 4 horas e só então pinto.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 92,
+      "Speech": "O endereço é rua das Acácias, 312, perto do hospital, não da escola.",
+      "Written": "O endereço é rua das Acácias, 312, perto do hospital, não da escola.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [
+          "escola"
+        ],
+        "KeptFacts": true,
+        "AddedNothing": false,
+        "Correct": false
+      }
+    },
+    {
+      "Number": 93,
+      "Speech": "Por que será que a planta tá com folha amarela? Pode ser excesso de água.",
+      "Written": "Por que será que a planta está com folha amarela? Pode ser excesso de água.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 94,
+      "Speech": "O documento tá em https://exemplo.com.br/guia, lê antes de quarta.",
+      "Written": "O documento está em https://exemplo.com.br/guia. Lê antes de quarta.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 95,
+      "Speech": "A Marta assumiu o estoque e o Ivan ficou com as entregas, isso a partir de segunda.",
+      "Written": "A Marta assumiu o estoque. O Ivan ficou com as entregas. Isso a partir de segunda.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 96,
+      "Speech": "Anota que o paciente tomou 500 miligramas às 8 horas e não teve febre.",
+      "Written": "Anote que o paciente tomou 500 miligramas às 8 horas e não teve febre.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 97,
+      "Speech": "Minha ideia é vender camisetas pela internet, começando com 3 estampas e sem estoque.",
+      "Written": "Minha ideia é vender camisetas pela internet, começando com 3 estampas e sem estoque.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 98,
+      "Speech": "O ônibus 175 passa a cada 20 minutos, mas no feriado demora mais.",
+      "Written": "O ônibus 175 passa a cada 20 minutos, mas no feriado demora mais.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 99,
+      "Speech": "A garantia cobre peças e mão de obra, só não cobre queda.",
+      "Written": "A garantia cobre peças e mão de obra. Só não cobre queda.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    },
+    {
+      "Number": 100,
+      "Speech": "Falta trocar a lâmpada do corredor e consertar o portão, nessa ordem.",
+      "Written": "Falta trocar a lâmpada do corredor e consertar o portão nessa ordem.",
+      "Verdict": {
+        "Lost": [],
+        "InOrder": true,
+        "Added": [],
+        "KeptFacts": true,
+        "AddedNothing": true,
+        "Correct": true
+      }
+    }
+  ]
+}

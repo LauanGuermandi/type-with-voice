@@ -4,6 +4,7 @@ obj/
 *.user
 TestResults/
 *.gguf
+/models/
 *.onnx
 .venv/
 __pycache__/

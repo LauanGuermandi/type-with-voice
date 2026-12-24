@@ -62,7 +62,7 @@ public sealed class LanguageSwitcherTests : IDisposable
     [Fact(DisplayName = "SETUP-02 the catalog keeps one complete package per language")]
     public void Catalog_is_complete()
     {
-        string[] names = ["encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt", "silero_vad.onnx", "text.gguf"];
+        string[] names = ["encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt", "silero_vad.onnx"];
 
         Assert.Equal(["pt-BR", "en"], ModelCatalog.All.Select(p => p.Language));
         Assert.All(ModelCatalog.All, package =>

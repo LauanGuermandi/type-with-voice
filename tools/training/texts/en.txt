@@ -142,6 +142,123 @@ Keep the answer in memory for {30/45/90} seconds.
 Write the answer in {JSON/XML}.
 Do not show internal details in errors.
 Update the documentation.
+# Expense sheet
+I share the rent with {two friends/my sister/a coworker} and I want to control the expenses.
+Make an expense sheet with {three/four/five} tabs, one for each person, with the total at the end.
+Paint the expenses above {80/120/250} dollars in {red/yellow/orange}, but only those of the current month.
+Calculate how much each one must pay, without counting the {groceries/gas/insurance}.
+Send the summary to our group every month on day {5/10/28}, in up to {three/four/six} lines.
+I started taking notes in {May/August/October}, so leave the earlier months blank.
+Do not add up repeated expenses, because sometimes we both write down the same bill.
+Keep the sheet protected with a password, so nobody changes the formulas by accident.
+# Speech
+Write a speech for {my cousin's wedding/my niece's graduation/my boss's retirement}, with at most {200/250/350} words.
+Tell the story of the {camping trip/first job/volleyball game}, but without mentioning the nickname.
+Include a light joke in the middle, without talking about {money/age/football}.
+Thank {my uncles/the team/the teachers}, who helped pay for everything.
+End with a short toast, of {one sentence/two sentences}.
+I get nervous in public, so use short sentences that are easy to say.
+Mark the pauses with {a dash/an asterisk/dots}, so I know where to breathe.
+# Online store
+I sell {candles/jewelry/notebooks} and I want a simple online store, with up to {15/25/60} products.
+Show the photo, the price and the stock of each product, in that order.
+Accept {cards and PayPal/cards and transfers}, in up to {three/six/ten} payments without interest.
+Hide the products without stock, but keep their pages online.
+Calculate the delivery by zip code, except for {Boulder/Tacoma/Salem}, where I deliver myself.
+Send a {5/8/12} percent coupon to those who abandon the purchase, only once per customer.
+Write the texts in the first person, as if I were talking.
+Keep the customer data for {six/twelve} months, because of the law.
+# Research
+Research {three/four/five} brands of {mattress/bicycle/printer} that cost less than {800/1200/1900} dollars.
+Compare the warranty, the weight and the customer rating in a table, with one row per brand.
+Discard the brands without service in {Omaha/Tulsa/Fresno}, even if they are cheaper.
+Tell me which one you would buy and why, in {two/three} sentences.
+Use only sources from {2024/2025}, with the address of each one at the end.
+I have back pain, so give more weight to comfort than to price.
+If two are tied, choose the one that delivers faster.
+# Team code
+I work on a project with {three/four/six} people, and the code has no standard.
+Create a short style guide, one page long, with examples of right and wrong.
+Move the {date/currency/text} functions to a separate file, without changing the behavior.
+Rename the variables in Portuguese to English, except in the messages to the user.
+Run the check before each push, but allow skipping it in an emergency.
+If a test fails, show its name and the line of the error, instead of the whole list.
+Do this in {two/three/four} stages, starting with the {payment/reports/stock} folder.
+Do not touch the {legacy/external/old} folder, because another team takes care of it.
+# Garden
+I have a {4/6/9} meter balcony, with sun only in the morning, and I want to plant {herbs/flowers/succulents}.
+Suggest {five/six/eight} easy species that do not harm {cats/dogs/children}.
+Explain how much water each one needs in the {summer/winter}, in one sentence per plant.
+Draw the position of the pots in text, with the largest ones at the back.
+Calculate the soil needed for {three/five/ten} pots of {8/15/20} liters.
+Tell me which ones I should buy already grown, instead of planting the seed.
+Make a fertilizer calendar until {November/March/June}, without chemicals.
+# Travel report
+Write a report of my trip to {Denver/Memphis/Tucson}, in {one/two} pages.
+I visited {four/six/nine} stores and talked to the managers of all of them.
+I closed {two/three/five} contracts, mostly with {small/neighborhood/clothing} stores.
+I missed a flight on {Monday/Thursday/Friday}, because of the fog.
+I spent {640/980/1,300} dollars on hotels, not counting the food.
+Separate the expenses by day, in a table.
+Do not mention the names of the managers, only the stores.
+End with {two/three} suggestions for the next trip.
+# Kitchen renovation
+Choose the right materials to renovate a kitchen of {110/140/180} square feet.
+I already replaced {the floor/the sink/the window} last year, so that stays as it is.
+I painted the walls {white/beige/gray}, but the paint peeled near the stove.
+I want cabinets up to the ceiling, preferably without handles.
+The builder charged {3/5/7} thousand dollars, not including the material.
+Put the steps in order, from the dirtiest to the cleanest.
+Tell me what I can do alone, even if it takes longer.
+# Recommendation letter
+Write a recommendation letter for {Beatrice/Leonard/Tanya}, who worked with me for {three/four/six} years.
+We ran the {purchasing/quality/logistics} department together, in {Omaha/Tulsa/Boise}.
+The letter is for a {coordination/research/supervision} job, outside the country.
+Say that the team grew from {4/6} to {15/20} people in that period.
+I was the direct manager the whole time, except for the last {two/three} months.
+Keep the letter to half a page, with a sincere tone.
+Do not mention the salary or the reason for leaving.
+# Home expenses
+Make a spreadsheet to track the expenses of a home with {three/four/five} people.
+Last month we spent {4,200/5,100/6,800} dollars, almost all of it on {groceries/medicine/transport}.
+Separate what is fixed from what changes, in different tabs.
+Paint in {yellow/purple/red} whatever goes over the limit, including in the old months.
+I tried an app before, but I gave up because it asked for the bank password.
+Add everything up at the end of each week, except the rent.
+Make it work in {LibreOffice/Google Sheets/Excel 2016}, without macros.
+# Wedding speech
+Write a speech for the wedding of my {sister/cousin/friend}, {three/four/five} minutes long at most.
+I met the groom in {2014/2017/2020}, in a {pottery/dance/diving} class.
+We lived on the same street for {five/eight/ten} years, near the bakery.
+Include a funny story, but one that embarrasses nobody.
+Thank the parents of both, especially my {grandmother/aunt/godmother}.
+Avoid clichés and jokes about {in-laws/age/money}.
+Leave some room at the end for the toast.
+# Server migration
+Plan the move of our server from {Windows/Ubuntu/CentOS} to {Debian/Rocky Linux/FreeBSD}.
+Yesterday I copied {90/140/300} gigabytes of data, and the copy failed at the end.
+I restarted the machine {two/three} times, without success.
+The system can be down for {one/two/three} hours, only at dawn.
+Check the copy before turning off the old server, not after.
+Keep the current addresses, except for the {email/file/test} one.
+Prepare a way to go back, in case something goes wrong.
+Write down each command in a file, with the time.
+# Guitar lessons
+Create a guitar study plan for {two/three/six} months.
+I played the {keyboard/drums/flute} as a child, but I forgot almost everything.
+I bought {a used/a nylon/an electric} guitar last week, for {180/320/450} dollars.
+I have {20/30/45} minutes a day, except on {Saturdays/Sundays}.
+Start with the simple chords, without theory.
+Include {four/six/eight} folk songs, from easy to difficult.
+Tell me when to change the strings, even if they do not break.
+# Bank complaint
+Write a complaint to my bank about a charge of {75/160/290} dollars.
+I canceled the {insurance/card/package} in {March/July/October}, by phone.
+I called {three/four/five} times after that, and nobody solved it.
+I got a case number only on the last call, which lasted {40/50} minutes.
+Ask for the money back, with interest.
+Give a deadline of {five/ten/fifteen} days for the answer.
+Be firm, without threats.
 = messages
 the report is ready, I'll send it to you {today/tomorrow/on Monday} | The report is ready. I will send it to you {1}. | The report's ready, I'll send it to you {1}. | The report is ready. I'll send it to you {1}.
 we need to change the class time to {2/4/7} in the afternoon | We need to change the class time to {1} in the afternoon. | We need to change the class time to {1} in the afternoon. | We need to change the class time to {1} in the afternoon.
@@ -167,3 +284,145 @@ there are {5/12/20} minutes left before I leave {work/school} | There are {1} mi
 I already paid {the power bill/the rent/the insurance}, only {the water/the gas/the tax} is left | I have already paid {1}. Only {2} is left. | I already paid {1}, only {2} is left. | I already paid {1}. Only {2} is left.
 first we measure the {room/yard/window}, then we buy the material | First we measure the {1}, then we buy the material. | First we measure the {1}, then we buy the material. | First we measure the {1}, then we buy the material.
 the doctor said to take the medicine {2/3/4} times a day, without {coffee/alcohol/milk} | The doctor said to take the medicine {1} times a day, without {2}. | The doctor said to take the medicine {1} times a day, without {2}. | The doctor said to take the medicine {1} times a day, without {2}.
+hi {Camille/Bruce/Teresa}, you left {your umbrella/your jacket/your glasses} at my place yesterday | Hello, {1}. You left {2} at my place yesterday. | Hi {1}, you left {2} at my place yesterday. | Hi, {1}. You left {2} at my place yesterday.
+{Fabian/Olivia/Marina}, the presentation is on {Tuesday/Thursday} at {8/11/2}, in the room on the second floor, bring the projector | {1}, the presentation is on {2} at {3}, in the room on the second floor. Please bring the projector. | {1}, the presentation's on {2} at {3}, in the room on the second floor. Bring the projector. | {1}, the presentation is on {2} at {3}, in the room on the second floor. Bring the projector.
+don't say anything to {Kyle/Sergio/Theo}, but he's getting a {bicycle/guitar/camera} as a gift | Please do not say anything to {1}, but he is getting a {2} as a gift. | Don't say anything to {1}, but he's getting a {2} as a gift. | Don't say anything to {1}, but he's getting a {2} as a gift.
+I wanted to change my {enrollment/booking/checkup} from {April/May} to {June/September}, preferably in the morning | I would like to change my {1} from {2} to {3}, preferably in the morning. | I wanted to change my {1} from {2} to {3}, preferably in the morning. | I wanted to change my {1} from {2} to {3}, preferably in the morning.
+I bought {the plane tickets/the medicine/the paint}, it was {130/210/460} dollars in total, we can split it later | I bought {1}. The total was {2} dollars. We can split it later. | I bought {1}, it was {2} dollars in total, we can split it later. | I bought {1}. It was {2} dollars in total. We can split it later.
+it's the {second/fourth/fifth} time that {the internet/the system/the alarm} fails this week, and nobody told me why | It is the {1} time that {2} fails this week, and nobody has told me why. | It's the {1} time that {2} fails this week, and nobody told me why. | It's the {1} time that {2} fails this week, and nobody told me why.
+never mind {the window/the luggage/the car}, just lock {the gate/the door/the closet} and take the key | Do not worry about {1}. Please just lock {2} and take the key. | Never mind {1}, just lock {2} and take the key. | Never mind {1}. Just lock {2} and take the key.
+I want {a refund/a new part/another technician}, not {a voucher/an apology/more time}, because I already waited {20/35/60} days | I want {1}, not {2}, because I have already waited {3} days. | I want {1}, not {2}, because I already waited {3} days. | I want {1}, not {2}, because I already waited {3} days.
+the manual is at https://example.org/{help/manual/rules}, sign the last page before {Thursday/Saturday/Monday} | The manual is at https://example.org/{1}. Please sign the last page before {2}. | The manual's at https://example.org/{1}, sign the last page before {2}. | The manual is at https://example.org/{1}. Sign the last page before {2}.
+the {neighbor/manager/painter} promised to finish in {two/three} weeks, but he hasn't even started {the wall/the painting/the floor} | The {1} promised to finish in {2} weeks, but he has not started {3} yet. | The {1} promised to finish in {2} weeks, but he hasn't even started {3}. | The {1} promised to finish in {2} weeks, but he hasn't even started {3}.
+I need you to {sign/check/return} {the receipt/the floor plan/the letter} by {Monday/Wednesday/the 20th} | Please {1} {2} by {3}. | I need you to {1} {2} by {3}. | I need you to {1} {2} by {3}.
+I need someone to {pick up/receive/weigh} {the boxes/the parcel/the supplies} {today/tomorrow morning/after lunch} | I need someone to {1} {2} {3}. | I need someone to {1} {2} {3}. | I need someone to {1} {2} {3}.
+I want you to {read/correct/summarize} {the chapter/the attachment/the minutes} before the {meeting/trip/interview} | I would like you to {1} {2} before the {3}. | I want you to {1} {2} before the {3}. | I want you to {1} {2} before the {3}.
+I'd like you to {look at/measure/test} {the engine/the outlet/the gate} when you can | I would like you to {1} {2} when you can. | I'd like you to {1} {2} when you can. | I'd like you to {1} {2} when you can.
+tell {Victor/Samuel/Anthony} that {the part/the invoice/the key} has arrived | Please tell {1} that {2} has arrived. | Tell {1} that {2} has arrived. | Tell {1} that {2} has arrived.
+tell {Julia/Rosanne/Patricia} I'm going to {be late/miss the class/come back early} | Please tell {1} that I am going to {2}. | Tell {1} I'm going to {2}. | Tell {1} I'm going to {2}.
+ask {Denise/Aline/Cynthia} if she has seen {my coat/the remote/the invoice} | Please ask {1} if she has seen {2}. | Ask {1} if she has seen {2}. | Ask {1} if she has seen {2}.
+can you {hold/wrap/weigh} {the package/the suitcase/the cake} for me | Could you please {1} {2} for me? | Can you {1} {2} for me? | Can you {1} {2} for me?
+I want to thank everyone for the {kindness/effort/invitation} | I would like to thank everyone for the {1}. | I want to thank everyone for the {1}. | I want to thank everyone for the {1}.
+I need {a ladder/a charger/a translator} for {Thursday/tonight/the weekend} | I need {1} for {2}. | I need {1} for {2}. | I need {1} for {2}.
+I'm {looking for/selling/fixing} {a sofa/a motorcycle/a violin} and I'd like your opinion | I am {1} {2} and I would like your opinion. | I'm {1} {2} and I'd like your opinion. | I'm {1} {2} and I'd like your opinion.
+bring {the chairs/the cables/the glasses} and leave them with {the front desk/Vincent/my mother} | Please bring {1} and leave them with {2}. | Bring {1} and leave them with {2}. | Bring {1} and leave them with {2}.
+= sentences
+I need to buy a gift before the shops close.
+I need more time to think.
+I need to know who has the key to the storage room.
+I want to sleep early tonight because I have a test tomorrow.
+I want to learn how to swim this year.
+I want to thank the teacher who helped me.
+I'd like to understand why the light keeps flickering.
+I'd like to set up a dinner with my old colleagues.
+I wish the classes were shorter.
+I like walking on the beach when it's empty.
+I really liked the food, but the place is noisy.
+I'm reading a book about the history of salt.
+I've had no voice since yesterday.
+I'm trying to stop eating sweets.
+It was raining when we left the movie theater.
+I went to the market and forgot what I was going to buy.
+I made a corn cake and took it to my neighbor.
+I saw a black cat on the roof of the bakery.
+I'm going to paint the bedroom on the next holiday.
+I'll need help to carry the wardrobe upstairs.
+Shall we have lunch at that place near the station?
+Let's leave this conversation for another day.
+I think I lost my glasses on the bus.
+I think we'd better leave before the traffic.
+I don't think it's fair to split the bill equally.
+I can't open the file you sent.
+I didn't like the end of the movie.
+You don't have to bring anything, just come.
+I don't know how to cook beans without a pressure cooker.
+I've never seen so many people in a line.
+Not everyone got the invitation.
+Nobody told us the street was closed.
+Someone left the tap running all night.
+Everybody laughed when the dog walked into the room.
+Each person brings their own towel.
+Who is going to look after the children on Friday?
+When does the photography course start?
+Where did you put the drill?
+How do I remove a wine stain?
+Why is the elevator stuck again?
+How many people fit in the van?
+Which bus goes near the museum?
+Are there still tickets for tonight?
+Did you see if the window was left open?
+Do you know anyone who repairs watches?
+You were right about the shorter path.
+You can all start without me.
+He said he'll come back as soon as he finishes.
+She lives on the fifth floor and there's no elevator.
+She taught me how to sew when I was little.
+They sold the house and moved to the countryside.
+Her grandfather turns one hundred in August.
+The bank closes earlier on the day before a holiday.
+The noise comes from the fan, not from the fridge.
+The coffee here is strong, just the way I like it.
+The mail carrier came, but nobody was home.
+The cold arrived suddenly and surprised everyone.
+The phone battery doesn't even last half a day.
+The chair wobbles because one leg is shorter.
+We agreed to meet at the square.
+The girl at the front desk was very kind.
+The snow covered the whole road.
+The meeting ended without any decision.
+The plants died because nobody watered them.
+The holidays went by too fast.
+The rolls sell out before eight.
+The boys slept on the way back.
+A friend of mine works with bees.
+One of the bulbs burned out during dinner.
+This medicine makes me very sleepy.
+This song reminds me of my aunt's house.
+That doesn't change what we agreed.
+That park has a pond with ducks.
+My sister arrives by train on Saturday.
+My tooth hurts when I drink cold water.
+Our team lost in the final seconds.
+After lunch, I'll stop by to pick up the coat.
+Before you leave, turn off the gas.
+This morning I found an old letter.
+Last night there was no water in the building.
+Tomorrow I'm getting up early to watch the sunrise.
+Sometimes I'd rather stay quiet.
+Every now and then he shows up without warning.
+If it's sunny, we'll go to the pool.
+If it goes wrong, we'll try another way.
+When I finish the dishes, I'll call you.
+While she cooks, I set the table.
+Even though he was tired, he stayed until the end.
+Maybe I'll change jobs next year.
+I hope the flight isn't delayed.
+I've been afraid of heights since I was a child.
+I have doubts about the second part of the text.
+There's a huge hole in front of the garage.
+It hasn't rained like this for a long time.
+The work at the school is almost done.
+I forgot the code of the safe again.
+Do you remember that restaurant with live music?
+Watch the pan for me while I get the door.
+Eat something before you take the pill.
+Wait for the paint to dry before you touch it.
+Pick a light color for the hallway wall.
+Speak more slowly, please.
+Talk to the building manager about the leak in the garage.
+Tell them I changed my mind.
+Tell your grandmother how the presentation went.
+Ask if they take cards.
+Be careful with the broken step at the entrance.
+Thank you for keeping the dog over the weekend.
+Sorry, I didn't hear the phone ring.
+Good luck with the interview tomorrow.
+I'm glad you two made up.
+Deal, I'll bring the juice and the ice.
+I dreamed I was late for a wedding.
+I thought about moving the picture to the other wall.
+I worked all week and I'm still not done.
+I spent three hours waiting for the bus.
+I found an old coin in the yard.
+I started running to sleep better.
+I decided to sell the bicycle that nobody uses.

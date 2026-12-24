@@ -23,7 +23,7 @@ try
 {
     RecordedMicrophone microphone = null!;
     var settings = new AppSettings { DefaultTone = Tone.Prompting };
-    using var factory = new DictationFactory((language, transcriber, cleaner) => new DictationParts(
+    using var factory = new DictationFactory(Path.Combine(modelFolder, DefaultTextModel.FileName), (language, transcriber, cleaner) => new DictationParts(
         language, new AudioRecorder(() => microphone), transcriber, cleaner, new TermDictionary(Path.Combine(scratch, "terms.json")),
         new NoWindow(), () => new ActiveWindow(0, Task.FromResult(new ActiveApp("", ""))), () => settings, _ => { }),
         new PrivacyLog(Path.Combine(scratch, "app.log")));

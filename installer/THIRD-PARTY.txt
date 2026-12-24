@@ -5,10 +5,11 @@ Downloaded by the app
   https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
 - Silero VAD, voice detection. License: MIT
   https://github.com/snakers4/silero-vad
-- Qwen3.5 0.8B, text model. License: Apache 2.0
-  https://huggingface.co/Qwen/Qwen3.5-0.8B
 
 Installed with the app
+- Qwen3.5 0.8B, text model. License: Apache 2.0, in LICENSE-Apache-2.0.txt
+  https://huggingface.co/Qwen/Qwen3.5-0.8B
+  The file text.gguf is a modified version: it was tuned for dictation and reduced to 4 bits for Type With Voice.
 - .NET, WPF and Windows Forms. License: MIT. https://github.com/dotnet
 - sherpa-onnx. License: Apache 2.0. https://github.com/k2-fsa/sherpa-onnx
 - ONNX Runtime. License: MIT. https://github.com/microsoft/onnxruntime

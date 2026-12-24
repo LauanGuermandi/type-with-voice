@@ -46,7 +46,7 @@ public sealed class AppHost : IDisposable
     private SetupWindow? _setupWindow;
     private Strings _strings;
 
-    public AppHost(string dataFolder, string modelsFolder, Func<string?, IAudioSource?> openMicrophone)
+    public AppHost(string dataFolder, string modelsFolder, string textModel, Func<string?, IAudioSource?> openMicrophone)
     {
         _openMicrophone = openMicrophone;
         _settings = new SettingsStore(Path.Combine(dataFolder, "settings.json"));
@@ -55,7 +55,7 @@ public sealed class AppHost : IDisposable
         _installer = new ModelInstaller(_http, modelsFolder, folder => new DriveInfo(Path.GetPathRoot(folder)!).AvailableFreeSpace);
         _keys = new ApiKeyStore(Path.Combine(dataFolder, "key.bin"));
         _stats = new UsageStats(Path.Combine(dataFolder, "stats.json"));
-        _factory = new DictationFactory((language, transcriber, cleaner) => new DictationParts(
+        _factory = new DictationFactory(textModel, (language, transcriber, cleaner) => new DictationParts(
             language, new AudioRecorder(() => _openMicrophone(_settings.Load().MicrophoneId)), transcriber, Optional(cleaner, language), _terms,
             _inserter, ActiveWindowReader.Read, _settings.Load, CopyToClipboard), _log);
         _switcher = new LanguageSwitcher(_installer, _factory, _settings, ModelCatalog.For);

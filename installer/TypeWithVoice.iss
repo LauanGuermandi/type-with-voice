@@ -1,5 +1,5 @@
 ; Built by installer/build.ps1, which passes AppVersion and AppFiles.
-; Installs for the current Windows user, without administrator rights. The app downloads the language files itself.
+; Installs for the current Windows user, without administrator rights. The text model goes inside; the app downloads the voice files of the language.
 
 #define AppName "Type With Voice"
 
@@ -35,12 +35,14 @@ Name: "pt"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [CustomMessages]
-pt.DeleteData=Apagar também os arquivos de idioma, os termos e as configurações?%n%nOs arquivos de idioma ocupam até 2,5 GB e podem ser baixados de novo.
-en.DeleteData=Also delete the language files, the terms and the settings?%n%nThe language files take up to 2.5 GB and can be downloaded again.
+pt.DeleteData=Apagar também os arquivos de idioma, os termos e as configurações?%n%nOs arquivos de idioma ocupam até 1,4 GB e podem ser baixados de novo.
+en.DeleteData=Also delete the language files, the terms and the settings?%n%nThe language files take up to 1.4 GB and can be downloaded again.
 
 [Files]
 Source: "{#AppFiles}\*"; DestDir: "{app}"; Excludes: "\runtimes\linux*,\runtimes\osx*,\runtimes\android*,\runtimes\win-arm64*"; Flags: ignoreversion recursesubdirs
+Source: "..\models\text.gguf"; DestDir: "{app}"; Flags: ignoreversion nocompression
 Source: "THIRD-PARTY.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "LICENSE-Apache-2.0.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\TypeWithVoice.exe"

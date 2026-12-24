@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using TypeWithVoice.Core.Audio;
+using TypeWithVoice.Core.Models;
 
 namespace TypeWithVoice.App;
 
@@ -27,7 +28,8 @@ public partial class App : Application
         // The installer looks for this name, so it does not replace or remove a program in use.
         _running = new Mutex(false, "TypeWithVoice.Running");
         var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TypeWithVoice");
-        _host = new AppHost(folder, Path.Combine(folder, "models"), Microphone.Open);
+        _host = new AppHost(folder, Path.Combine(folder, "models"),
+            Path.Combine(AppContext.BaseDirectory, DefaultTextModel.FileName), Microphone.Open);
         _host.QuitRequested += Shutdown;
         DispatcherUnhandledException += (_, error) => _host.LogError(error.Exception);
         ThreadPool.RegisterWaitForSingleObject(

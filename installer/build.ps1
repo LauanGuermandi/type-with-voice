@@ -4,6 +4,11 @@ $root = Split-Path $PSScriptRoot
 $files = Join-Path $root 'artifacts/app'
 if (Test-Path $files) { Remove-Item $files -Recurse -Force }
 
+# The text model is not in Git. tools/training makes it.
+$chosen = Get-Content "$root/src/TypeWithVoice.Core/Models/default-model.json" | ConvertFrom-Json
+$model = Join-Path $root 'models/text.gguf'
+if (-not (Test-Path $model) -or (Get-FileHash $model).Hash -ne $chosen.sha256) { throw "Put $($chosen.name) in $model." }
+
 dotnet publish "$root/src/TypeWithVoice.App" -c Release -r win-x64 --self-contained true -p:DebugType=none -o $files -v quiet
 if ($LASTEXITCODE -ne 0) { throw 'The app was not published.' }
 

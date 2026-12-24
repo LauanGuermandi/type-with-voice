@@ -248,6 +248,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 1. BRAND-01: The system SHALL use the name "Type With Voice" and the same logo in the installer, window, tray icon and achievements card.
 2. BRAND-02: The system SHALL show on the first screen "Fale à vontade. Sua voz não sai do seu PC." ("Speak freely. Your voice never leaves your PC." in English).
 3. BRAND-03: The system SHALL take its colors and fonts from one shared set of brand values.
+4. BRAND-04: WHILE the app is open the system SHALL use the light or dark colors chosen in Windows, including after that choice changes, with a contrast of at least 4.5:1 for text.
 
 **Independent Test**: Abrir cada superfície e conferir nome, logo e cores.
 
@@ -284,11 +285,11 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | DICT-10 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-11 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-12 | P1: Ditar em qualquer app | Design | Implementing |
-| TEXT-01 | P1: Transformar a fala | Design | Pending |
-| TEXT-02 | P1: Transformar a fala | Design | Pending |
+| TEXT-01 | P1: Transformar a fala | Design | Implementing |
+| TEXT-02 | P1: Transformar a fala | Design | Implementing |
 | TEXT-03 | P1: Transformar a fala | Design | Implementing |
-| TEXT-04 | P1: Transformar a fala | Design | Pending |
-| TEXT-05 | P1: Transformar a fala | Design | Pending |
+| TEXT-04 | P1: Transformar a fala | Design | Implementing |
+| TEXT-05 | P1: Transformar a fala | Design | Implementing |
 | TEXT-06 | P1: Transformar a fala | Design | Implementing |
 | TEXT-07 | P1: Transformar a fala | Design | Implementing |
 | TEXT-08 | P1: Transformar a fala | Design | Implementing |
@@ -326,7 +327,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | CLOUD-07 | P2: OpenRouter | - | Implementing |
 | MODEL-01 | P1: Ajustar o modelo | Design | Implementing |
 | MODEL-02 | P1: Ajustar o modelo | Design | Implementing |
-| MODEL-03 | P1: Ajustar o modelo | Design | Pending |
+| MODEL-03 | P1: Ajustar o modelo | Design | Implementing |
 | MODEL-04 | P1: Ajustar o modelo | Design | Implementing |
 | CARD-01 | P2: Cartão de conquistas | - | Implementing |
 | CARD-02 | P2: Cartão de conquistas | - | Implementing |
@@ -337,12 +338,13 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | BRAND-01 | P2: Marca | - | Implementing |
 | BRAND-02 | P2: Marca | - | Implementing |
 | BRAND-03 | P2: Marca | - | Implementing |
+| BRAND-04 | P2: Marca | - | Implementing |
 | EDGE-01 | Edge Cases | Design | Implementing |
 | EDGE-02 | Edge Cases | Design | Implementing |
 | EDGE-03 | Edge Cases | Design | Implementing |
 | EDGE-04 | Edge Cases | Design | Implementing |
 
-**Coverage:** 75 total, 0 mapped to tasks, 75 unmapped
+**Coverage:** 76 total, 0 mapped to tasks, 76 unmapped
 
 ---
 

@@ -27,6 +27,7 @@ import preflight
 MODEL = "Qwen/Qwen3.5-0.8B"
 REVISION = "2fc06364715b967f1860aea9cf38778875588b17"
 LONGEST = 768  # tokens of prompt and answer
+TOKENS_AT_ONCE = 256  # each one has 248 thousand outputs, about 0.25 GB for 256
 
 
 def download(work):
@@ -74,6 +75,7 @@ def main():
 
     import torch
     from peft import LoraConfig, get_peft_model
+    from torch.utils.checkpoint import checkpoint
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     torch.manual_seed(1)
@@ -97,10 +99,17 @@ def main():
     examples = read(options.data, tokenizer)
     held, examples = examples[:100], examples[100:]
     plan = [batch for _ in range(options.epochs) for batch in batches(examples, options.batch, rng)][:options.steps]
+    largest = max(range(len(plan)), key=lambda i: max(len(tokens) for tokens, _ in plan[i]))
+    plan[0], plan[largest] = plan[largest], plan[0]  # if the card has too little memory, the first step shows it
     warmup = max(1, len(plan) // 20)
     optimizer = torch.optim.AdamW(trainable, lr=options.rate, weight_decay=0.01)
     schedule = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda step: min(
         (step + 1) / warmup, 0.5 * (1 + math.cos(math.pi * step / len(plan)))))
+
+    def loss_of_part(states, answers):
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            outputs = causal.lm_head(states)
+        return torch.nn.functional.cross_entropy(outputs.float(), answers, reduction="sum")
 
     def loss_of(batch):
         longest = max(len(tokens) for tokens, _ in batch)
@@ -109,11 +118,14 @@ def main():
         labels = torch.tensor([l + [-100] * (longest - len(l)) for _, l in batch], device="cuda")
         mask = torch.tensor([[1] * len(t) + [0] * (longest - len(t)) for t, _ in batch], device="cuda")
         with torch.autocast("cuda", dtype=torch.bfloat16):
-            # The vocabulary has 248 thousand outputs, so they are computed only where there is an answer to learn.
             hidden = causal.model(input_ids=tokens, attention_mask=mask).last_hidden_state
-            learned = labels[:, 1:] != -100
-            outputs = causal.lm_head(hidden[:, :-1][learned])
-        return torch.nn.functional.cross_entropy(outputs.float(), labels[:, 1:][learned])
+        # The outputs of the vocabulary are large, so they are computed only for the answers, a part at a time,
+        # and computed again when the weights are adjusted, instead of being kept.
+        learned = labels[:, 1:] != -100
+        states, answers = hidden[:, :-1][learned], labels[:, 1:][learned]
+        parts = [checkpoint(loss_of_part, s, a, use_reentrant=False)
+                 for s, a in zip(states.split(TOKENS_AT_ONCE), answers.split(TOKENS_AT_ONCE))]
+        return torch.stack(parts).sum() / len(answers)
 
     def held_loss():
         model.eval()

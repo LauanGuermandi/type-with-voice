@@ -30,7 +30,7 @@ public sealed class AppHostTests : IAsyncLifetime
             Language = "pt-BR",
             Hotkey = new Hotkey(HotkeyModifiers.Control | HotkeyModifiers.Shift, Shortcut),
         });
-        _host = Ui.Run(() => new AppHost(_folder, models, _ => _microphone));
+        _host = Ui.Run(() => new AppHost(_folder, models, InstalledModels.TextModel, _ => _microphone));
         await Ui.Run(_host.StartAsync);
     }
 

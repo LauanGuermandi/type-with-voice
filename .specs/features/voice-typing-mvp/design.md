@@ -64,7 +64,7 @@ Projeto novo: não há código a reutilizar. O protótipo de medição é descar
 | ------ | ------------------ |
 | Parakeet | `org.k2fsa.sherpa.onnx` 2.0.4: v3 int8 em português, v2 int8 (só inglês) em inglês |
 | Detecção de fala | Silero VAD, pelo mesmo pacote |
-| Qwen3.5 0.8B GGUF | `LLamaSharp` 1.1.2 com `LLamaSharp.Backend.Cpu` |
+| Qwen3.5 0.8B ajustado, dentro do instalador | `LLamaSharp` 1.1.2 com `LLamaSharp.Backend.Cpu` |
 | Microfone | `NAudio` 3.4.0 |
 | Windows | `RegisterHotKey`, `SendInput`, área de transferência e DPAPI |
 | OpenRouter | HTTPS com `provider.zdr = true`; o formato exato será conferido na referência atual da API |
@@ -73,7 +73,7 @@ Projeto novo: não há código a reutilizar. O protótipo de medição é descar
 
 | Component | Location | Purpose |
 | --------- | -------- | ------- |
-| ModelInstaller | `src/TypeWithVoice.Core/Models/` | Baixar, retomar e conferir o pacote de um idioma |
+| ModelInstaller | `src/TypeWithVoice.Core/Models/` | Baixar, retomar e conferir os arquivos de voz de um idioma |
 | AudioRecorder | `src/TypeWithVoice.Core/Audio/` | Gravar em memória, até 10 minutos |
 | ParakeetTranscriber | `src/TypeWithVoice.Core/Speech/` | Transformar áudio em texto por trechos |
 | TermDictionary | `src/TypeWithVoice.Core/Terms/` | Validar termos e aplicar variantes |

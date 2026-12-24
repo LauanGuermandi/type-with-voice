@@ -53,7 +53,7 @@ public sealed class LocalDictation : IAsyncLifetime
             using var window = new TestWindow();
             using var inserter = new TextInserter();
             using var watcher = new ConnectionWatcher();
-            using (var factory = new DictationFactory((language, transcriber, cleaner) => new DictationParts(
+            using (var factory = new DictationFactory(InstalledModels.TextModel, (language, transcriber, cleaner) => new DictationParts(
                 language, new AudioRecorder(() => microphone), transcriber, cleaner, terms, inserter,
                 () => new ActiveWindow(window.Handle, Task.FromResult(new ActiveApp("Code", ""))), settings.Load, _ => { }), log))
             {

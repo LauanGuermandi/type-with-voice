@@ -14,9 +14,8 @@ public sealed class LocalCleanerFixture : IAsyncLifetime
 
     public async ValueTask InitializeAsync()
     {
-        var folder = await InstalledModels.FolderAsync("pt-BR", CancellationToken.None);
-        Portuguese = new LocalCleaner(Path.Combine(folder, ModelCatalog.TextModel), "pt-BR");
-        English = new LocalCleaner(Path.Combine(folder, ModelCatalog.TextModel), "en");
+        Portuguese = new LocalCleaner(InstalledModels.TextModel, "pt-BR", DefaultTextModel.Current.WithExamples);
+        English = new LocalCleaner(InstalledModels.TextModel, "en", DefaultTextModel.Current.WithExamples);
     }
 
     public ValueTask DisposeAsync()
