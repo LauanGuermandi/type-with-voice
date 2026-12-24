@@ -299,11 +299,11 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | PRIV-01 | P1: Ver o que acontece com a voz | Design | Implementing |
 | PRIV-02 | P1: Ver o que acontece com a voz | Design | Implementing |
 | PRIV-03 | P1: Ver o que acontece com a voz | Design | Implementing |
-| PRIV-04 | P1: Ver o que acontece com a voz | Design | Pending |
+| PRIV-04 | P1: Ver o que acontece com a voz | Design | Implementing |
 | PRIV-05 | P1: Ver o que acontece com a voz | Design | Implementing |
-| PRIV-06 | P1: Ver o que acontece com a voz | Design | Pending |
-| PRIV-07 | P1: Ver o que acontece com a voz | Design | Pending |
-| PRIV-08 | P1: Ver o que acontece com a voz | Design | Pending |
+| PRIV-06 | P1: Ver o que acontece com a voz | Design | Implementing |
+| PRIV-07 | P1: Ver o que acontece com a voz | Design | Implementing |
+| PRIV-08 | P1: Ver o que acontece com a voz | Design | Implementing |
 | PRIV-09 | P1: Ver o que acontece com a voz | Design | Implementing |
 | TONE-01 | P1: Adaptar o tom | Design | Implementing |
 | TONE-02 | P1: Adaptar o tom | Design | Implementing |

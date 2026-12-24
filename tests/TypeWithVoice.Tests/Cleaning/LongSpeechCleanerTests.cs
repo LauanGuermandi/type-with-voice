@@ -12,7 +12,7 @@ public class LongSpeechCleanerTests
         string.Join(' ', Enumerable.Repeat(name, words)) + ".";
 
     private LongSpeechCleaner.Speech Begin(Tone tone = Tone.Prompting) =>
-        new LongSpeechCleaner(_cleaner, "pt-BR").Begin(tone, TestContext.Current.CancellationToken);
+        new LongSpeechCleaner(_cleaner, "pt-BR").Begin(Task.FromResult(tone), TestContext.Current.CancellationToken);
 
     [Fact(DisplayName = "TEXT-07 a speech of more than 60 words becomes one Markdown document in spoken order")]
     public async Task Becomes_one_document_in_order()

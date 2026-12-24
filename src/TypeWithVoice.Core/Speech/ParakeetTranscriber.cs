@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Threading.Channels;
 using SherpaOnnx;
 using TypeWithVoice.Core.Audio;
@@ -12,6 +13,7 @@ public sealed class ParakeetTranscriber : ITranscriber, IDisposable
 
     private readonly OfflineRecognizer _recognizer;
     private readonly VadModelConfig _detector = new();
+    private readonly ConcurrentDictionary<Task, bool> _running = new();
 
     public ParakeetTranscriber(string modelFolder)
     {
@@ -37,7 +39,12 @@ public sealed class ParakeetTranscriber : ITranscriber, IDisposable
 
     public ITranscription Begin() => new Transcription(this);
 
-    public void Dispose() => _recognizer.Dispose();
+    /// <summary>Waits for abandoned transcriptions: the model cannot be released while it runs.</summary>
+    public void Dispose()
+    {
+        Task.WhenAll(_running.Keys).ContinueWith(_ => { }, TaskScheduler.Default).Wait();
+        _recognizer.Dispose();
+    }
 
     private string Decode(float[] samples)
     {
@@ -58,6 +65,8 @@ public sealed class ParakeetTranscriber : ITranscriber, IDisposable
         {
             _owner = owner;
             _work = Task.Run(WorkAsync);
+            _owner._running[_work] = true;
+            _work.ContinueWith(work => _owner._running.TryRemove(work, out _), TaskScheduler.Default);
         }
 
         public event Action<string>? SegmentReady;

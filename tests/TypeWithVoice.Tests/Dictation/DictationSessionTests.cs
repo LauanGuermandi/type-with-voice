@@ -42,7 +42,7 @@ public sealed class DictationSessionTests : IDisposable
     {
         _created?.Dispose();
         var session = new DictationSession(new DictationParts(language, _recorder, _transcriber, _cleaner, _terms, _inserter,
-            () => new ActiveWindow(Window, _app), () => new AppSettings(), _copied.Add), limit);
+            () => new ActiveWindow(Window, Task.FromResult(_app)), () => new AppSettings(), _copied.Add), limit);
         session.StageChanged += stage => _shown.Add(DictationMessages.Of(stage, session.Tone, language));
         session.Finished += _outcomes.Add;
         _created = session;

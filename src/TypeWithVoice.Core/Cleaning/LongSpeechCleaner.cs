@@ -10,18 +10,19 @@ public sealed partial class LongSpeechCleaner(ITextCleaner cleaner, string langu
     /// <summary>A sentence that never ends is cut here, so a block always fits the model.</summary>
     private const int LongestSentenceWords = 200;
 
-    public Speech Begin(Tone tone, CancellationToken cancellationToken) => new(cleaner, language, tone, cancellationToken);
+    /// <param name="tone">May still be unknown while the first words are spoken.</param>
+    public Speech Begin(Task<Tone> tone, CancellationToken cancellationToken) => new(cleaner, language, tone, cancellationToken);
 
     public sealed class Speech
     {
         private readonly ITextCleaner _cleaner;
         private readonly string _language;
-        private readonly Tone _tone;
+        private readonly Task<Tone> _tone;
         private readonly CancellationToken _cancellationToken;
         private readonly List<Task<string>> _blocks = [];
         private string _pending = "";
 
-        internal Speech(ITextCleaner cleaner, string language, Tone tone, CancellationToken cancellationToken) =>
+        internal Speech(ITextCleaner cleaner, string language, Task<Tone> tone, CancellationToken cancellationToken) =>
             (_cleaner, _language, _tone, _cancellationToken) = (cleaner, language, tone, cancellationToken);
 
         public void Add(string segment)
@@ -57,10 +58,13 @@ public sealed partial class LongSpeechCleaner(ITextCleaner cleaner, string langu
             }
 
             var written = await Task.WhenAll(_blocks);
-            return _tone == Tone.Prompting && isLong ? ToDocument(written, _language) : string.Join("\n\n", written);
+            return await _tone == Tone.Prompting && isLong ? ToDocument(written, _language) : string.Join("\n\n", written);
         }
 
-        private void Clean(string block) => _blocks.Add(_cleaner.CleanAsync(block, _tone, _cancellationToken));
+        private void Clean(string block) => _blocks.Add(CleanAsync(block));
+
+        private async Task<string> CleanAsync(string block) =>
+            await _cleaner.CleanAsync(block, await _tone, _cancellationToken);
     }
 
     /// <summary>One document: the first heading is the title, later ones are sections, and every sentence is an item.</summary>

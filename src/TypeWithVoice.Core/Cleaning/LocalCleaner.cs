@@ -48,8 +48,10 @@ public sealed class LocalCleaner : ITextCleaner, IDisposable
         }
     }
 
+    /// <summary>Waits for the text in progress: the model cannot be released while it runs.</summary>
     public void Dispose()
     {
+        _oneAtATime.Wait();
         _weights.Dispose();
         _oneAtATime.Dispose();
     }

@@ -48,6 +48,9 @@ public sealed class DictationSession : IDisposable
     public event Action<DictationStage>? StageChanged;
     public event Action<DictationOutcome>? Finished;
 
+    /// <summary>An error the user was told about in plain words. For the log.</summary>
+    public event Action<Exception>? Failed;
+
     public DictationStage Stage { get; private set; }
 
     /// <summary>The tone of the current or last dictation.</summary>
@@ -150,8 +153,7 @@ public sealed class DictationSession : IDisposable
         try
         {
             var window = _parts.ActiveWindow();
-            Tone = ToneResolver.Resolve(window.App, _parts.Settings());
-            _dictation = new Dictation(_parts, window.Handle, Tone);
+            _dictation = new Dictation(_parts, window.Handle, ResolveToneAsync(window));
             _parts.Recorder.Start();
             StageChanged?.Invoke(DictationStage.Listening);
         }
@@ -163,6 +165,20 @@ public sealed class DictationSession : IDisposable
         {
             End(null);
             throw;
+        }
+    }
+
+    private async Task<Tone> ResolveToneAsync(ActiveWindow window)
+    {
+        var settings = _parts.Settings();
+        try
+        {
+            return ToneResolver.Resolve(await window.App, settings);
+        }
+        catch (Exception e)
+        {
+            Failed?.Invoke(e);
+            return settings.DefaultTone;
         }
     }
 
@@ -192,8 +208,9 @@ public sealed class DictationSession : IDisposable
         {
             transcript = _parts.Terms.Apply(await dictation.Transcription.FinishAsync(CancellationToken.None));
         }
-        catch (Exception)
+        catch (Exception e)
         {
+            Failed?.Invoke(e);
             Enter(DictationStage.TranscriptionFailed);
             return;
         }
@@ -210,6 +227,7 @@ public sealed class DictationSession : IDisposable
         }
 
         _lastTranscript = transcript;
+        Tone = await dictation.Tone;
         Enter(DictationStage.Generating);
         var (text, notice) = await WriteAsync(dictation, transcript);
         var missing = FidelityChecker.Missing(transcript, text, _parts.Terms.Terms.Select(t => t.Text), _parts.Language);
@@ -225,8 +243,9 @@ public sealed class DictationSession : IDisposable
                 ? (transcript, DictationNotice.Unrevised)
                 : (_parts.Terms.Apply(written), DictationNotice.None);
         }
-        catch (Exception)
+        catch (Exception e)
         {
+            Failed?.Invoke(e);
             return (transcript, DictationNotice.Unrevised);
         }
         finally
@@ -241,8 +260,9 @@ public sealed class DictationSession : IDisposable
         {
             return await _parts.Inserter.InsertAsync(window, text);
         }
-        catch (Exception)
+        catch (Exception e)
         {
+            Failed?.Invoke(e);
             return false;
         }
     }
@@ -275,7 +295,7 @@ public sealed class DictationSession : IDisposable
     {
         private readonly CancellationTokenSource _cleaning = new();
 
-        public Dictation(DictationParts parts, nint window, Tone tone)
+        public Dictation(DictationParts parts, nint window, Task<Tone> tone)
         {
             (Window, Tone) = (window, tone);
             Writing = new LongSpeechCleaner(parts.Cleaner, parts.Language).Begin(tone, _cleaning.Token);
@@ -284,7 +304,7 @@ public sealed class DictationSession : IDisposable
         }
 
         public nint Window { get; }
-        public Tone Tone { get; }
+        public Task<Tone> Tone { get; }
         public ITranscription Transcription { get; }
         public LongSpeechCleaner.Speech Writing { get; }
         public bool IsCancelled { get; set; }
