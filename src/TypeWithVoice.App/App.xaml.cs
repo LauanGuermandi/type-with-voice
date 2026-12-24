@@ -10,6 +10,7 @@ public partial class App : Application
 
     private AppHost? _host;
     private EventWaitHandle? _open;
+    private Mutex? _running;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -23,6 +24,8 @@ public partial class App : Application
             return;
         }
 
+        // The installer looks for this name, so it does not replace or remove a program in use.
+        _running = new Mutex(false, "TypeWithVoice.Running");
         var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TypeWithVoice");
         _host = new AppHost(folder, Path.Combine(folder, "models"), Microphone.Open);
         _host.QuitRequested += Shutdown;
@@ -36,6 +39,7 @@ public partial class App : Application
     {
         _host?.Dispose();
         _open?.Dispose();
+        _running?.Dispose();
         base.OnExit(e);
     }
 }

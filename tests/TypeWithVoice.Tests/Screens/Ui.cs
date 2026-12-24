@@ -57,8 +57,12 @@ public static class Ui
         var ready = new TaskCompletionSource<Dispatcher>();
         var thread = new System.Threading.Thread(() =>
         {
-            var app = new TypeWithVoice.App.App();
-            app.InitializeComponent();
+            // Not the App class: starting it would open the real app, with the data of the person at this PC.
+            var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            app.Resources.MergedDictionaries.Add(new ResourceDictionary
+            {
+                Source = new Uri("pack://application:,,,/TypeWithVoice;component/Brand/Brand.xaml"),
+            });
             ready.SetResult(Dispatcher.CurrentDispatcher);
             Dispatcher.Run();
         })

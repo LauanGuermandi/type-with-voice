@@ -5,6 +5,12 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>TypeWithVoice</AssemblyName>
     <RootNamespace>TypeWithVoice.App</RootNamespace>
+    <Product>Type With Voice</Product>
+    <AssemblyTitle>Type With Voice</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <!-- Drawn from Brand.Logo; InstallerTests compares both. -->
+    <ApplicationIcon>Brand\logo.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en;pt-BR</SatelliteResourceLanguages>
   </PropertyGroup>
   <ItemGroup>
     <!-- Windows Forms is only used for the tray icon; its names would hide the WPF ones. -->

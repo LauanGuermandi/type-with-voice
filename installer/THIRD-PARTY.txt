@@ -1,0 +1,16 @@
+Type With Voice uses the work of others. Thank you.
+
+Downloaded by the app
+- NVIDIA Parakeet TDT 0.6B v2 and v3, speech recognition, converted for sherpa-onnx. License: CC BY 4.0
+  https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+- Silero VAD, voice detection. License: MIT
+  https://github.com/snakers4/silero-vad
+- Qwen3.5 0.8B, text model. License: Apache 2.0
+  https://huggingface.co/Qwen/Qwen3.5-0.8B
+
+Installed with the app
+- .NET, WPF and Windows Forms. License: MIT. https://github.com/dotnet
+- sherpa-onnx. License: Apache 2.0. https://github.com/k2-fsa/sherpa-onnx
+- ONNX Runtime. License: MIT. https://github.com/microsoft/onnxruntime
+- LLamaSharp and llama.cpp. License: MIT. https://github.com/SciSharp/LLamaSharp https://github.com/ggml-org/llama.cpp
+- NAudio. License: MIT. https://github.com/naudio/NAudio
