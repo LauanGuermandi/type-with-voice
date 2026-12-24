@@ -169,6 +169,39 @@
         <Setter Property="Padding" Value="8,7" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="MinWidth" Value="280" />
+        <Setter Property="Foreground" Value="{StaticResource Brand.Ink}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Brand.Focus}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <ToggleButton Focusable="False" ClickMode="Press"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border Background="{StaticResource Brand.Surface}" BorderBrush="{StaticResource Brand.Muted}"
+                                            BorderThickness="1" CornerRadius="4">
+                                        <Path Data="M0,0 L4,4 L8,0" Stroke="{StaticResource Brand.Muted}" StrokeThickness="1.5"
+                                              HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                    </Border>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <ContentPresenter Margin="10,7,30,7" MinHeight="19" VerticalAlignment="Center" IsHitTestVisible="False"
+                                          Content="{TemplateBinding SelectionBoxItem}" />
+                        <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
+                               IsOpen="{TemplateBinding IsDropDownOpen}">
+                            <Border Background="{StaticResource Brand.Surface}" BorderBrush="{StaticResource Brand.Muted}" BorderThickness="1"
+                                    CornerRadius="4" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
     <Style TargetType="ProgressBar">
         <Setter Property="Height" Value="8" />
@@ -208,7 +241,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="TabItem">
                     <Border x:Name="Frame" Background="Transparent" CornerRadius="7" Padding="14,9" Margin="0,0,0,4" Cursor="Hand">
-                        <ContentPresenter ContentSource="Header" />
+                        <ContentPresenter x:Name="Header" ContentSource="Header" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -216,8 +249,8 @@
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Frame" Property="Background" Value="{StaticResource Brand.AccentSoft}" />
-                            <Setter Property="FontWeight" Value="SemiBold" />
-                            <Setter Property="Foreground" Value="{StaticResource Brand.Accent}" />
+                            <Setter TargetName="Header" Property="TextElement.FontWeight" Value="SemiBold" />
+                            <Setter TargetName="Header" Property="TextElement.Foreground" Value="{StaticResource Brand.Accent}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

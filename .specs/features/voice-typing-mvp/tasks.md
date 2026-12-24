@@ -502,9 +502,9 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] Todos os controles são alcançáveis em 800 x 600
-- [ ] 2 requisito(s) com teste próprio, de sucesso e de falha quando houver
-- [ ] Gate quick passa, sem reduzir o total de testes
+- [x] Todos os controles são alcançáveis em 800 x 600
+- [x] 2 requisito(s) com teste próprio, de sucesso e de falha quando houver
+- [x] Gate quick passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: quick

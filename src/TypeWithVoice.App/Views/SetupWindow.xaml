@@ -4,7 +4,7 @@
         xmlns:views="clr-namespace:TypeWithVoice.App.Views"
         Style="{StaticResource Brand.Window}"
         Title="{StaticResource Brand.Name}"
-        Width="700" SizeToContent="Height" MinHeight="520" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen">
+        Width="700" SizeToContent="Height" MinHeight="440" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen">
     <StackPanel Margin="44,36">
         <StackPanel Orientation="Horizontal">
             <Image Source="{StaticResource Brand.Logo}" Width="36" Height="36" />

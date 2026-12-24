@@ -8,18 +8,18 @@ public sealed record ActiveApp(string ProcessName, string WindowTitle, string? A
 
 public static partial class ToneResolver
 {
-    private sealed record KnownApp(string Key, Tone Tone, string[] Processes, string[] Hosts, string[] Titles);
+    private sealed record KnownApp(string Key, string Name, Tone Tone, string[] Processes, string[] Hosts, string[] Titles);
 
     private static readonly KnownApp[] Known =
     [
-        new("chatgpt", Tone.Prompting, ["chatgpt"], ["chatgpt.com", "chat.openai.com"], ["ChatGPT"]),
-        new("claude", Tone.Prompting, ["claude"], ["claude.ai"], ["Claude"]),
-        new("cursor", Tone.Prompting, ["cursor"], [], []),
-        new("vscode", Tone.Prompting, ["code", "code - insiders"], ["vscode.dev"], ["Visual Studio Code"]),
-        new("outlook", Tone.Formal, ["outlook", "olk"],
+        new("chatgpt", "ChatGPT", Tone.Prompting, ["chatgpt"], ["chatgpt.com", "chat.openai.com"], ["ChatGPT"]),
+        new("claude", "Claude", Tone.Prompting, ["claude"], ["claude.ai"], ["Claude"]),
+        new("cursor", "Cursor", Tone.Prompting, ["cursor"], [], []),
+        new("vscode", "VS Code", Tone.Prompting, ["code", "code - insiders"], ["vscode.dev"], ["Visual Studio Code"]),
+        new("outlook", "Outlook", Tone.Formal, ["outlook", "olk"],
             ["outlook.live.com", "outlook.office.com", "outlook.office365.com", "outlook.cloud.microsoft"], ["Outlook"]),
-        new("gmail", Tone.Formal, [], ["mail.google.com"], ["Gmail"]),
-        new("whatsapp", Tone.Informal, ["whatsapp", "whatsapp.root"], ["web.whatsapp.com"], ["WhatsApp", "WhatsApp Web"]),
+        new("gmail", "Gmail", Tone.Formal, [], ["mail.google.com"], ["Gmail"]),
+        new("whatsapp", "WhatsApp", Tone.Informal, ["whatsapp", "whatsapp.root"], ["web.whatsapp.com"], ["WhatsApp", "WhatsApp Web"]),
     ];
 
     private static readonly HashSet<string> Browsers = new(StringComparer.OrdinalIgnoreCase)
@@ -27,13 +27,22 @@ public static partial class ToneResolver
         "chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "arc", "applicationframehost",
     };
 
+    /// <summary>The apps with a tone of their own from the start.</summary>
+    public static IReadOnlyList<(string Key, string Name)> KnownApps { get; } = [.. Known.Select(k => (k.Key, k.Name))];
+
     public static bool IsBrowser(string processName) => Browsers.Contains(processName);
 
     /// <summary>The key under which the user's tone for this app is saved.</summary>
     public static string KeyOf(ActiveApp app) => Find(app)?.Key ?? app.ProcessName.ToLowerInvariant();
 
     public static Tone Resolve(ActiveApp app, AppSettings settings) =>
-        settings.AppTones.TryGetValue(KeyOf(app), out var chosen) ? chosen : Find(app)?.Tone ?? settings.DefaultTone;
+        ToneOf(KeyOf(app), settings);
+
+    /// <param name="key">As returned by KeyOf.</param>
+    public static Tone ToneOf(string key, AppSettings settings) =>
+        settings.AppTones.TryGetValue(key, out var chosen)
+            ? chosen
+            : Known.FirstOrDefault(k => k.Key == key)?.Tone ?? settings.DefaultTone;
 
     private static KnownApp? Find(ActiveApp app)
     {

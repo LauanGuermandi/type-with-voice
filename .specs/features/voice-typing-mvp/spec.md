@@ -316,7 +316,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | TERM-03 | P1: Ensinar termos | Design | Implementing |
 | TERM-04 | P1: Ensinar termos | Design | Implementing |
 | TERM-05 | P1: Ensinar termos | Design | Implementing |
-| TERM-06 | P1: Ensinar termos | Design | Pending |
+| TERM-06 | P1: Ensinar termos | Design | Implementing |
 | CLOUD-01 | P2: OpenRouter | - | Implementing |
 | CLOUD-02 | P2: OpenRouter | - | Pending |
 | CLOUD-03 | P2: OpenRouter | - | Pending |
@@ -340,7 +340,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | EDGE-01 | Edge Cases | Design | Implementing |
 | EDGE-02 | Edge Cases | Design | Implementing |
 | EDGE-03 | Edge Cases | Design | Implementing |
-| EDGE-04 | Edge Cases | Design | Pending |
+| EDGE-04 | Edge Cases | Design | Implementing |
 
 **Coverage:** 75 total, 0 mapped to tasks, 75 unmapped
 
