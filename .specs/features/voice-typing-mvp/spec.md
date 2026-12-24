@@ -331,7 +331,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | CARD-01 | P2: Cartão de conquistas | - | Pending |
 | CARD-02 | P2: Cartão de conquistas | - | Pending |
 | CARD-03 | P2: Cartão de conquistas | - | Pending |
-| CARD-04 | P2: Cartão de conquistas | - | Pending |
+| CARD-04 | P2: Cartão de conquistas | - | Implementing |
 | CARD-05 | P2: Cartão de conquistas | - | Pending |
 | CARD-06 | P2: Cartão de conquistas | - | Pending |
 | BRAND-01 | P2: Marca | - | Pending |

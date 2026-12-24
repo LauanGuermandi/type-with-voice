@@ -3,6 +3,7 @@ using System.Windows;
 using TypeWithVoice.App;
 using TypeWithVoice.Core.Dictation;
 using TypeWithVoice.Core.Settings;
+using TypeWithVoice.Core.Stats;
 using TypeWithVoice.Tests.Audio;
 using TypeWithVoice.Tests.Models;
 using TypeWithVoice.Tests.Speech;
@@ -67,6 +68,7 @@ public sealed class AppHostTests : IAsyncLifetime
 
         Assert.Contains("Marina", window.Text);
         Assert.Contains("relatório", window.Text);
+        Assert.InRange(new UsageStats(Path.Combine(_folder, "stats.json")).Totals.Words, 6, 12);
         Assert.DoesNotContain("Marina", File.ReadAllText(Path.Combine(_folder, "logs", "app.log")));
     }
 

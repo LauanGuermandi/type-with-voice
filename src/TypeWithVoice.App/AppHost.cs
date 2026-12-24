@@ -14,6 +14,7 @@ using TypeWithVoice.Core.Diagnostics;
 using TypeWithVoice.Core.Dictation;
 using TypeWithVoice.Core.Models;
 using TypeWithVoice.Core.Settings;
+using TypeWithVoice.Core.Stats;
 using TypeWithVoice.Core.Terms;
 using TypeWithVoice.Core.Windows;
 
@@ -35,6 +36,7 @@ public sealed class AppHost : IDisposable
     private readonly TermDictionary _terms;
     private readonly PrivacyLog _log;
     private readonly ApiKeyStore _keys;
+    private readonly UsageStats _stats;
     private readonly ModelInstaller _installer;
     private readonly DictationFactory _factory;
     private readonly LanguageSwitcher _switcher;
@@ -52,6 +54,7 @@ public sealed class AppHost : IDisposable
         _log = new PrivacyLog(Path.Combine(dataFolder, "logs", "app.log"));
         _installer = new ModelInstaller(_http, modelsFolder, folder => new DriveInfo(Path.GetPathRoot(folder)!).AvailableFreeSpace);
         _keys = new ApiKeyStore(Path.Combine(dataFolder, "key.bin"));
+        _stats = new UsageStats(Path.Combine(dataFolder, "stats.json"));
         _factory = new DictationFactory((language, transcriber, cleaner) => new DictationParts(
             language, new AudioRecorder(() => _openMicrophone(_settings.Load().MicrophoneId)), transcriber, Optional(cleaner, language), _terms,
             _inserter, ActiveWindowReader.Read, _settings.Load, CopyToClipboard), _log);
@@ -250,6 +253,17 @@ public sealed class AppHost : IDisposable
             _ = stage == DictationStage.Listening ? _cancel.TrySetAsync(Escape) : _cancel.ClearAsync();
             var tone = session.Tone;
             _dispatcher.BeginInvoke(() => _overlay?.ShowStage(stage, tone));
+        };
+        session.Finished += outcome =>
+        {
+            try
+            {
+                _stats.Add(outcome.Text, outcome.Spoken);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                _log.Error(e);
+            }
         };
         session.Finished += outcome => _dispatcher.BeginInvoke(() => _overlay?.ShowOutcome(outcome));
     }
