@@ -1030,8 +1030,8 @@ Proof: run unit | passed BRAND-04
 **Settled mid-build:** user: "existem modelo menores que façam isso?" - a avaliação de T24 também mede um modelo de limpeza de 350M. O usuário não escolheu subagentes: a execução é feita na conversa principal.
 **Order:** T28 foi feita antes do resultado do notebook, que depende do usuário. T31 a T36 foram feitas antes de T30, porque não usam o modelo escolhido e o treino ocupava a placa de vídeo.
 **Added after approval:** T37 e BRAND-04, com o visual aprovado pelo usuário - user: "deixe so a parte de cima do cartão. faça".
-**Dispatched:** none
-**Walked:** none
+**Dispatched:** Verifier, uma vez, após check_proofs.py. Sem capturas, sem subagente de telas.
+**Walked:** app instalado por `TypeWithVoice-Setup.exe` (573 MB; 731 MB em disco), tema escuro, arquivos de voz pt-BR já presentes. Primeira abertura: escolha de idioma, "Baixar e continuar", "Tudo pronto para ditar". "Começar a usar": o atalho padrão já era de outro programa e as configurações pediram outro (EDGE-03). As seis seções abriram com o visual novo; Conquistas mostrou o convite (CARD-06). Com Ctrl + Alt + Shift + F9 o app pediu o microfone; o antivírus deste PC segurou o acesso até o usuário decidir, então o ditado com voz real não foi percorrido - os testes Models o cobrem com voz gravada. Segunda abertura mostrou a mesma instância. Desinstalado sem sobras na pasta do app. O passeio achou a seção invisível para leitores de tela, corrigida em 17f14cb.
 
 ---
 
