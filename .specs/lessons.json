@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 7,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "ac_gap::test clipboard insertion with a busy target window and with another process reading first",
+      "text": "Test clipboard insertion with a busy target window and with another process reading first.",
+      "signal": "ac_gap",
+      "scope": "windows",
+      "status": "candidate",
+      "features": [
+        "voice-typing-mvp"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "src/TypeWithVoice.Core/Windows/TextInserter.cs:81 (windows)"
+      ],
+      "created": "2026-12-24T20:10:04Z",
+      "last_seen": "2026-12-24T20:10:04Z"
+    },
+    {
+      "id": "L-002",
+      "key": "ac_gap::test word replacement with everyday words that differ from the term only in capitals",
+      "text": "Test word replacement with everyday words that differ from the term only in capitals.",
+      "signal": "ac_gap",
+      "scope": "terms",
+      "status": "candidate",
+      "features": [
+        "voice-typing-mvp"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "src/TypeWithVoice.Core/Terms/TermDictionary.cs:65 (terms)"
+      ],
+      "created": "2026-12-24T20:10:05Z",
+      "last_seen": "2026-12-24T20:10:05Z"
+    },
+    {
+      "id": "L-003",
+      "key": "ac_gap::test last item actions after a second run that ends with no result",
+      "text": "Test last-item actions after a second run that ends with no result.",
+      "signal": "ac_gap",
+      "scope": "dictation",
+      "status": "candidate",
+      "features": [
+        "voice-typing-mvp"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "src/TypeWithVoice.Core/Dictation/DictationSession.cs:229 (dictation)"
+      ],
+      "created": "2026-12-24T20:10:05Z",
+      "last_seen": "2026-12-24T20:10:05Z"
+    },
+    {
+      "id": "L-004",
+      "key": "weak_test::an offline test must assert that a new connection fails while it runs",
+      "text": "An offline test must assert that a new connection fails while it runs.",
+      "signal": "weak_test",
+      "scope": "tests",
+      "status": "candidate",
+      "features": [
+        "voice-typing-mvp"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tests/TypeWithVoice.Tests/Dictation/DictationFactoryTests.cs:49 (tests)"
+      ],
+      "created": "2026-12-24T20:10:05Z",
+      "last_seen": "2026-12-24T20:10:05Z"
+    },
+    {
+      "id": "L-005",
+      "key": "ac_gap::test filler removal with the same word used with meaning in the same position",
+      "text": "Test filler removal with the same word used with meaning in the same position.",
+      "signal": "ac_gap",
+      "scope": "cleaning",
+      "status": "candidate",
+      "features": [
+        "voice-typing-mvp"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "src/TypeWithVoice.Core/Cleaning/SpeechTidier.cs:37 (cleaning)"
+      ],
+      "created": "2026-12-24T20:10:05Z",
+      "last_seen": "2026-12-24T20:10:05Z"
+    },
+    {
+      "id": "L-006",
+      "key": "weak_test::bound a nothing is written test below the smallest partial write it must catch",
+      "text": "Bound a nothing-is-written test below the smallest partial write it must catch.",
+      "signal": "weak_test",
+      "scope": "tests",
+      "status": "candidate",
+      "features": [
+        "voice-typing-mvp"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tests/TypeWithVoice.Tests/Audio/AudioRecorderTests.cs:105 (tests)"
+      ],
+      "created": "2026-12-24T20:10:05Z",
+      "last_seen": "2026-12-24T20:10:05Z"
+    }
+  ]
+}
