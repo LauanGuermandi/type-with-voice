@@ -317,7 +317,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | TERM-04 | P1: Ensinar termos | Design | Pending |
 | TERM-05 | P1: Ensinar termos | Design | Pending |
 | TERM-06 | P1: Ensinar termos | Design | Pending |
-| CLOUD-01 | P2: OpenRouter | - | Pending |
+| CLOUD-01 | P2: OpenRouter | - | Implementing |
 | CLOUD-02 | P2: OpenRouter | - | Pending |
 | CLOUD-03 | P2: OpenRouter | - | Pending |
 | CLOUD-04 | P2: OpenRouter | - | Pending |
