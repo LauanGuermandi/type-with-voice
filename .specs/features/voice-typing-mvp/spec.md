@@ -268,7 +268,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | -------------- | ----- | ----- | ------ |
 | SETUP-01 | P1: Instalar em um idioma | Design | Pending |
 | SETUP-02 | P1: Instalar em um idioma | Design | Implementing |
-| SETUP-03 | P1: Instalar em um idioma | Design | Pending |
+| SETUP-03 | P1: Instalar em um idioma | Design | Implementing |
 | SETUP-04 | P1: Instalar em um idioma | Design | Implementing |
 | SETUP-05 | P1: Instalar em um idioma | Design | Implementing |
 | SETUP-06 | P1: Instalar em um idioma | Design | Implementing |
