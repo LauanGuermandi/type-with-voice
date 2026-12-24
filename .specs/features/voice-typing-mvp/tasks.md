@@ -255,9 +255,9 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] A fala que antes gerou código agora é apenas reescrita
-- [ ] 3 requisito(s) com teste próprio, de sucesso e de falha quando houver
-- [ ] Gate full passa, sem reduzir o total de testes
+- [x] A fala que antes gerou código agora é apenas reescrita
+- [x] 3 requisito(s) com teste próprio, de sucesso e de falha quando houver
+- [x] Gate full passa, sem reduzir o total de testes
 
 **Tests**: integration
 **Gate**: full

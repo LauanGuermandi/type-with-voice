@@ -7,14 +7,36 @@ using Xunit;
 
 namespace TypeWithVoice.Tests.Speech;
 
+public sealed class ParakeetFixture : IAsyncLifetime
+{
+    private readonly Dictionary<string, ParakeetTranscriber> _engines = [];
+
+    public ParakeetTranscriber For(string language) => _engines[language];
+
+    public async ValueTask InitializeAsync()
+    {
+        foreach (var language in new[] { "pt-BR", "en" })
+        {
+            _engines[language] = new ParakeetTranscriber(await InstalledModels.FolderAsync(language, CancellationToken.None));
+        }
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        foreach (var engine in _engines.Values)
+        {
+            engine.Dispose();
+        }
+
+        return ValueTask.CompletedTask;
+    }
+}
+
 [Trait("Category", "Models")]
 [Collection("Engines")]
-public class ParakeetTranscriberTests
+public class ParakeetTranscriberTests(ParakeetFixture engines) : IClassFixture<ParakeetFixture>
 {
     private static CancellationToken Token => TestContext.Current.CancellationToken;
-
-    private static async Task<ParakeetTranscriber> EngineAsync(string language) =>
-        new(await InstalledModels.FolderAsync(language, Token));
 
     private static async Task<string> TranscribeAsync(ParakeetTranscriber engine, IEnumerable<float[]> blocks)
     {
@@ -35,7 +57,7 @@ public class ParakeetTranscriberTests
     [InlineData("en", "Create a screen with a password field. Then show an error message. At the end write the tests.")]
     public async Task Transcribes_on_cpu(string language, string spoken)
     {
-        using var engine = await EngineAsync(language);
+        var engine = engines.For(language);
 
         var text = await TranscribeAsync(engine, SyntheticVoice.Say(spoken, language == "en" ? "en-US" : language).Chunk(800));
 
@@ -51,7 +73,7 @@ public class ParakeetTranscriberTests
     {
         var random = new Random(7);
         var quiet = Enumerable.Range(0, 48_000).Select(_ => (random.NextSingle() - 0.5f) * noise).ToArray();
-        using var engine = await EngineAsync("pt-BR");
+        var engine = engines.For("pt-BR");
 
         Assert.Equal("", await TranscribeAsync(engine, [quiet]));
         Assert.Equal("", await TranscribeAsync(engine, []));
@@ -60,7 +82,7 @@ public class ParakeetTranscriberTests
     [Fact(DisplayName = "SPEECH delivers a segment at a pause, before the recording ends")]
     public async Task Delivers_segment_at_pause()
     {
-        using var engine = await EngineAsync("pt-BR");
+        var engine = engines.For("pt-BR");
         using var transcription = engine.Begin();
         var first = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
         transcription.SegmentReady += text => first.TrySetResult(text);

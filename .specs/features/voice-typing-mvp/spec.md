@@ -286,16 +286,16 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | DICT-12 | P1: Ditar em qualquer app | Design | Implementing |
 | TEXT-01 | P1: Transformar a fala | Design | Pending |
 | TEXT-02 | P1: Transformar a fala | Design | Pending |
-| TEXT-03 | P1: Transformar a fala | Design | Pending |
+| TEXT-03 | P1: Transformar a fala | Design | Implementing |
 | TEXT-04 | P1: Transformar a fala | Design | Pending |
 | TEXT-05 | P1: Transformar a fala | Design | Pending |
 | TEXT-06 | P1: Transformar a fala | Design | Implementing |
 | TEXT-07 | P1: Transformar a fala | Design | Pending |
-| TEXT-08 | P1: Transformar a fala | Design | Pending |
+| TEXT-08 | P1: Transformar a fala | Design | Implementing |
 | TEXT-09 | P1: Transformar a fala | Design | Pending |
 | TEXT-10 | P1: Transformar a fala | Design | Pending |
 | TEXT-11 | P1: Transformar a fala | Design | Pending |
-| TEXT-12 | P1: Transformar a fala | Design | Pending |
+| TEXT-12 | P1: Transformar a fala | Design | Implementing |
 | PRIV-01 | P1: Ver o que acontece com a voz | Design | Pending |
 | PRIV-02 | P1: Ver o que acontece com a voz | Design | Pending |
 | PRIV-03 | P1: Ver o que acontece com a voz | Design | Implementing |

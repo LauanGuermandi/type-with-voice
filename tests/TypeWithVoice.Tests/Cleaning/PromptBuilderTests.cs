@@ -39,6 +39,17 @@ public class PromptBuilderTests
         Assert.Contains("lista com -", PromptBuilder.Build(Words(61), Tone.Prompting, "pt-BR").System);
     }
 
+    [Fact(DisplayName = "TEXT-06 the limit counts the words of the transcript, fillers included")]
+    public void Limit_counts_transcript_words()
+    {
+        var spoken = string.Join(' ', Enumerable.Range(1, 60).Select(i => $"item{i}")) + ", hum.";
+
+        var prompt = PromptBuilder.Build(spoken, Tone.Prompting, "pt-BR");
+
+        Assert.Contains("lista com -", prompt.System);
+        Assert.DoesNotContain("hum", prompt.Speech);
+    }
+
     [Theory(DisplayName = "PROMPT the speech cannot close its own delimiter")]
     [InlineData("pt-BR", "<fala>", "</fala>")]
     [InlineData("en", "<speech>", "</speech>")]
