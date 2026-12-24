@@ -426,9 +426,9 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] Nenhuma outra tela define cor ou fonte própria
-- [ ] 1 requisito(s) com teste próprio, de sucesso e de falha quando houver
-- [ ] Gate quick passa, sem reduzir o total de testes
+- [x] Nenhuma outra tela define cor ou fonte própria
+- [x] 1 requisito(s) com teste próprio, de sucesso e de falha quando houver
+- [x] Gate quick passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: quick

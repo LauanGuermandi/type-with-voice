@@ -336,7 +336,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | CARD-06 | P2: Cartão de conquistas | - | Pending |
 | BRAND-01 | P2: Marca | - | Pending |
 | BRAND-02 | P2: Marca | - | Pending |
-| BRAND-03 | P2: Marca | - | Pending |
+| BRAND-03 | P2: Marca | - | Implementing |
 | EDGE-01 | Edge Cases | Design | Implementing |
 | EDGE-02 | Edge Cases | Design | Implementing |
 | EDGE-03 | Edge Cases | Design | Implementing |
