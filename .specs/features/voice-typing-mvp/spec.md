@@ -306,11 +306,11 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | PRIV-08 | P1: Ver o que acontece com a voz | Design | Pending |
 | PRIV-09 | P1: Ver o que acontece com a voz | Design | Pending |
 | TONE-01 | P1: Adaptar o tom | Design | Implementing |
-| TONE-02 | P1: Adaptar o tom | Design | Pending |
-| TONE-03 | P1: Adaptar o tom | Design | Pending |
-| TONE-04 | P1: Adaptar o tom | Design | Pending |
-| TONE-05 | P1: Adaptar o tom | Design | Pending |
-| TONE-06 | P1: Adaptar o tom | Design | Pending |
+| TONE-02 | P1: Adaptar o tom | Design | Implementing |
+| TONE-03 | P1: Adaptar o tom | Design | Implementing |
+| TONE-04 | P1: Adaptar o tom | Design | Implementing |
+| TONE-05 | P1: Adaptar o tom | Design | Implementing |
+| TONE-06 | P1: Adaptar o tom | Design | Implementing |
 | TERM-01 | P1: Ensinar termos | Design | Implementing |
 | TERM-02 | P1: Ensinar termos | Design | Implementing |
 | TERM-03 | P1: Ensinar termos | Design | Implementing |
