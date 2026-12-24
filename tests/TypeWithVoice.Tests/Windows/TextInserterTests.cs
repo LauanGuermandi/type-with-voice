@@ -111,7 +111,8 @@ public sealed class TextInserterTests : IDisposable
             return true;
         });
         var reads = 0;
-        using var inserter = new TextInserter(_ => ++reads == 1);
+        // The first read made by this test stands for the service. The real one may also read at any time.
+        using var inserter = new TextInserter(process => process != Environment.ProcessId || ++reads == 1);
         _window.Focus();
         _window.Freeze(TimeSpan.FromSeconds(3));
 
