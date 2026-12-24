@@ -236,9 +236,9 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] Limite entre 60 e 61 palavras tem teste
-- [ ] 2 requisito(s) com teste próprio, de sucesso e de falha quando houver
-- [ ] Gate quick passa, sem reduzir o total de testes
+- [x] Limite entre 60 e 61 palavras tem teste
+- [x] 2 requisito(s) com teste próprio, de sucesso e de falha quando houver
+- [x] Gate quick passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: quick

@@ -289,7 +289,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | TEXT-03 | P1: Transformar a fala | Design | Pending |
 | TEXT-04 | P1: Transformar a fala | Design | Pending |
 | TEXT-05 | P1: Transformar a fala | Design | Pending |
-| TEXT-06 | P1: Transformar a fala | Design | Pending |
+| TEXT-06 | P1: Transformar a fala | Design | Implementing |
 | TEXT-07 | P1: Transformar a fala | Design | Pending |
 | TEXT-08 | P1: Transformar a fala | Design | Pending |
 | TEXT-09 | P1: Transformar a fala | Design | Pending |
@@ -305,7 +305,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | PRIV-07 | P1: Ver o que acontece com a voz | Design | Pending |
 | PRIV-08 | P1: Ver o que acontece com a voz | Design | Pending |
 | PRIV-09 | P1: Ver o que acontece com a voz | Design | Pending |
-| TONE-01 | P1: Adaptar o tom | Design | Pending |
+| TONE-01 | P1: Adaptar o tom | Design | Implementing |
 | TONE-02 | P1: Adaptar o tom | Design | Pending |
 | TONE-03 | P1: Adaptar o tom | Design | Pending |
 | TONE-04 | P1: Adaptar o tom | Design | Pending |
