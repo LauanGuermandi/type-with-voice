@@ -3,14 +3,21 @@ using System.Text.RegularExpressions;
 using TypeWithVoice.Core.Cleaning;
 using TypeWithVoice.Evaluate;
 
+if (args is ["chat", var examples, var chats])
+{
+    File.WriteAllLines(chats, File.ReadLines(examples).Select(TrainingChat.Of));
+    return 0;
+}
+
 if (args.Length < 4)
 {
-    Console.Error.WriteLine("Usage: Evaluate <model name> <pt-BR|en> <reports folder> <model.gguf>");
+    Console.Error.WriteLine("Usage: Evaluate <model name> <pt-BR|en> <reports folder> <model.gguf> [--no-examples]");
+    Console.Error.WriteLine("       Evaluate chat <examples.jsonl> <chats.jsonl>");
     return 1;
 }
 
 var (name, language, folder, modelPath) = (args[0], args[1], args[2], args[3]);
-using var cleaner = new LocalCleaner(modelPath, language);
+using var cleaner = new LocalCleaner(modelPath, language, withExamples: !args.Contains("--no-examples"));
 var results = new List<CaseResult>();
 var elapsed = Stopwatch.StartNew();
 foreach (var evaluated in EvaluationCase.Load(language))

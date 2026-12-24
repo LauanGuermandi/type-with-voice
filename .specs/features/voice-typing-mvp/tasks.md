@@ -614,8 +614,8 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] Um treino de 10 passos termina na placa de 8 GB
-- [ ] Gate full passa, sem reduzir o total de testes
+- [x] Um treino de 10 passos termina na placa de 8 GB
+- [x] Gate full passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: full
