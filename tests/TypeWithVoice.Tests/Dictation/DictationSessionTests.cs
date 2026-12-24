@@ -235,6 +235,18 @@ public sealed class DictationSessionTests : IDisposable
         Assert.Equal(["Crie uma tela."], _copied);
     }
 
+    [Fact(DisplayName = "TEXT-10 after a silent dictation there is no older transcript to copy")]
+    public async Task Forgets_older_original()
+    {
+        await DictateAsync();
+        _transcriber.Segments = [];
+        await DictateAsync();
+
+        Assert.False(Session.CopyOriginal());
+
+        Assert.Empty(_copied);
+    }
+
     [Theory(DisplayName = "TEXT-11 inserts the raw transcript when the cleanup fails or takes too long")]
     [InlineData(false)]
     [InlineData(true)]

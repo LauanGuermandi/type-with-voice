@@ -16,8 +16,8 @@ using Xunit;
 
 namespace TypeWithVoice.Tests.Dictation;
 
-/// <summary>One complete local dictation with real engines, a real window, and every HTTP route cut off.</summary>
-public sealed class LocalDictation : IAsyncLifetime
+/// <summary>One complete local dictation with real engines, and a real window.</summary>
+public class LocalDictation : IAsyncLifetime
 {
     public const string Bait = "abacaxi";
     private readonly DateTime _started = DateTime.UtcNow;
@@ -26,6 +26,11 @@ public sealed class LocalDictation : IAsyncLifetime
     public string WindowText { get; private set; } = "";
     public DictationOutcome? Outcome { get; private set; }
     public IReadOnlyCollection<string> OpenedSockets { get; private set; } = [];
+
+    protected virtual IDisposable? CutNetwork() => null;
+
+    /// <summary>What a program without a network gets when it asks for a connection.</summary>
+    public Exception? SocketDuringDictation { get; private set; }
 
     /// <summary>Files in the app folder, plus everything written to the temporary folder meanwhile.</summary>
     public IEnumerable<string> FilesLeft()
@@ -46,10 +51,9 @@ public sealed class LocalDictation : IAsyncLifetime
         var terms = new TermDictionary(Path.Combine(DataFolder, "terms.json"));
         var log = new PrivacyLog(Path.Combine(DataFolder, "logs", "app.log"));
 
-        var proxy = HttpClient.DefaultProxy;
-        HttpClient.DefaultProxy = new WebProxy("http://127.0.0.1:9");
-        try
+        using (CutNetwork())
         {
+            SocketDuringDictation = Record.Exception(() => NetworkOutage.NewSocket().Dispose());
             using var window = new TestWindow();
             using var inserter = new TextInserter();
             using var watcher = new ConnectionWatcher();
@@ -73,10 +77,6 @@ public sealed class LocalDictation : IAsyncLifetime
 
             OpenedSockets = watcher.Stop();
         }
-        finally
-        {
-            HttpClient.DefaultProxy = proxy;
-        }
     }
 
     public ValueTask DisposeAsync()
@@ -86,22 +86,31 @@ public sealed class LocalDictation : IAsyncLifetime
     }
 }
 
+/// <summary>The same dictation, from loading the models on, with no network.</summary>
+public sealed class OfflineDictation : LocalDictation
+{
+    protected override IDisposable CutNetwork() => new NetworkOutage();
+}
+
 [Trait("Category", "Models")]
 [Collection("Engines")]
-public class DictationFactoryTests(LocalDictation dictation) : IClassFixture<LocalDictation>
+public class DictationFactoryTests(LocalDictation dictation, OfflineDictation offline)
+    : IClassFixture<LocalDictation>, IClassFixture<OfflineDictation>
 {
     [Fact(DisplayName = "PRIV-07 a local dictation inserts the final text without a network")]
     public void Inserts_without_network()
     {
-        Assert.Contains(LocalDictation.Bait, dictation.WindowText, StringComparison.OrdinalIgnoreCase);
-        Assert.StartsWith("Crie", dictation.WindowText);
-        Assert.True(dictation.Outcome!.Inserted);
-        Assert.Equal(DictationNotice.None, dictation.Outcome.Notice);
+        Assert.IsType<SocketException>(offline.SocketDuringDictation);
+        Assert.Contains(LocalDictation.Bait, offline.WindowText, StringComparison.OrdinalIgnoreCase);
+        Assert.StartsWith("Crie", offline.WindowText);
+        Assert.True(offline.Outcome!.Inserted);
+        Assert.Equal(DictationNotice.None, offline.Outcome.Notice);
     }
 
     [Fact(DisplayName = "PRIV-06 a local dictation opens no network connection")]
     public void Opens_no_connection()
     {
+        Assert.Null(dictation.SocketDuringDictation);
         Assert.NotEmpty(dictation.WindowText);
         Assert.Empty(dictation.OpenedSockets);
     }

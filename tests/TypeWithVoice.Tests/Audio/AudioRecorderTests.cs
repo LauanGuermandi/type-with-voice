@@ -4,6 +4,11 @@ using Xunit;
 
 namespace TypeWithVoice.Tests.Audio;
 
+/// <summary>Runs alone: one test counts every byte the process writes.</summary>
+[CollectionDefinition("Disk", DisableParallelization = true)]
+public class DiskCollection;
+
+[Collection("Disk")]
 public class AudioRecorderTests
 {
     private const int TenMinutes = 9_600_000;
@@ -90,7 +95,8 @@ public class AudioRecorderTests
     [Fact(DisplayName = "PRIV-03 recording 10 minutes writes no audio to disk")]
     public void Writes_no_audio_to_disk()
     {
-        const long audioBytes = TenMinutes * sizeof(float);
+        // A quarter of a second of audio, against ten minutes spoken: room only for the test runner's own output.
+        const long runnerOutput = AudioRecorder.SampleRate * sizeof(float) / 4;
         var before = BytesWritten();
 
         var recorder = StartedRecorder();
@@ -102,7 +108,7 @@ public class AudioRecorderTests
         recorder.Erase();
 
         Assert.Equal([RecordingEnd.LimitReached], _ends);
-        Assert.InRange(BytesWritten() - before, 0, audioBytes / 8);
+        Assert.InRange(BytesWritten() - before, 0, runnerOutput);
     }
 
     private static long BytesWritten()

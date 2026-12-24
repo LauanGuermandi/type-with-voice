@@ -19,6 +19,8 @@ public class SpeechTidierTests
     [InlineData("en", "Handle left, right, up and down.")]
     [InlineData("pt-BR", "O código é dois dois sete 5 5.")]
     [InlineData("pt-BR", "Ela é boa, não é?")]
+    [InlineData("pt-BR", "Sim, é, bom.")]
+    [InlineData("pt-BR", "Isso, é, pode enviar.")]
     [InlineData("en", "I like the report that that team wrote.")]
     [InlineData("en", "Is the number on the right five five?")]
     [InlineData("pt-BR", "Hum.")]

@@ -53,6 +53,9 @@ public sealed class TestWindow : IDisposable
 
     public void MakeReadOnly() => OnWindow(() => _box.IsEnabled = false);
 
+    /// <summary>Stops answering for a while, like a program that is busy.</summary>
+    public void Freeze(TimeSpan time) => _dispatcher.BeginInvoke(() => Thread.Sleep(time));
+
     public void Close() => OnWindow(() =>
     {
         _window.Close();

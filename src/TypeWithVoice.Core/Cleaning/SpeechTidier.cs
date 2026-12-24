@@ -34,7 +34,8 @@ public static partial class SpeechTidier
     private static bool IsMeaningful(string word) =>
         word.Any(char.IsDigit) || RepeatableWord().IsMatch(word);
 
-    [GeneratedRegex(@"(?<before>^|[,.;:!?])\s*(?:(?:é|ah|hum+|ahn?|hã|eh|né|tá|hein|tipo assim|sei lá)(?=\s*[,.;:!?])\s*(?<after>[,.;:!?]))|(?<![\p{L}\p{N}])(?<before>)(?:hum+|ahn|hã|né)(?![\p{L}\p{N}])\s*(?<after>[,.;:!?]?)", RegexOptions.IgnoreCase)]
+    /// <remarks>"É" right after "sim", "não" or "isso" is an answer, not a hesitation.</remarks>
+    [GeneratedRegex(@"(?<before>^|[,.;:!?])\s*(?:(?:(?<!(?<!\p{L})(?:sim|não|isso)\s*[,.;:!?]\s*)é|ah|hum+|ahn?|hã|eh|né|tá|hein|tipo assim|sei lá)(?=\s*[,.;:!?])\s*(?<after>[,.;:!?]))|(?<![\p{L}\p{N}])(?<before>)(?:hum+|ahn|hã|né)(?![\p{L}\p{N}])\s*(?<after>[,.;:!?]?)", RegexOptions.IgnoreCase)]
     private static partial Regex PortugueseFiller();
 
     [GeneratedRegex(@"(?<before>^|[,.;:!?])\s*(?:(?:like|you know|okay|so)(?=\s*,)\s*(?<after>,))|(?<![\p{L}\p{N}])(?<before>)(?:um+|uh+|erm*|hmm+)(?![\p{L}\p{N}])\s*(?<after>[,.;:!?]?)", RegexOptions.IgnoreCase)]

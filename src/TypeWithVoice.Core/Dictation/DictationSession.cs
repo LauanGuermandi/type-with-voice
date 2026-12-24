@@ -152,6 +152,7 @@ public sealed class DictationSession : IDisposable
     {
         try
         {
+            _lastTranscript = null;
             var window = _parts.ActiveWindow();
             _dictation = new Dictation(_parts, window.Handle, ResolveToneAsync(window));
             _parts.Recorder.Start();

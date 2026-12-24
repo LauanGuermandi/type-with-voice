@@ -129,6 +129,9 @@ internal static partial class NativeMethods
     public static partial nint GetClipboardOwner();
 
     [LibraryImport("user32.dll")]
+    public static partial nint GetOpenClipboardWindow();
+
+    [LibraryImport("user32.dll")]
     public static partial uint EnumClipboardFormats(uint format);
 
     [LibraryImport("user32.dll")]

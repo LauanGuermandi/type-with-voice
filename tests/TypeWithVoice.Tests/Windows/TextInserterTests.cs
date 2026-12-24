@@ -76,8 +76,71 @@ public sealed class TextInserterTests : IDisposable
 
         Assert.False(await _inserter.InsertAsync(_window.Handle, "ditado"));
 
+        Assert.Equal("", _window.Text);
+        await _inserter.Restored;
         Assert.Equal("texto do usuário", _window.OnWindow(Clipboard.GetText));
         Assert.Equal("", _window.Text);
+    }
+
+    [Fact(DisplayName = "DICT-09 a window that pastes late gets the dictated text, never the old clipboard")]
+    public async Task Late_window_gets_dictation()
+    {
+        using var other = new TestWindow();
+        other.OnWindow(() =>
+        {
+            Clipboard.SetText("senha antiga");
+            return true;
+        });
+        _window.Focus();
+        _window.Freeze(TimeSpan.FromSeconds(3));
+
+        Assert.False(await _inserter.InsertAsync(_window.Handle, "ditado"));
+        await _inserter.Restored;
+
+        Assert.Equal("ditado", _window.Text);
+        Assert.Equal("senha antiga", other.OnWindow(Clipboard.GetText));
+    }
+
+    [Fact(DisplayName = "DICT-09 the clipboard service of Windows reading the text does not count as a paste")]
+    public async Task Service_read_is_not_a_paste()
+    {
+        using var other = new TestWindow();
+        other.OnWindow(() =>
+        {
+            Clipboard.SetText("senha antiga");
+            return true;
+        });
+        var reads = 0;
+        using var inserter = new TextInserter(_ => ++reads == 1);
+        _window.Focus();
+        _window.Freeze(TimeSpan.FromSeconds(3));
+
+        var inserted = inserter.InsertAsync(_window.Handle, "ditado");
+        await Task.Delay(500, TestContext.Current.CancellationToken);
+        Assert.Equal("ditado", other.OnWindow(Clipboard.GetText));
+
+        Assert.False(await inserted);
+        await inserter.Restored;
+        Assert.Equal("ditado", _window.Text);
+        Assert.Equal("senha antiga", other.OnWindow(Clipboard.GetText));
+    }
+
+    [Fact(DisplayName = "DICT-04 a new dictation does not wait for a late window and still gives back the clipboard")]
+    public async Task Next_dictation_ends_the_wait()
+    {
+        _window.OnWindow(() =>
+        {
+            Clipboard.SetText("texto do usuário");
+            return true;
+        });
+        _window.MakeReadOnly();
+        Assert.False(await _inserter.InsertAsync(_window.Handle, "primeiro"));
+        using var other = new TestWindow();
+
+        Assert.True(await _inserter.InsertAsync(other.Handle, "segundo").WaitAsync(TimeSpan.FromSeconds(4), TestContext.Current.CancellationToken));
+
+        Assert.Equal("segundo", other.Text);
+        Assert.Equal("texto do usuário", other.OnWindow(Clipboard.GetText));
     }
 
     [Fact(DisplayName = "DICT-09 types nothing when the original window is out of focus or closed")]
