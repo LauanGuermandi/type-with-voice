@@ -327,7 +327,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | MODEL-01 | P1: Ajustar o modelo | Design | Implementing |
 | MODEL-02 | P1: Ajustar o modelo | Design | Implementing |
 | MODEL-03 | P1: Ajustar o modelo | Design | Pending |
-| MODEL-04 | P1: Ajustar o modelo | Design | Pending |
+| MODEL-04 | P1: Ajustar o modelo | Design | Implementing |
 | CARD-01 | P2: Cartão de conquistas | - | Pending |
 | CARD-02 | P2: Cartão de conquistas | - | Pending |
 | CARD-03 | P2: Cartão de conquistas | - | Pending |
