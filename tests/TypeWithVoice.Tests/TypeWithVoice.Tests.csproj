@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TypeWithVoice.Core\TypeWithVoice.Core.csproj" />
+    <ProjectReference Include="..\..\src\TypeWithVoice.App\TypeWithVoice.App.csproj" />
+  </ItemGroup>
+</Project>

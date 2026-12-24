@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="src/TypeWithVoice.Core/TypeWithVoice.Core.csproj" />
+  <Project Path="src/TypeWithVoice.App/TypeWithVoice.App.csproj" />
+  <Project Path="tests/TypeWithVoice.Tests/TypeWithVoice.Tests.csproj" />
+</Solution>

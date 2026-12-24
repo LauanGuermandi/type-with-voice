@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>TypeWithVoice</AssemblyName>
+    <RootNamespace>TypeWithVoice.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TypeWithVoice.Core\TypeWithVoice.Core.csproj" />
+  </ItemGroup>
+</Project>
