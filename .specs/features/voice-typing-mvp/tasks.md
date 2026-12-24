@@ -464,9 +464,9 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] Cada estado da sessão tem teste de tela
-- [ ] A janela não rouba o foco do app em uso
-- [ ] Gate quick passa, sem reduzir o total de testes
+- [x] Cada estado da sessão tem teste de tela
+- [x] A janela não rouba o foco do app em uso
+- [x] Gate quick passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: quick
