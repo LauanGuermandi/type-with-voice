@@ -122,9 +122,9 @@ T30 → T31 → T32 → T33 → T34 → T35 → T36
 
 **Done when**:
 
-- [ ] Servidor HTTP local prova a retomada por bytes
-- [ ] 4 requisito(s) com teste próprio, de sucesso e de falha quando houver
-- [ ] Gate quick passa, sem reduzir o total de testes
+- [x] Servidor HTTP local prova a retomada por bytes
+- [x] 4 requisito(s) com teste próprio, de sucesso e de falha quando houver
+- [x] Gate quick passa, sem reduzir o total de testes
 
 **Tests**: unit
 **Gate**: quick
