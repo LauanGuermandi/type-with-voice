@@ -60,7 +60,7 @@ public sealed class TermDictionary
     public string Apply(string transcript)
     {
         var written = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var term in _terms)
+        foreach (var term in _terms.Where(t => !CommonWords.Contains(t.Text)))
         {
             written[term.Text] = term.Text;
         }

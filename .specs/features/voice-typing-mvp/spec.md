@@ -176,6 +176,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 4. TERM-04: WHEN the user removes a term THEN the system SHALL stop applying it from the next dictation.
 5. TERM-05: The system SHALL store the dictionary only on the user's computer.
 6. TERM-06: WHILE the dictionary is empty the system SHALL show an invitation to add the first term.
+7. TERM-07: WHERE a term is also an everyday word, IF that word is transcribed with capitals different from the term and is not one of its variants THEN the system SHALL keep the word as transcribed.
 
 **Independent Test**: Cadastrar "Kubernetes" com a variante "cubernétis" e ditar uma frase com o termo.
 
@@ -318,6 +319,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | TERM-04 | P1: Ensinar termos | Design | Implementing |
 | TERM-05 | P1: Ensinar termos | Design | Implementing |
 | TERM-06 | P1: Ensinar termos | Design | Implementing |
+| TERM-07 | P1: Ensinar termos | - | Implementing |
 | CLOUD-01 | P2: OpenRouter | - | Implementing |
 | CLOUD-02 | P2: OpenRouter | - | Implementing |
 | CLOUD-03 | P2: OpenRouter | - | Implementing |
@@ -344,7 +346,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | EDGE-03 | Edge Cases | Design | Implementing |
 | EDGE-04 | Edge Cases | Design | Implementing |
 
-**Coverage:** 76 total, 0 mapped to tasks, 76 unmapped
+**Coverage:** 77 total, 0 mapped to tasks, 77 unmapped
 
 ---
 

@@ -44,15 +44,40 @@ public sealed class TermDictionaryTests : IDisposable
     [InlineData("Taipe Script e taipe script.", "TypeScript e TypeScript.")]
     [InlineData("use typescript", "use TypeScript")]
     [InlineData("o iate do João", "o iate do João")]
-    [InlineData("a ia respondeu", "a IA respondeu")]
+    [InlineData("a IA respondeu", "a IA respondeu")]
+    [InlineData("consulte o sql", "consulte o SQL")]
     [InlineData("abra o cê mais mais", "abra o C++")]
     public void Writes_registered_term(string transcript, string expected)
     {
         _dictionary.Add("TypeScript", "taipe script");
         _dictionary.Add("IA");
+        _dictionary.Add("SQL");
         _dictionary.Add("C++", "cê mais mais", " ");
 
         Assert.Equal(expected, _dictionary.Apply(transcript));
+    }
+
+    [Theory(DisplayName = "TERM-07 keeps an everyday word that only looks like a term")]
+    [InlineData("eu ia ao mercado", "eu ia ao mercado")]
+    [InlineData("Ia sair com a IA.", "Ia sair com a IA.")]
+    [InlineData("I want to go home", "I want to go home")]
+    [InlineData("every word in Word", "every word in Word")]
+    [InlineData("use a inteligência no guord", "use a IA no Word")]
+    public void Keeps_everyday_word(string transcript, string expected)
+    {
+        _dictionary.Add("IA", "inteligência");
+        _dictionary.Add("Go");
+        _dictionary.Add("Word", "guord");
+
+        Assert.Equal(expected, _dictionary.Apply(transcript));
+    }
+
+    [Fact(DisplayName = "TERM-07 an everyday word registered as a variant is still replaced")]
+    public void Variant_wins_over_everyday_word()
+    {
+        _dictionary.Add("IA", "ia");
+
+        Assert.Equal("a IA respondeu", _dictionary.Apply("a ia respondeu"));
     }
 
     [Fact(DisplayName = "TERM-03 prefers the longest variant and never replaces twice")]

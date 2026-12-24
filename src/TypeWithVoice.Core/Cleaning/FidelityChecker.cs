@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using TypeWithVoice.Core.Terms;
 
 namespace TypeWithVoice.Core.Cleaning;
 
@@ -22,7 +23,7 @@ public static partial class FidelityChecker
 
     private static bool Has(string text, string term) =>
         Regex.IsMatch(text, $@"(?<![\p{{L}}\p{{N}}]){Regex.Escape(term)}(?![\p{{L}}\p{{N}}])",
-            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            (CommonWords.Contains(term) ? RegexOptions.None : RegexOptions.IgnoreCase) | RegexOptions.CultureInvariant);
 
     [GeneratedRegex(@"https?://\S+|(?<![\p{L}\p{N}])[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<![\p{L}\p{N}])(?:[\w-]+\.)+[a-z]{2,}(?:/\S*)?")]
     private static partial Regex Link();

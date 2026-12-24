@@ -43,4 +43,11 @@ public class FidelityCheckerTests
     [InlineData("", "")]
     public void No_false_warning(string transcript, string final) =>
         Assert.Empty(FidelityChecker.Missing(transcript, final, ["TypeScript", "React"], "pt-BR"));
+
+    [Fact(DisplayName = "TEXT-09 an everyday word that only looks like a term is not reported as missing")]
+    public void Everyday_word_is_not_a_missing_term()
+    {
+        Assert.Empty(FidelityChecker.Missing("Eu ia pedir um relatório.", "Peça um relatório.", ["IA"], "pt-BR"));
+        Assert.Equal(["IA"], FidelityChecker.Missing("Peça à IA um relatório.", "Peça um relatório.", ["IA"], "pt-BR"));
+    }
 }
