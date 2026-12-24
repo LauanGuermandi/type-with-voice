@@ -109,7 +109,7 @@ public sealed class AppHost : IDisposable
         if (_settingsWindow is null)
         {
             _settingsWindow = new SettingsWindow(new SettingsParts(
-                _settings, _terms, Microphone.Names, OpenPrograms, _shortcut.TrySetAsync, SwitchAsync, BytesOf));
+                _settings, _terms, _keys, Microphone.Names, OpenPrograms, _shortcut.TrySetAsync, SwitchAsync, BytesOf));
             _settingsWindow.Closed += (_, _) => _settingsWindow = null;
             _settingsWindow.Show();
         }

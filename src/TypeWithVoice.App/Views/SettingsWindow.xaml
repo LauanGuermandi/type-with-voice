@@ -85,6 +85,13 @@
             </StackPanel>
         </TabItem>
 
+        <TabItem x:Name="OpenRouterSection" Style="{StaticResource Brand.Section}" Header="{Binding OpenRouterTitle}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Brand.Title}" Text="{Binding OpenRouterTitle}" Margin="0,0,0,6" />
+                <views:OpenRouterPanel x:Name="OpenRouter" />
+            </StackPanel>
+        </TabItem>
+
         <TabItem x:Name="LanguageSection" Style="{StaticResource Brand.Section}" Header="{Binding LanguageTitle}">
             <StackPanel>
                 <TextBlock Style="{StaticResource Brand.Title}" Text="{Binding LanguageTitle}" Margin="0,0,0,20" />

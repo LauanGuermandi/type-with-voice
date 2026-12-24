@@ -57,6 +57,30 @@ public sealed class Strings
 
     // OpenRouter
     public string SendingToOpenRouter => In("Enviando texto ao OpenRouter", "Sending text to OpenRouter");
+    public string OpenRouterTitle => In("OpenRouter (opcional)", "OpenRouter (optional)");
+    public string OpenRouterHelp => In(
+        "O texto é melhorado no seu PC. Se quiser, use um modelo maior com a sua conta do OpenRouter, que cobra pelo uso.",
+        "Text is improved on your PC. If you want, use a larger model with your own OpenRouter account, which charges for use.");
+    public string OpenRouterKey => In("Chave de API", "API key");
+    public string OpenRouterKeySaved => In("Há uma chave salva, cifrada neste PC.", "A key is saved, encrypted on this PC.");
+    public string RemoveKey => In("Remover chave", "Remove key");
+    public string OpenRouterModel => In("Modelo", "Model");
+    public string OpenRouterModelHelp => In(
+        "O nome como aparece no site do OpenRouter. Só são usados provedores que não guardam seu texto. Sem um deles, o texto é melhorado no seu PC.",
+        "The name as shown on the OpenRouter site. Only providers that do not keep your text are used. Without one, text is improved on your PC.");
+    public string Save => In("Salvar", "Save");
+    public string Saved => In("Salvo", "Saved");
+    public string OpenRouterOn => In("Ligado: o texto das suas falas vai ao OpenRouter.", "On: the text of your speech goes to OpenRouter.");
+    public string OpenRouterOff => In("Desligado: nada sai do seu PC.", "Off: nothing leaves your PC.");
+    public string TurnOn => In("Ligar", "Turn on");
+    public string TurnOff => In("Desligar", "Turn off");
+    public string OpenRouterIncomplete => In("Salve a chave e o modelo antes de ligar.", "Save the key and the model before turning it on.");
+    public string OpenRouterQuestion => In("Enviar o texto das suas falas ao OpenRouter?", "Send the text of your speech to OpenRouter?");
+    public string OpenRouterConsequence => In(
+        "O texto vai sair do seu PC a cada ditado. O áudio não: ele continua só aqui e é apagado depois da transcrição.",
+        "The text will leave your PC on every dictation. The audio will not: it stays here and is deleted after transcription.");
+    public string SendMyText => In("Enviar meu texto", "Send my text");
+    public string Cancel => In("Cancelar", "Cancel");
 
     // Settings
     public string Settings => In("Configurações", "Settings");

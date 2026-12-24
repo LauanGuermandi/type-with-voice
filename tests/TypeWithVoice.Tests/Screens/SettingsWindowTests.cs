@@ -5,6 +5,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using TypeWithVoice.App.Views;
+using TypeWithVoice.Core.Cloud;
 using TypeWithVoice.Core.Models;
 using TypeWithVoice.Core.Settings;
 using TypeWithVoice.Core.Terms;
@@ -33,7 +34,7 @@ public sealed class SettingsWindowTests : IDisposable
     private SettingsWindow OpenWindow() => Ui.Run(() =>
         {
             var window = new SettingsWindow(new SettingsParts(
-                _store, _terms, () => ["Microfone do notebook", "Fone USB"], () => ["notepad", "code"],
+                _store, _terms, new ApiKeyStore(Path.Combine(_folder, "key.bin")), () => ["Microfone do notebook", "Fone USB"], () => ["notepad", "code"],
                 _ => Task.FromResult(_shortcutIsFree),
                 (language, _, _) =>
                 {

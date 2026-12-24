@@ -4,6 +4,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using TypeWithVoice.App.Localization;
+using TypeWithVoice.Core.Cloud;
 using TypeWithVoice.Core.Models;
 using TypeWithVoice.Core.Settings;
 using TypeWithVoice.Core.Terms;
@@ -15,6 +16,7 @@ namespace TypeWithVoice.App.Views;
 public sealed record SettingsParts(
     SettingsStore Store,
     TermDictionary Terms,
+    ApiKeyStore Keys,
     Func<IReadOnlyList<string>> Microphones,
     Func<IReadOnlyList<string>> OpenPrograms,
     Func<Hotkey, Task<bool>> TrySetHotkey,
@@ -34,6 +36,7 @@ public partial class SettingsWindow : Window
         var language = parts.Store.Load().Language ?? ModelCatalog.Portuguese;
         _strings = Strings.For(language);
         InitializeComponent();
+        OpenRouter.Prepare(parts.Store, parts.Keys);
         Languages.Prepare(language, language, parts.SwitchLanguage, parts.BytesOf, strings => strings.ChangeLanguage);
         Languages.Switched += ShowTexts;
         ShowTexts(language);
@@ -50,6 +53,7 @@ public partial class SettingsWindow : Window
         _strings = Strings.For(language);
         DataContext = _strings;
         Languages.ShowTexts(_strings);
+        OpenRouter.Fill(_strings);
         ShortcutResult.Text = "";
         TermProblem.Visibility = Visibility.Collapsed;
         Fill();
