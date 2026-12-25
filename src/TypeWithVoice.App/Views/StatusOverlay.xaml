@@ -41,7 +41,7 @@
                 <Button x:Name="CloseButton" DockPanel.Dock="Right" Style="{StaticResource Brand.NightButton}" Focusable="False"
                         Margin="20,0,-8,0" Content="{Binding Close}" Click="OnClose" />
                 <TextBlock x:Name="Hint" DockPanel.Dock="Right" Margin="24,0,0,0" VerticalAlignment="Center"
-                           FontSize="14" Foreground="{StaticResource Brand.OnNightMuted}" Text="{Binding EscCancels}" />
+                           FontSize="14" Foreground="{StaticResource Brand.OnNightMuted}" />
                 <TextBlock x:Name="Headline" Foreground="{StaticResource Brand.OnNight}" FontWeight="SemiBold"
                            VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
             </DockPanel>

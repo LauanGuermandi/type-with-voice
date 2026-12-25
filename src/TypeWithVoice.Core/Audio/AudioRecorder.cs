@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 namespace TypeWithVoice.Core.Audio;
 
 /// <summary>Delivers 16 kHz mono samples. <see cref="Ended"/> fires once if the device stops by itself.</summary>
@@ -21,6 +23,8 @@ public sealed class MicrophoneNotFoundException(Exception? inner = null) : Excep
 public sealed class AudioRecorder(Func<IAudioSource?> openMicrophone)
 {
     public const int SampleRate = 16_000;
+
+    /// <summary>The most audio waiting to be transcribed.</summary>
     public const int MaxSamples = 10 * 60 * SampleRate;
 
     private readonly Lock _gate = new();
@@ -80,12 +84,25 @@ public sealed class AudioRecorder(Func<IAudioSource?> openMicrophone)
         }
     }
 
+    /// <summary>Overwrites the oldest samples, which are no longer needed, while the recording goes on.</summary>
+    public void Drop(int count)
+    {
+        lock (_gate)
+        {
+            var samples = CollectionsMarshal.AsSpan(_samples);
+            var kept = Math.Max(0, samples.Length - count);
+            samples[(samples.Length - kept)..].CopyTo(samples);
+            samples[kept..].Clear();
+            CollectionsMarshal.SetCount(_samples, kept);
+        }
+    }
+
     /// <summary>Overwrites the captured audio with zeros and releases it.</summary>
     public void Erase()
     {
         lock (_gate)
         {
-            System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_samples).Clear();
+            CollectionsMarshal.AsSpan(_samples).Clear();
             _samples.Clear();
             _samples.TrimExcess();
         }

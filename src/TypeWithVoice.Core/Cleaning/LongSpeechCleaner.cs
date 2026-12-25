@@ -10,6 +10,9 @@ public sealed partial class LongSpeechCleaner(ITextCleaner cleaner, string langu
     /// <summary>A sentence that never ends is cut here, so a block always fits the model.</summary>
     private const int LongestSentenceWords = 200;
 
+    /// <summary>Repeated ideas are joined only inside a block, and each block may add a heading.</summary>
+    private const int BlockWords = 150;
+
     /// <param name="tone">May still be unknown while the first words are spoken.</param>
     public Speech Begin(Task<Tone> tone, CancellationToken cancellationToken) => new(cleaner, language, tone, cancellationToken);
 
@@ -36,7 +39,7 @@ public sealed partial class LongSpeechCleaner(ITextCleaner cleaner, string langu
             }
 
             var block = string.Join(' ', sentences[..ready]);
-            if (PromptBuilder.CountWords(block) > PromptBuilder.LongestParagraphWords)
+            if (PromptBuilder.CountWords(block) > BlockWords)
             {
                 Clean(block);
                 _pending = string.Join(' ', sentences[ready..]);

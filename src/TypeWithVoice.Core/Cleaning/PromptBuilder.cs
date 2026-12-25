@@ -68,7 +68,7 @@ public static partial class PromptBuilder
         return string.Join(' ', sentences);
     }
 
-    private static string Delimit(string speech, bool portuguese)
+    internal static string Delimit(string speech, bool portuguese)
     {
         var tag = portuguese ? "fala" : "speech";
         return $"<{tag}>{Delimiter().Replace(speech, " ").Trim()}</{tag}>";
@@ -88,7 +88,7 @@ public static partial class PromptBuilder
         Reply only with the rewritten text.
         """;
 
-    private static string PortugueseTone(Tone tone) => tone switch
+    internal static string PortugueseTone(Tone tone) => tone switch
     {
         Tone.Prompting => "Tom: instruções diretas para uma IA. Escreva cada pedido como uma ordem, com verbo no imperativo. Uma ordem por frase: nunca junte dois pedidos com \"e\".",
         Tone.Formal => "Tom: formal e cortês, sem gírias.",
@@ -96,7 +96,7 @@ public static partial class PromptBuilder
         _ => "Tom: neutro, com as palavras da própria pessoa.",
     };
 
-    private static string EnglishTone(Tone tone) => tone switch
+    internal static string EnglishTone(Tone tone) => tone switch
     {
         Tone.Prompting => "Tone: direct instructions for an AI. Write each request as an order, with an imperative verb. One order per sentence: never join two requests with \"and\".",
         Tone.Formal => "Tone: formal and polite, without slang.",

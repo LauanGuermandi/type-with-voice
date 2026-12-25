@@ -50,7 +50,7 @@ public sealed class DictationFactory(
             var cleaner = new LocalCleaner(textModel, language, DefaultTextModel.Current.WithExamples);
             var session = new DictationSession(partsFor(language, transcriber, cleaner));
             session.StageChanged += log.Stage;
-            session.Finished += log.Outcome;
+            session.SegmentFinished += log.Outcome;
             session.Failed += log.Error;
             return new Engines(session, transcriber, cleaner);
         }

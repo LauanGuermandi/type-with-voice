@@ -79,22 +79,80 @@ public class ParakeetTranscriberTests(ParakeetFixture engines) : IClassFixture<P
         Assert.Equal("", await TranscribeAsync(engine, []));
     }
 
-    [Fact(DisplayName = "SPEECH delivers a segment at a pause, before the recording ends")]
-    public async Task Delivers_segment_at_pause()
+    [Fact(DisplayName = "SPEECH delivers a segment when the speech ends, before the recording ends")]
+    public async Task Delivers_segment_at_end_of_speech()
     {
         var engine = engines.For("pt-BR");
         using var transcription = engine.Begin();
+        var released = 0;
+        transcription.Released += count => Interlocked.Add(ref released, count);
         var first = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
-        transcription.SegmentReady += text => first.TrySetResult(text);
+        transcription.SegmentReady += segment => first.TrySetResult(segment.Text);
 
-        transcription.Accept(SyntheticVoice.Say("Crie uma tela de login.", "pt-BR"));
-        transcription.Accept(new float[32_000]);
+        var voice = SyntheticVoice.Say("Crie uma tela de login.", "pt-BR");
+        var spoken = voice.Length;
+        transcription.Accept(voice);
+        transcription.Accept(new float[64_000]);
         var early = await first.Task.WaitAsync(TimeSpan.FromSeconds(30), Token);
+
+        // The audio of the segment is let go, except for the silence at its end.
+        Assert.InRange(Volatile.Read(ref released), spoken - 16_000, spoken + 64_000);
         transcription.Accept(SyntheticVoice.Say("Escreva os testes.", "pt-BR"));
         var whole = await transcription.FinishAsync(Token);
 
         Assert.Contains("login", early);
         Assert.StartsWith(early, whole);
         Assert.Contains("testes", whole[early.Length..]);
+    }
+
+    [Fact(DisplayName = "DICT-14 a pause to think is not the end of the speech, a long silence is")]
+    public async Task Tells_pause_from_end()
+    {
+        using var transcription = engines.For("pt-BR").Begin();
+        var events = new List<string>();
+        transcription.SegmentReady += _ => events.Add("segment");
+        transcription.SpeechEnded += () => events.Add("end");
+
+        transcription.Accept(SyntheticVoice.Say("Eu queria que você olhasse", "pt-BR"));
+        transcription.Accept(new float[16_000]);
+        transcription.Accept(SyntheticVoice.Say("a tela de login.", "pt-BR"));
+        transcription.Accept(new float[16_000]);
+        transcription.Accept(SyntheticVoice.Say("Escreva os testes.", "pt-BR"));
+        transcription.Accept(new float[160_000]);
+        await transcription.FinishAsync(Token);
+
+        // The end comes only once, after the segment.
+        Assert.Equal(["segment", "end"], events);
+    }
+
+    [Theory(DisplayName = "DICT-16 a pause inside a sentence does not end the sentence")]
+    [InlineData(1.2)]
+    [InlineData(2)]
+    [InlineData(2.7)]
+    public async Task Pause_keeps_sentence(double seconds)
+    {
+        var random = new Random(5);
+        var voice = SyntheticVoice.SayWithPauses("Eu queria que você |olhasse a tela de login |do aplicativo porque ela |está demorando muito.", "pt-BR", seconds)
+            .Select(s => s + (random.NextSingle() - 0.5f) * 0.004f);
+
+        var text = await TranscribeAsync(engines.For("pt-BR"), voice.Chunk(800));
+
+        Assert.Equal("Eu queria que você olhasse a tela de login do aplicativo porque ela está demorando muito.", text);
+    }
+
+    [Fact(DisplayName = "DICT-15 a quiet microphone with noise loses few words")]
+    public async Task Hears_quiet_voice()
+    {
+        var random = new Random(3);
+        string[] parts = ["Eu queria que você olhasse", "a tela de login do aplicativo", "porque ela está demorando muito para abrir",
+            "e coloque um aviso de carregamento", "mas não mexa no cadastro dos clientes"];
+        var voice = parts.SelectMany(p => SyntheticVoice.Say(p, "pt-BR").Concat(new float[32_000]))
+            .Select(s => s * 0.05f + (random.NextSingle() - 0.5f) * 0.01f);
+
+        var heard = Words(await TranscribeAsync(engines.For("pt-BR"), voice.Chunk(800)));
+
+        var spoken = Words(string.Join(' ', parts));
+        var kept = spoken.Count(heard.Contains);
+        Assert.True(kept >= spoken.Length * 0.75, $"{kept} of {spoken.Length}: {string.Join(' ', heard)}");
     }
 }

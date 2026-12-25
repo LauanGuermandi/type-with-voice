@@ -59,7 +59,7 @@ public class LocalDictation : IAsyncLifetime
             using var watcher = new ConnectionWatcher();
             using (var factory = new DictationFactory(InstalledModels.TextModel, (language, transcriber, cleaner) => new DictationParts(
                 language, new AudioRecorder(() => microphone), transcriber, cleaner, terms, inserter,
-                () => new ActiveWindow(window.Handle, Task.FromResult(new ActiveApp("Code", ""))), settings.Load, _ => { }), log))
+                () => Task.FromResult(new ActiveApp("Code", "")), settings.Load, _ => { }), log))
             {
                 await factory.LoadAsync("pt-BR", folder, CancellationToken.None);
                 var session = factory.Session!;

@@ -91,7 +91,10 @@ public sealed class LocalCleaner : ITextCleaner, IDisposable
             throw new CleaningFailedException("The model translated the text.");
         }
 
-        return PromptBuilder.Finish(transcript, tone, written);
+        // The model answered. The question itself is what the person wants to send.
+        return QuestionGuard.IsAnswered(transcript, written)
+            ? SpeechTidier.Tidy(transcript, _language)
+            : PromptBuilder.Finish(transcript, tone, written);
     }
 
     private int Tokens(string text) => _weights.Tokenize(text, add_bos: false, special: true, Encoding.UTF8).Length;

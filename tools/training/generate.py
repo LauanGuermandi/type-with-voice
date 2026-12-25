@@ -69,6 +69,29 @@ SPEECH = {
                             "two three four five six seven eight nine ten twelve twenty thirty forty fifty".split())),
     },
 }
+# What people say between the ideas. None of it is written.
+RAMBLING = {
+    "pt-BR": {
+        "openers": ["Bom, deixa eu te explicar.", "Então, é o seguinte.", "Olha só.", "Deixa eu pensar aqui.", "Bom, vamos lá.",
+                    "É, então, eu estava pensando aqui.", "Seguinte, presta atenção."],
+        "asides": ["Isso é muito importante.", "Não sei se eu fui claro.", "Deixa eu ver o que mais.", "Isso está me incomodando.",
+                   "Enfim.", "Sei lá.", "Entendeu?", "Como é que eu vou dizer.", "Isso é importante para mim.", "O que mais.",
+                   "Você entendeu, né.", "Não gosto disso.", "É isso.", "Isso não deveria acontecer."],
+        "again": ["É aquilo que eu falei, ", "Então, como eu disse, ", "Repetindo, ", "Porque assim, ", "", "", ""],
+        "closers": ["Acho que é isso.", "É isso aí.", "Por enquanto é só isso.", "Era isso que eu queria."],
+        "breaks": ["porque", "para", "que", "mas", "quando", "e", "com", "sem", "se", "então", "só"],
+    },
+    "en": {
+        "openers": ["Okay, let me explain.", "So, here's the thing.", "Look.", "Let me think here.", "Alright, let's go.",
+                    "Um, so, I was thinking here."],
+        "asides": ["This is very important.", "I don't know if I was clear.", "Let me see what else.", "This is bothering me.",
+                   "Anyway.", "I don't know.", "You see?", "How do I put this.", "That matters to me.", "What else.",
+                   "You get it, right.", "I don't like that.", "That's it.", "That shouldn't happen."],
+        "again": ["It's what I said, ", "So, like I said, ", "Again, ", "Because, like, ", "", "", ""],
+        "closers": ["I think that's it.", "That's about it.", "That's all for now.", "That's what I wanted."],
+        "breaks": ["because", "to", "that", "but", "when", "and", "with", "without", "if", "so", "for"],
+    },
+}
 THOUSAND = ("mil", "thousand")
 SLOT = re.compile(r"\{([^{}]+)\}")
 
@@ -87,6 +110,17 @@ def load(language):
         elif line:
             (plain if section == 2 else subjects[-1][1]).append(line)
     return subjects, messages, plain
+
+
+def load_rambling(language):
+    """Returns [(title, [[written, spoken, spoken, spoken]])]. The spoken forms use the values of the written one: {1}, {2}."""
+    subjects = []
+    for line in (HERE / "texts" / f"rambling.{language}.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("# "):
+            subjects.append((line[2:], []))
+        elif line:
+            subjects[-1][1].append(line.split(" | "))
+    return subjects
 
 
 def lower_first(text):
@@ -216,6 +250,81 @@ def instructions(rng, language, subjects, count):
     return title, speak(rng, language, said), written
 
 
+def broken(rng, language, said):
+    """A pause to think becomes a full stop in the transcript: "I want it. Because it is slow"."""
+    words = said.split(" ")
+    places = [i for i in range(3, len(words) - 2) if words[i].lower() in RAMBLING[language]["breaks"]]
+    for at in rng.sample(places, min(len(places), rng.choice([0, 0, 1, 1, 2]))):
+        words[at - 1] = words[at - 1].rstrip(",.") + "."
+        words[at] = words[at][:1].upper() + words[at][1:]
+    if rng.random() < 0.12 and len(words) > 6:  # a sentence that starts twice
+        words = [*words[:3], words[2].rstrip(",.") + "...", *words]
+    return " ".join(words)
+
+
+def asked(rng, language, subject):
+    """A subject of the plain texts in the form of the rambling ones: the same words, asked in two ways."""
+    title, sentences = subject
+    return title, [[s, *(ask(rng, language, numbered(s)) for _ in range(2))] for s in sentences]
+
+
+def rambling(rng, language, subjects):
+    """Someone thinking aloud: each idea in other words, sometimes twice, with asides. It is written once, and well."""
+    speech = RAMBLING[language]
+    title, ideas = rng.choice(subjects)
+    if rng.random() < 0.25:  # the person changes the subject, so the model cannot guess what comes next
+        ideas = rng.sample(ideas, min(3, len(ideas))) + rng.sample(rng.choice(subjects)[1], 2)
+    kept = sorted(rng.sample(range(len(ideas)), rng.choice([n for n in (1, 2, 2, 3, 4, 5, 5, 6, 6) if n <= len(ideas)])))
+    said, written, unsaid = [], [], []
+
+    def add(sentence):
+        end = "?" if sentence.endswith("?") else "."
+        body = mess_up(rng, language, broken(rng, language, sentence.rstrip("?.")))
+        said.append(body[:1].upper() + body[1:] + end)
+
+    if rng.random() < 0.35:
+        said.append(rng.choice(speech["openers"]))
+    for i in kept:
+        values = []
+
+        def choose(slot):
+            values.append(rng.choice(slot[1].split("/")))
+            return values[-1]
+
+        text = SLOT.sub(choose, ideas[i][0])
+        first, *others = rng.sample(ideas[i][1:], len(ideas[i]) - 1)
+
+        def spoken(form, correct):
+            def value(slot):
+                right = values[int(slot[1]) - 1]
+                others = [o for o in SLOT.findall(ideas[i][0])[int(slot[1]) - 1].split("/") if o != right]
+                if correct and others and right.isdigit() and rng.random() < 0.2:
+                    return rng.choice(SPEECH[language]["corrections"]).format(w=rng.choice(others), r=right)
+                return right
+            return SLOT.sub(value, form)
+
+        add(spoken(first, True))
+        written.append(text)
+        if rng.random() < 0.2:
+            add(rng.choice(speech["again"]) + spoken(others[0], False))
+        elif rng.random() < 0.35:
+            unsaid.append(spoken(others[0], False))
+        if rng.random() < 0.25:
+            said.append(rng.choice(speech["asides"]))
+        if len(unsaid) > 0 and i != kept[-1] and rng.random() < 0.3:
+            add(rng.choice(speech["again"]) + unsaid.pop(0))
+    if unsaid and rng.random() < 0.7:  # an idea comes back at the end
+        add(rng.choice(speech["again"]) + unsaid.pop())
+    if rng.random() < 0.25:
+        said.append(rng.choice(speech["closers"]))
+    text = " ".join(said)
+    if len(text.split()) > LONGEST_PARAGRAPH:
+        right = f"# {title}\n\n" + "\n".join(f"- {w}" for w in written)
+    else:
+        right = " ".join(written)
+    return {"language": language, "tone": "Prompting", "speech": text, "written": right}
+
+
 def shorten(said):
     """The contractions of spoken Portuguese."""
     for full, short in (("para o ", "pro "), ("para os ", "pros "), ("para a ", "pra "), ("para ", "pra "), ("está ", "tá ")):
@@ -233,7 +342,10 @@ def everyday(rng, language, plain):
             "speech": speak(rng, language, said), "written": " ".join(written)}
 
 
-def example(rng, language, subjects, messages, plain):
+def example(rng, language, subjects, messages, plain, thinking):
+    kind = rng.random()
+    if kind < 0.45:
+        return rambling(rng, language, thinking if kind < 0.25 else [asked(rng, language, s) for s in rng.sample(subjects, 2)])
     if rng.random() < 0.2:
         return everyday(rng, language, plain)
     kind = rng.random()
@@ -306,9 +418,10 @@ def main():
     entries, dropped = {}, 0
     for language in LANGUAGES:
         subjects, messages, plain = load(language)
+        thinking = load_rambling(language)
         wanted = len(entries) + options.per_language
         while len(entries) < wanted:
-            entry = example(rng, language, subjects, messages, plain)
+            entry = example(rng, language, subjects, messages, plain, thinking)
             if repeats(entry, forbidden):
                 dropped += 1
             else:

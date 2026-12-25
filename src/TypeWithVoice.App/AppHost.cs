@@ -53,7 +53,7 @@ public sealed class AppHost : IDisposable
         _terms = new TermDictionary(Path.Combine(dataFolder, "terms.json"));
         _log = new PrivacyLog(Path.Combine(dataFolder, "logs", "app.log"));
         _installer = new ModelInstaller(_http, modelsFolder, folder => new DriveInfo(Path.GetPathRoot(folder)!).AvailableFreeSpace);
-        _keys = new ApiKeyStore(Path.Combine(dataFolder, "key.bin"));
+        _keys = new ApiKeyStore(Path.Combine(dataFolder, "key.bin"), () => Environment.GetEnvironmentVariable("OPENROUTER_API_KEY"));
         _stats = new UsageStats(Path.Combine(dataFolder, "stats.json"));
         _factory = new DictationFactory(textModel, (language, transcriber, cleaner) => new DictationParts(
             language, new AudioRecorder(() => _openMicrophone(_settings.Load().MicrophoneId)), transcriber, Optional(cleaner, language), _terms,
@@ -201,7 +201,7 @@ public sealed class AppHost : IDisposable
         _strings = Strings.For(language);
         _tray.Show(_strings);
         _overlay?.Close();
-        _overlay = new StatusOverlay(_strings);
+        _overlay = new StatusOverlay(_strings, () => _settings.Load().Hotkey);
         _overlay.RetryRequested += () => _factory.Session?.Retry();
         _overlay.DiscardRequested += () => _factory.Session?.Discard();
         _overlay.CopyOriginalRequested += () => _factory.Session?.CopyOriginal();
@@ -254,8 +254,14 @@ public sealed class AppHost : IDisposable
             var tone = session.Tone;
             _dispatcher.BeginInvoke(() => _overlay?.ShowStage(stage, tone));
         };
-        session.Finished += outcome =>
+        session.SegmentStarted += () =>
         {
+            var tone = session.Tone;
+            _dispatcher.BeginInvoke(() => _overlay?.ShowSegmentStarted(tone));
+        };
+        session.SegmentFinished += outcome =>
+        {
+            _dispatcher.BeginInvoke(() => _overlay?.ShowSegmentFinished(outcome));
             try
             {
                 _stats.Add(outcome.Text, outcome.Spoken);

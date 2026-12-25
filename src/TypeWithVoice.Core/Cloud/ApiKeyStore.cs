@@ -4,10 +4,16 @@ using System.Text;
 namespace TypeWithVoice.Core.Cloud;
 
 /// <summary>The user's OpenRouter key. Only the same Windows user can read it back.</summary>
-public sealed class ApiKeyStore(string path)
+/// <param name="shared">A key that the user keeps outside the app. It is used while none is saved here.</param>
+public sealed class ApiKeyStore(string path, Func<string?>? shared = null)
 {
+    /// <summary>False while the key in use, if any, comes from outside the app, where the app cannot remove it.</summary>
+    public bool IsSavedHere => Saved() is not null;
+
     /// <summary>Null when there is no key, or when this Windows user cannot read it.</summary>
-    public string? Load()
+    public string? Load() => Saved() ?? (shared?.Invoke()?.Trim() is { Length: > 0 } key ? key : null);
+
+    private string? Saved()
     {
         try
         {

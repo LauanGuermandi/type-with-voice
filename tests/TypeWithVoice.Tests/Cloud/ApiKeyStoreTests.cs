@@ -38,6 +38,21 @@ public sealed class ApiKeyStoreTests : IDisposable
         Assert.Equal(0, BitConverter.ToInt32(File.ReadAllBytes(KeyFile), FlagsOffset) & LocalMachine);
     }
 
+    [Fact(DisplayName = "CLOUD-08 the key from Windows is used only while none is saved in the app, and is never copied")]
+    public void Key_from_windows()
+    {
+        var store = new ApiKeyStore(KeyFile, () => " from-windows ");
+        Assert.Equal("from-windows", store.Load());
+        Assert.False(store.IsSavedHere);
+        Assert.False(File.Exists(KeyFile));
+
+        store.Save(Key);
+        Assert.Equal(Key, store.Load());
+        Assert.True(store.IsSavedHere);
+
+        Assert.Null(new ApiKeyStore(Path.Combine(_folder, "none.bin"), () => " ").Load());
+    }
+
     [Fact(DisplayName = "CLOUD-03 a missing, damaged or deleted key is no key")]
     public void No_key()
     {

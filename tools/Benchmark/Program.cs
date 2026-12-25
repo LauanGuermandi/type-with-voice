@@ -25,7 +25,7 @@ try
     var settings = new AppSettings { DefaultTone = Tone.Prompting };
     using var factory = new DictationFactory(Path.Combine(modelFolder, DefaultTextModel.FileName), (language, transcriber, cleaner) => new DictationParts(
         language, new AudioRecorder(() => microphone), transcriber, cleaner, new TermDictionary(Path.Combine(scratch, "terms.json")),
-        new NoWindow(), () => new ActiveWindow(0, Task.FromResult(new ActiveApp("", ""))), () => settings, _ => { }),
+        new NoWindow(), () => Task.FromResult(new ActiveApp("", "")), () => settings, _ => { }),
         new PrivacyLog(Path.Combine(scratch, "app.log")));
 
     var loading = Stopwatch.StartNew();
@@ -74,5 +74,5 @@ finally
 
 internal sealed class NoWindow : ITextInserter
 {
-    public Task<bool> InsertAsync(nint window, string text) => Task.FromResult(true);
+    public Task<bool> InsertAsync(string text) => Task.FromResult(true);
 }

@@ -17,12 +17,12 @@ public sealed class TextInserterTests : IDisposable
         _window.Dispose();
     }
 
-    [Fact(DisplayName = "DICT-03 inserts the text at the cursor of the original window")]
+    [Fact(DisplayName = "DICT-03 inserts the text at the cursor of the window in focus")]
     public async Task Inserts_at_cursor()
     {
         _window.Type("antes depois", caret: 6);
 
-        Assert.True(await _inserter.InsertAsync(_window.Handle, "# Título\n\n- ação 🎤 "));
+        Assert.True(await _inserter.InsertAsync("# Título\n\n- ação 🎤 "));
 
         Assert.Equal("antes # Título\r\n\r\n- ação 🎤 depois", _window.Text);
     }
@@ -40,7 +40,7 @@ public sealed class TextInserterTests : IDisposable
             return true;
         });
 
-        Assert.True(await _inserter.InsertAsync(_window.Handle, "ditado"));
+        Assert.True(await _inserter.InsertAsync("ditado"));
 
         var (text, html, custom) = _window.OnWindow(() => (Clipboard.GetText(), Clipboard.GetData(DataFormats.Html) as string,
             ((MemoryStream)Clipboard.GetData("TypeWithVoice.Test")!).ToArray()));
@@ -59,7 +59,7 @@ public sealed class TextInserterTests : IDisposable
             return true;
         });
 
-        Assert.True(await _inserter.InsertAsync(_window.Handle, "ditado"));
+        Assert.True(await _inserter.InsertAsync("ditado"));
 
         Assert.False(_window.OnWindow(Clipboard.ContainsText));
     }
@@ -74,7 +74,7 @@ public sealed class TextInserterTests : IDisposable
         });
         _window.MakeReadOnly();
 
-        Assert.False(await _inserter.InsertAsync(_window.Handle, "ditado"));
+        Assert.False(await _inserter.InsertAsync("ditado"));
 
         Assert.Equal("", _window.Text);
         await _inserter.Restored;
@@ -94,7 +94,7 @@ public sealed class TextInserterTests : IDisposable
         _window.Focus();
         _window.Freeze(TimeSpan.FromSeconds(3));
 
-        Assert.False(await _inserter.InsertAsync(_window.Handle, "ditado"));
+        Assert.False(await _inserter.InsertAsync("ditado"));
         await _inserter.Restored;
 
         Assert.Equal("ditado", _window.Text);
@@ -116,7 +116,7 @@ public sealed class TextInserterTests : IDisposable
         _window.Focus();
         _window.Freeze(TimeSpan.FromSeconds(3));
 
-        var inserted = inserter.InsertAsync(_window.Handle, "ditado");
+        var inserted = inserter.InsertAsync("ditado");
         await Task.Delay(500, TestContext.Current.CancellationToken);
         Assert.Equal("ditado", other.OnWindow(Clipboard.GetText));
 
@@ -135,26 +135,23 @@ public sealed class TextInserterTests : IDisposable
             return true;
         });
         _window.MakeReadOnly();
-        Assert.False(await _inserter.InsertAsync(_window.Handle, "primeiro"));
+        Assert.False(await _inserter.InsertAsync("primeiro"));
         using var other = new TestWindow();
 
-        Assert.True(await _inserter.InsertAsync(other.Handle, "segundo").WaitAsync(TimeSpan.FromSeconds(4), TestContext.Current.CancellationToken));
+        Assert.True(await _inserter.InsertAsync("segundo").WaitAsync(TimeSpan.FromSeconds(4), TestContext.Current.CancellationToken));
 
         Assert.Equal("segundo", other.Text);
         Assert.Equal("texto do usuário", other.OnWindow(Clipboard.GetText));
     }
 
-    [Fact(DisplayName = "DICT-09 types nothing when the original window is out of focus or closed")]
-    public async Task Reports_lost_window()
+    [Fact(DisplayName = "DICT-03 inserts into the window chosen last, not the one used before")]
+    public async Task Follows_focus()
     {
         using var other = new TestWindow();
 
-        Assert.False(await _inserter.InsertAsync(_window.Handle, "ditado"));
-        Assert.Equal("", other.Text);
+        Assert.True(await _inserter.InsertAsync("ditado"));
 
-        _window.Close();
-        other.Focus();
-        Assert.False(await _inserter.InsertAsync(_window.Handle, "ditado"));
-        Assert.Equal("", other.Text);
+        Assert.Equal("ditado", other.Text);
+        Assert.Equal("", _window.Text);
     }
 }

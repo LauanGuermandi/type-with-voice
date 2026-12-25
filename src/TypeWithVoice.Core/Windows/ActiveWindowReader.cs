@@ -4,18 +4,18 @@ using TypeWithVoice.Core.Tones;
 
 namespace TypeWithVoice.Core.Windows;
 
-/// <summary>Reads which program is in use. A browser's address only chooses the tone and is never stored.</summary>
+/// <summary>Reads which program is in use, which may take longer than the user takes to start speaking. A browser's address only chooses the tone and is never stored.</summary>
 public static class ActiveWindowReader
 {
     private const int MostElements = 300;
     private static readonly TimeSpan AddressLimit = TimeSpan.FromMilliseconds(1500);
 
-    public static ActiveWindow Read()
+    public static Task<ActiveApp> Read()
     {
         var handle = NativeMethods.GetForegroundWindow();
         NativeMethods.GetWindowThreadProcessId(handle, out var processId);
         var app = new ActiveApp(ProcessName(processId), Title(handle));
-        return new ActiveWindow(handle, ToneResolver.IsBrowser(app.ProcessName) ? WithAddressAsync(handle, app) : Task.FromResult(app));
+        return ToneResolver.IsBrowser(app.ProcessName) ? WithAddressAsync(handle, app) : Task.FromResult(app);
     }
 
     private static async Task<ActiveApp> WithAddressAsync(nint handle, ActiveApp app)

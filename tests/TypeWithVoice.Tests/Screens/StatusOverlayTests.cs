@@ -13,7 +13,8 @@ namespace TypeWithVoice.Tests.Screens;
 public sealed class StatusOverlayTests : IDisposable
 {
     private static readonly TimeSpan Readable = TimeSpan.FromMilliseconds(40);
-    private StatusOverlay _overlay = Ui.Run(() => new StatusOverlay(Strings.For("pt-BR"), Readable));
+    private static readonly Hotkey Shortcut = new(HotkeyModifiers.Control, 0x20);
+    private StatusOverlay _overlay = Ui.Run(() => new StatusOverlay(Strings.For("pt-BR"), () => Shortcut, Readable));
 
     public void Dispose() => Ui.Run(_overlay.Close);
 
@@ -30,9 +31,38 @@ public sealed class StatusOverlayTests : IDisposable
         Assert.Contains(portuguese, Visible());
 
         Ui.Run(_overlay.Close);
-        _overlay = Ui.Run(() => new StatusOverlay(Strings.For("en"), Readable));
+        _overlay = Ui.Run(() => new StatusOverlay(Strings.For("en"), () => Shortcut, Readable));
         Ui.Run(() => _overlay.ShowStage(stage, tone));
         Assert.Contains(english, Visible());
+    }
+
+    [Theory(DisplayName = "DICT-02 while recording, the overlay says how to finish and how to cancel")]
+    [InlineData("pt-BR", "Ctrl + Espaço termina · Esc cancela")]
+    [InlineData("en", "Ctrl + Space finishes · Esc cancels")]
+    public void Says_how_to_end(string language, string hint)
+    {
+        Ui.Run(_overlay.Close);
+        _overlay = Ui.Run(() => new StatusOverlay(Strings.For(language), () => Shortcut, Readable));
+
+        Ui.Run(() => _overlay.ShowStage(DictationStage.Listening, Tone.Neutral));
+
+        Assert.Contains(hint, Visible());
+        Picture("overlay-listening-" + language);
+    }
+
+    [Fact(DisplayName = "DICT-13 a pause shows what happened to the segment while it keeps listening")]
+    public void Shows_segments_while_listening()
+    {
+        Ui.Run(() => _overlay.ShowStage(DictationStage.Listening, Tone.Neutral));
+
+        Ui.Run(() => _overlay.ShowSegmentStarted(Tone.Neutral));
+        Assert.Contains("✓ Áudio excluído · Gerando texto", Visible());
+        Assert.Contains("Ouvindo", Visible());
+
+        Ui.Run(() => _overlay.ShowSegmentFinished(new DictationOutcome("Oi.", true, DictationNotice.None, [], TimeSpan.Zero)));
+        Assert.Contains("✓ Texto inserido", Visible());
+        Assert.Contains("Ouvindo", Visible());
+        Picture("overlay-segment");
     }
 
     [Fact(DisplayName = "PRIV-01 stages that last microseconds are still shown, in order")]
@@ -63,7 +93,7 @@ public sealed class StatusOverlayTests : IDisposable
     public void Shows_sending(string language, string message)
     {
         Ui.Run(_overlay.Close);
-        _overlay = Ui.Run(() => new StatusOverlay(Strings.For(language), Readable));
+        _overlay = Ui.Run(() => new StatusOverlay(Strings.For(language), () => Shortcut, Readable));
         foreach (var stage in new[] { DictationStage.Listening, DictationStage.Generating })
         {
             Ui.Run(() => _overlay.ShowStage(stage, Tone.Neutral));

@@ -13,7 +13,6 @@ namespace TypeWithVoice.Tests.Dictation;
 
 public sealed class DictationSessionTests : IDisposable
 {
-    private const nint Window = 42;
     private readonly string _folder = Directory.CreateTempSubdirectory("twv-session-").FullName;
     private readonly FakeMicrophone _microphone = new();
     private readonly FakeTranscriber _transcriber = new();
@@ -42,7 +41,7 @@ public sealed class DictationSessionTests : IDisposable
     {
         _created?.Dispose();
         var session = new DictationSession(new DictationParts(language, _recorder, _transcriber, _cleaner, _terms, _inserter,
-            () => new ActiveWindow(Window, Task.FromResult(_app)), () => new AppSettings(), _copied.Add), limit);
+            () => Task.FromResult(_app), () => new AppSettings(), _copied.Add), limit);
         session.StageChanged += stage => _shown.Add(DictationMessages.Of(stage, session.Tone, language));
         session.Finished += _outcomes.Add;
         _created = session;
@@ -73,7 +72,7 @@ public sealed class DictationSessionTests : IDisposable
 
         Assert.True(_microphone.Disposed);
         Assert.Equal([0.1f, 0.2f], _transcriber.Heard);
-        Assert.Equal([(Window, "[Crie uma tela.]")], _inserter.Inserted);
+        Assert.Equal(["[Crie uma tela.] "], _inserter.Inserted);
         var outcome = Assert.Single(_outcomes);
         Assert.True(outcome.Inserted);
         Assert.Equal(DictationNotice.None, outcome.Notice);
@@ -94,6 +93,111 @@ public sealed class DictationSessionTests : IDisposable
         Assert.Empty(_inserter.Inserted);
         Assert.Empty(_outcomes);
         Assert.Equal(DictationStage.Idle, Session.Stage);
+    }
+
+    [Fact(DisplayName = "DICT-13 each end of speech writes it, with its audio deleted, and keeps listening")]
+    public async Task Writes_at_each_end_of_speech()
+    {
+        _transcriber.Segments = [];
+        var written = new SemaphoreSlim(0);
+        Session.SegmentFinished += _ => written.Release();
+        Session.Toggle();
+
+        _microphone.Speak(0.1f, 0.2f, 0.3f);
+        _transcriber.Last.Pause("Primeira frase.", samples: 2);
+        _transcriber.Last.EndSpeech();
+        Assert.True(await written.WaitAsync(5000, TestContext.Current.CancellationToken));
+        Assert.Equal(["[Primeira frase.] "], _inserter.Inserted);
+        Assert.Equal([0.3f], _recorder.Snapshot());
+        Assert.Equal(DictationStage.Listening, Session.Stage);
+        Assert.False(_microphone.Disposed);
+
+        _microphone.Speak(0.4f);
+        _transcriber.Last.Pause("Segunda frase.", samples: 2);
+        _transcriber.Last.EndSpeech();
+        Assert.True(await written.WaitAsync(5000, TestContext.Current.CancellationToken));
+        Assert.Empty(_recorder.Snapshot());
+        Assert.Empty(_outcomes);
+
+        Session.Toggle();
+        await Session.Processing;
+        Assert.Equal(["[Primeira frase.] ", "[Segunda frase.] "], _inserter.Inserted);
+        Assert.Equal("[Primeira frase.] [Segunda frase.]", Assert.Single(_outcomes).Text);
+        Assert.True(Session.CopyOriginal());
+        Assert.Equal(["Primeira frase. Segunda frase."], _copied);
+    }
+
+    [Fact(DisplayName = "DICT-14 a pause to think does not split the speech: it is rewritten as a whole")]
+    public async Task Pause_does_not_split()
+    {
+        _transcriber.Segments = ["e coloque um aviso."];
+        Session.Toggle();
+        _microphone.Speak(0.1f, 0.2f);
+        _transcriber.Last.Pause("Eu queria que você olhasse", samples: 1);
+        _transcriber.Last.Pause("a tela de login", samples: 1);
+        await Task.Delay(100, TestContext.Current.CancellationToken);
+        Assert.Empty(_inserter.Inserted);
+        Assert.Empty(_recorder.Snapshot());
+
+        Session.Toggle();
+        await Session.Processing;
+
+        Assert.Equal(["[Eu queria que você olhasse a tela de login e coloque um aviso.] "], _inserter.Inserted);
+        Assert.Equal(TimeSpan.FromSeconds(3), Assert.Single(_outcomes).Spoken);
+    }
+
+    [Fact(DisplayName = "DICT-05 Esc still writes what was transcribed before it, and closes the microphone")]
+    public async Task Esc_keeps_finished_segments()
+    {
+        var release = new TaskCompletionSource<string>();
+        _cleaner.Answer = _ => release.Task;
+        Session.Toggle();
+        _microphone.Speak(0.1f, 0.2f);
+        _transcriber.Last.Pause("Primeira frase.", samples: 1);
+
+        Session.Cancel();
+        Assert.True(_microphone.Disposed);
+        Assert.Empty(_recorder.Snapshot());
+        release.SetResult("Primeira frase.");
+        await Session.Processing;
+
+        Assert.Equal(["Primeira frase. "], _inserter.Inserted);
+        Assert.Equal(DictationStage.Idle, Session.Stage);
+    }
+
+    [Fact(DisplayName = "PRIV-09 a transcription that fails while listening closes the microphone and keeps the audio")]
+    public async Task Failure_while_listening()
+    {
+        _transcriber.Before = () => throw new InvalidOperationException("engine");
+        Session.Toggle();
+        _microphone.Speak(0.1f, 0.2f);
+
+        _transcriber.Last.Break();
+        for (var i = 0; i < 250 && Session.Stage != DictationStage.TranscriptionFailed; i++)
+        {
+            await Task.Delay(20, TestContext.Current.CancellationToken);
+        }
+
+        Assert.Equal(DictationStage.TranscriptionFailed, Session.Stage);
+        Assert.True(_microphone.Disposed);
+        Assert.Equal([0.1f, 0.2f], _recorder.Snapshot());
+    }
+
+    [Fact(DisplayName = "DICT-09 at the end shows only the text that a window refused")]
+    public async Task Shows_only_refused()
+    {
+        _transcriber.Segments = ["Dois."];
+        Session.SegmentFinished += _ => _inserter.Accepts = false;
+
+        Session.Toggle();
+        _transcriber.Last.Pause("Um.", samples: 0);
+        _transcriber.Last.EndSpeech();
+        Session.Toggle();
+        await Session.Processing;
+
+        var outcome = Assert.Single(_outcomes);
+        Assert.False(outcome.Inserted);
+        Assert.Equal("[Dois.]", outcome.Text);
     }
 
     [Fact(DisplayName = "DICT-10 the shortcut and Esc are ignored while a dictation is processed")]
@@ -206,7 +310,7 @@ public sealed class DictationSessionTests : IDisposable
         await Session.Processing;
 
         Assert.Equal([0.1f, 0.2f], _transcriber.Heard);
-        Assert.Equal([(Window, "[Crie uma tela.]")], _inserter.Inserted);
+        Assert.Equal(["[Crie uma tela.] "], _inserter.Inserted);
         Assert.Empty(_recorder.Snapshot());
     }
 
@@ -218,6 +322,7 @@ public sealed class DictationSessionTests : IDisposable
         Assert.Equal(2, _recorder.Snapshot().Length);
 
         Session.Discard();
+        await Session.Processing;
 
         Assert.Empty(_recorder.Snapshot());
         Assert.Empty(_inserter.Inserted);
@@ -259,7 +364,7 @@ public sealed class DictationSessionTests : IDisposable
 
         await DictateAsync();
 
-        Assert.Equal([(Window, "Crie uma tela.")], _inserter.Inserted);
+        Assert.Equal(["Crie uma tela. "], _inserter.Inserted);
         var notice = Assert.Single(_outcomes).Notice;
         Assert.Equal("Texto sem revisão", DictationMessages.Of(notice, "pt-BR"));
         Assert.Equal("Unrevised text", DictationMessages.Of(notice, "en"));
@@ -275,7 +380,7 @@ public sealed class DictationSessionTests : IDisposable
 
         await DictateAsync();
 
-        Assert.Equal([(Window, "Use TypeScript e testes.")], _inserter.Inserted);
+        Assert.Equal(["Use TypeScript e testes. "], _inserter.Inserted);
         Assert.Equal(["doze"], Assert.Single(_outcomes).Missing);
     }
 
@@ -308,7 +413,12 @@ public sealed class DictationSessionTests : IDisposable
 
     private sealed class FakeTranscription(FakeTranscriber owner) : ITranscription
     {
-        public event Action<string>? SegmentReady;
+        private readonly TaskCompletionSource _completion = new();
+
+        public event Action<SpokenSegment>? SegmentReady;
+        public event Action? SpeechEnded;
+        public event Action<int>? Released;
+        public Task Completion => _completion.Task;
         public bool Disposed { get; private set; }
 
         public void Accept(float[] samples) => owner.Heard.AddRange(samples);
@@ -318,11 +428,21 @@ public sealed class DictationSessionTests : IDisposable
             await (owner.Before?.Invoke() ?? Task.CompletedTask);
             foreach (var segment in owner.Segments)
             {
-                SegmentReady?.Invoke(segment);
+                SegmentReady?.Invoke(new SpokenSegment(segment, TimeSpan.FromSeconds(1)));
             }
 
             return string.Join(' ', owner.Segments);
         }
+
+        public void Pause(string text, int samples)
+        {
+            Released?.Invoke(samples);
+            SegmentReady?.Invoke(new SpokenSegment(text, TimeSpan.FromSeconds(1)));
+        }
+
+        public void EndSpeech() => SpeechEnded?.Invoke();
+
+        public void Break() => _completion.SetException(new InvalidOperationException("engine"));
 
         public void Dispose() => Disposed = true;
     }
@@ -337,11 +457,11 @@ public sealed class DictationSessionTests : IDisposable
     private sealed class FakeInserter : ITextInserter
     {
         public bool Accepts { get; set; } = true;
-        public List<(nint, string)> Inserted { get; } = [];
+        public List<string> Inserted { get; } = [];
 
-        public Task<bool> InsertAsync(nint window, string text)
+        public Task<bool> InsertAsync(string text)
         {
-            Inserted.Add((window, text));
+            Inserted.Add(text);
             return Task.FromResult(Accepts);
         }
     }

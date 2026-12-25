@@ -39,14 +39,14 @@ public sealed class Strings
         "Não foi possível abrir os arquivos do idioma.", "The language files could not be opened.");
     public string ReadyTitle => In("Tudo pronto para ditar", "Ready to dictate");
     public string ReadyWhere => In(
-        "Clique em qualquer campo de texto, aperte o atalho e fale. Aperte de novo para terminar.",
-        "Click any text field, press the shortcut and speak. Press it again to finish.");
+        "Clique em qualquer campo de texto, aperte o atalho e fale. O texto entra pronto quando você para de falar por 3 segundos ou aperta o atalho de novo.",
+        "Click any text field, press the shortcut and speak. The finished text goes in when you stop talking for 3 seconds or press the shortcut again.");
     public string ReadyTray => In(
         "O Type With Voice fica perto do relógio do Windows.", "Type With Voice stays near the Windows clock.");
     public string Start => In("Começar a usar", "Start using it");
 
     // Overlay
-    public string EscCancels => In("Esc cancela", "Esc cancels");
+    public string HowToEnd(string shortcut) => In($"{shortcut} termina · Esc cancela", $"{shortcut} finishes · Esc cancels");
     public string TextInserted => In("Texto inserido", "Text inserted");
     public string NotInserted => In("O texto não entrou no campo", "The text did not go into the field");
     public string Copy => In("Copiar", "Copy");
@@ -63,6 +63,8 @@ public sealed class Strings
         "Text is improved on your PC. If you want, use a larger model with your own OpenRouter account, which charges for use.");
     public string OpenRouterKey => In("Chave de API", "API key");
     public string OpenRouterKeySaved => In("Há uma chave salva, cifrada neste PC.", "A key is saved, encrypted on this PC.");
+    public string OpenRouterKeyFromWindows => In(
+        "Em uso: a chave OPENROUTER_API_KEY do Windows.", "In use: the OPENROUTER_API_KEY key from Windows.");
     public string RemoveKey => In("Remover chave", "Remove key");
     public string OpenRouterModel => In("Modelo", "Model");
     public string OpenRouterModelHelp => In(

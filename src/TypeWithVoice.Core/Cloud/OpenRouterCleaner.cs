@@ -60,7 +60,7 @@ public sealed class OpenRouterCleaner(
         using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, late.Token);
         using var request = new HttpRequestMessage(HttpMethod.Post, Address)
         {
-            Content = JsonContent.Create(Body(account.Model, PromptBuilder.Build(transcript, tone, language))),
+            Content = JsonContent.Create(Body(account.Model, LargeModelPrompt.Build(transcript, tone, language))),
         };
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", account.Key);
         using var response = await http.SendAsync(request, stop.Token);

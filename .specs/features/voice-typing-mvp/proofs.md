@@ -1,6 +1,6 @@
 # voice-typing-mvp proofs
 
-**HEAD**: 878e966
+**HEAD**: 34366e6
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
 **Result**: 79 pass, 0 fail
@@ -93,38 +93,38 @@
 
 ```
   from C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64)
-passed PRIV-03 recording 10 minutes writes no audio to disk (79ms)
+passed PRIV-03 recording 10 minutes writes no audio to disk (73ms)
   from C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64)
 passed EDGE-02 keeps the audio captured before the microphone was lost (0ms)
   from C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64)
-passed DICT-06 stops at 10 minutes and keeps the captured audio (34ms)
+passed DICT-06 stops at 10 minutes and keeps the captured audio (31ms)
   from C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64)
-C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64) passed (11s 588ms)
+C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64) passed (11s 355ms)
 
 Test run summary: Passed!
   total: 315
   failed: 0
   succeeded: 315
   skipped: 0
-  duration: 11s 921ms
+  duration: 11s 740ms
 ```
 
 `Run models` - exit 0
 
 ```
   from C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64)
-passed DICT-04 a new dictation does not wait for a late window and still gives back the clipboard (2s 634ms)
+passed DICT-04 a new dictation does not wait for a late window and still gives back the clipboard (2s 640ms)
   from C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64)
-passed DICT-03 inserts the text at the cursor of the original window (1s 080ms)
+passed DICT-03 inserts the text at the cursor of the original window (1s 075ms)
   from C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64)
-passed DICT-04 leaves no dictated text behind when the clipboard was empty (1s 075ms)
+passed DICT-04 leaves no dictated text behind when the clipboard was empty (1s 081ms)
   from C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64)
-C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64) passed (1m 41s 244ms)
+C:\Users\lauan\Repos\Type-With-Voice\tests\TypeWithVoice.Tests\bin\Debug\net10.0-windows\TypeWithVoice.Tests.dll (net10.0|x64) passed (1m 38s 108ms)
 
 Test run summary: Passed!
   total: 42
   failed: 0
   succeeded: 42
   skipped: 0
-  duration: 1m 41s 494ms
+  duration: 1m 38s 421ms
 ```

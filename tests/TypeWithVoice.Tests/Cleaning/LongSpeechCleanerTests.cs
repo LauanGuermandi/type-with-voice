@@ -22,8 +22,8 @@ public class LongSpeechCleanerTests
         _cleaner.Answers["três"] = "Use Vitest. Não use Jest.";
         var speech = Begin();
 
-        speech.Add(Sentence("um", 61));
-        speech.Add(Sentence("dois", 61));
+        speech.Add(Sentence("um", 151));
+        speech.Add(Sentence("dois", 151));
         speech.Add(Sentence("três", 5));
 
         Assert.Equal(
@@ -61,12 +61,12 @@ public class LongSpeechCleanerTests
     {
         var speech = Begin();
 
-        speech.Add($"{Sentence("um", 61)} {first}");
+        speech.Add($"{Sentence("um", 151)} {first}");
         speech.Add(second);
         await speech.FinishAsync();
 
         Assert.Equal(2, _cleaner.Received.Count);
-        Assert.Equal(Sentence("um", 61), _cleaner.Received[0]);
+        Assert.Equal(Sentence("um", 151), _cleaner.Received[0]);
         Assert.Equal($"{first} {second}", _cleaner.Received[1]);
     }
 
@@ -80,7 +80,7 @@ public class LongSpeechCleanerTests
         var early = _cleaner.Received.Count;
         await speech.FinishAsync();
 
-        Assert.True(early >= 5);
+        Assert.True(early >= 2);
         Assert.Equal(string.Join(' ', spoken), string.Join(' ', _cleaner.Received));
     }
 

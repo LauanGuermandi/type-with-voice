@@ -16,6 +16,8 @@ public static partial class ToneResolver
         new("claude", "Claude", Tone.Prompting, ["claude"], ["claude.ai"], ["Claude"]),
         new("cursor", "Cursor", Tone.Prompting, ["cursor"], [], []),
         new("vscode", "VS Code", Tone.Prompting, ["code", "code - insiders"], ["vscode.dev"], ["Visual Studio Code"]),
+        new("terminal", "Terminal", Tone.Prompting,
+            ["windowsterminal", "windowsterminalpreview", "conhost", "openconsole", "powershell", "pwsh", "wezterm-gui", "alacritty", "warp"], [], []),
         new("outlook", "Outlook", Tone.Formal, ["outlook", "olk"],
             ["outlook.live.com", "outlook.office.com", "outlook.office365.com", "outlook.cloud.microsoft"], ["Outlook"]),
         new("gmail", "Gmail", Tone.Formal, [], ["mail.google.com"], ["Gmail"]),

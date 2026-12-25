@@ -30,12 +30,12 @@ LONGEST = 768  # tokens of prompt and answer
 TOKENS_AT_ONCE = 256  # each one has 248 thousand outputs, about 0.25 GB for 256
 
 
-def download(work):
+def download(work, model, revision):
     """The model, always the same revision. No account or usage data is sent, and the libraries fetch no code to run."""
     os.environ.update(USE_HUB_KERNELS="NO", HF_HOME=str(work / "cache"), HF_HUB_DISABLE_TELEMETRY="1",
                       HF_HUB_DISABLE_IMPLICIT_TOKEN="1", HF_HUB_DISABLE_PROGRESS_BARS="1")
     from huggingface_hub import snapshot_download
-    return Path(snapshot_download(MODEL, revision=REVISION, local_dir=work / "base"))
+    return Path(snapshot_download(model, revision=revision, local_dir=work / "base"))
 
 
 def read(path, tokenizer):
@@ -67,11 +67,13 @@ def main():
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--rate", type=float, default=2e-4)
     parser.add_argument("--needed-gb", type=float, default=preflight.NEEDED_GB)
+    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--revision", default=REVISION)
     options = parser.parse_args()
 
     preflight.require(options.work, options.needed_gb)
     options.work.mkdir(parents=True, exist_ok=True)
-    base = download(options.work)
+    base = download(options.work, options.model, options.revision)
 
     import torch
     from peft import LoraConfig, get_peft_model

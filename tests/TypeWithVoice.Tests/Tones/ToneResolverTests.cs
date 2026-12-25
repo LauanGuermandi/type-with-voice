@@ -9,11 +9,13 @@ public class ToneResolverTests
     private static Tone Resolve(string process, string title = "", string? address = null, AppSettings? settings = null) =>
         ToneResolver.Resolve(new ActiveApp(process, title, address), settings ?? new AppSettings());
 
-    [Theory(DisplayName = "TONE-02 ChatGPT, Claude, Cursor and VS Code use Prompting")]
+    [Theory(DisplayName = "TONE-02 ChatGPT, Claude, Cursor, VS Code and terminals use Prompting")]
     [InlineData("ChatGPT", "", null)]
     [InlineData("claude", "Claude", null)]
     [InlineData("Cursor", "main.ts - app - Cursor", null)]
     [InlineData("Code", "main.ts - app - Visual Studio Code", null)]
+    [InlineData("WindowsTerminal", "Claude Code", null)]
+    [InlineData("pwsh", "PowerShell", null)]
     [InlineData("chrome", "ChatGPT - Google Chrome", null)]
     [InlineData("chrome", "Receita de bolo - Google Chrome", "chatgpt.com/c/123")]
     [InlineData("msedge", "ChatGPT e mais 2 páginas - Pessoal - Microsoft Edge", null)]

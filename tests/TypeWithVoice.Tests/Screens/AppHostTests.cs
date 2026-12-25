@@ -63,11 +63,23 @@ public sealed class AppHostTests : IAsyncLifetime
             _microphone.Speak(block);
         }
 
+        // The person may choose the window only after starting to speak.
+        using var chosen = new TestWindow();
+        // Four seconds of silence are enough: nobody presses the shortcut.
+        for (var i = 0; i < 80; i++)
+        {
+            _microphone.Speak(new float[800]);
+        }
+
+        await WaitFor(() => chosen.Text.Contains("Marina"), seconds: 40);
+        await WaitFor(() => Overlay().Contains("✓ Texto inserido"));
+        Assert.Equal(DictationStage.Listening, session.Stage);
         Press();
         await WaitFor(() => Overlay().Contains("Texto inserido"), seconds: 40);
 
-        Assert.Contains("Marina", window.Text);
-        Assert.Contains("relatório", window.Text);
+        Assert.Contains("Marina", chosen.Text);
+        Assert.Contains("relatório", chosen.Text);
+        Assert.Equal("", window.Text);
         Assert.InRange(new UsageStats(Path.Combine(_folder, "stats.json")).Totals.Words, 6, 12);
         Assert.DoesNotContain("Marina", File.ReadAllText(Path.Combine(_folder, "logs", "app.log")));
     }

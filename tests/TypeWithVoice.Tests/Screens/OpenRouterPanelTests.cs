@@ -125,6 +125,23 @@ public sealed class OpenRouterPanelTests : IDisposable
         Assert.False(_store.Load().OpenRouterEnabled);
     }
 
+    [Fact(DisplayName = "CLOUD-08 with a key from Windows it can be turned on, still asks first, and offers no removal")]
+    public void Uses_key_from_windows()
+    {
+        Ui.Run(() => _panel.Prepare(_store, new ApiKeyStore(Path.Combine(_folder, "key.bin"), () => Key)));
+        Fill("pt-BR");
+        Assert.Contains("Em uso: a chave OPENROUTER_API_KEY do Windows.", _screen.Texts);
+        Assert.Equal(Visibility.Collapsed, Ui.Run(() => ((Button)_panel.FindName("RemoveKeyButton")).Visibility));
+
+        _screen.Press("Salvar");
+        _screen.Press("Ligar");
+        Assert.False(_store.Load().OpenRouterEnabled);
+        _screen.Press("Enviar meu texto");
+
+        Assert.True(_store.Load().OpenRouterEnabled);
+        Assert.False(File.Exists(Path.Combine(_folder, "key.bin")));
+    }
+
     [Fact(DisplayName = "CLOUD-07 the model written in the settings is the one used by the next request")]
     public void Saves_model()
     {

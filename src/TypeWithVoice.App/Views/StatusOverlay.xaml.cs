@@ -19,16 +19,19 @@ public partial class StatusOverlay : Window
     private const int ToolWindow = 0x00000080;
 
     private readonly Strings _strings;
+    private readonly Func<Hotkey> _shortcut;
     private readonly Queue<(DictationStage Stage, Tone Tone)> _waiting = new();
     private readonly DispatcherTimer _readable;
     private readonly DispatcherTimer _hiding = new() { Interval = TimeSpan.FromSeconds(4) };
     private bool _audioDeleted;
     private bool _closed;
 
+    /// <param name="shortcut">Read at each recording, because it can change in the settings.</param>
     /// <param name="readableFor">Some stages last microseconds. Each message stays at least this long; the dictation does not wait.</param>
-    public StatusOverlay(Strings strings, TimeSpan? readableFor = null)
+    public StatusOverlay(Strings strings, Func<Hotkey> shortcut, TimeSpan? readableFor = null)
     {
         _strings = strings;
+        _shortcut = shortcut;
         DataContext = strings;
         InitializeComponent();
         _readable = new DispatcherTimer { Interval = readableFor ?? TimeSpan.FromMilliseconds(500) };
@@ -78,6 +81,19 @@ public partial class StatusOverlay : Window
         }
     }
 
+    /// <summary>A pause: the microphone stays open while the text of the segment is prepared.</summary>
+    public void ShowSegmentStarted(Tone tone) => ShowWhileListening(
+        "✓ " + DictationMessages.Of(DictationStage.AudioDeleted, tone, _strings.Language)
+        + " · " + DictationMessages.Of(DictationStage.Generating, tone, _strings.Language));
+
+    public void ShowSegmentFinished(DictationOutcome outcome)
+    {
+        var notice = DictationMessages.Of(outcome.Notice, _strings.Language);
+        var missing = outcome.Missing.Count > 0 ? DictationMessages.Missing(outcome.Missing, _strings.Language) : "";
+        ShowWhileListening(string.Join("\n", new[]
+            { outcome.Inserted ? "✓ " + _strings.TextInserted : _strings.NotInserted, notice, missing }.Where(t => t.Length > 0)));
+    }
+
     public void ShowOutcome(DictationOutcome outcome)
     {
         Reset();
@@ -121,6 +137,15 @@ public partial class StatusOverlay : Window
         _hiding.Start();
     }
 
+    private void ShowWhileListening(string text)
+    {
+        if (Hint.Visibility == Visibility.Visible)
+        {
+            Fill(Detail, text);
+            Shape();
+        }
+    }
+
     private void ShowNext()
     {
         _readable.Stop();
@@ -140,6 +165,11 @@ public partial class StatusOverlay : Window
         if (IconOf(stage) is { } icon)
         {
             Draw(icon, stage == DictationStage.TranscriptionFailed ? "Brand.OnNightDanger" : "Brand.Signal");
+        }
+
+        if (stage == DictationStage.Listening)
+        {
+            Hint.Text = _strings.HowToEnd(HotkeyText.Of(_shortcut(), _strings.Language));
         }
 
         Show(Hint, stage == DictationStage.Listening);

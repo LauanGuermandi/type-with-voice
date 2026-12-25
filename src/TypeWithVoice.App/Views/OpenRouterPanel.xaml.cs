@@ -33,7 +33,10 @@ public partial class OpenRouterPanel : UserControl
     {
         var on = _store.Load().OpenRouterEnabled;
         State.Text = on ? _strings.OpenRouterOn : _strings.OpenRouterOff;
+        var savedHere = _keys.IsSavedHere;
+        KeySource.Text = savedHere ? _strings.OpenRouterKeySaved : _strings.OpenRouterKeyFromWindows;
         Show(SavedKey, _keys.Load() is not null);
+        Show(RemoveKeyButton, savedHere);
         Show(TurnOnButton, !on && !asking);
         Show(TurnOffButton, on);
         Show(Confirmation, asking);

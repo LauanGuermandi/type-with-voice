@@ -816,19 +816,19 @@ Proof: run unit | passed SETUP-06
 **C7** - WHEN the user presses the shortcut while the system is idle THEN the system SHALL start recording from the selected microphone. (DICT-01, AC 1)
 Proof: run unit | passed DICT-01
 
-**C8** - WHEN the user presses the shortcut while recording THEN the system SHALL stop recording and start transcription. (DICT-02, AC 2)
+**C8** - WHEN the user presses the shortcut while recording THEN the system SHALL stop recording and write what was not written yet. (DICT-02, AC 2)
 Proof: run unit | passed DICT-02
 
-**C9** - WHEN the final text is ready THEN the system SHALL insert it at the cursor of the window that was active when recording started. (DICT-03, AC 3)
+**C9** - WHEN the final text is ready THEN the system SHALL insert it at the cursor of the window that is in focus at that moment. (DICT-03, AC 3)
 Proof: run models | passed DICT-03
 
 **C10** - WHEN the text has been inserted THEN the system SHALL restore the clipboard content that existed before the insertion. (DICT-04, AC 4)
 Proof: run models | passed DICT-04
 
-**C11** - WHEN the user presses Esc while recording THEN the system SHALL discard the audio without inserting text. (DICT-05, AC 5)
+**C11** - WHEN the user presses Esc while recording THEN the system SHALL stop recording and discard the audio not transcribed yet without inserting it. (DICT-05, AC 5)
 Proof: run unit | passed DICT-05
 
-**C12** - WHEN a recording reaches 10 minutes THEN the system SHALL stop recording and transcribe the captured audio. (DICT-06, AC 6)
+**C12** - WHEN the audio waiting for transcription reaches 10 minutes THEN the system SHALL stop recording and transcribe it. (DICT-06, AC 6)
 Proof: run unit | passed DICT-06
 
 **C13** - IF the recording contains no speech THEN the system SHALL show "Nenhuma fala detectada" ("No speech detected" in English) without inserting text. (DICT-07, AC 7)
@@ -837,7 +837,7 @@ Proof: run models | passed DICT-07
 **C14** - IF no microphone is available THEN the system SHALL show "Microfone não encontrado" ("Microphone not found" in English) without starting a recording. (DICT-08, AC 8)
 Proof: run unit | passed DICT-08
 
-**C15** - IF the original window is closed, out of focus or refuses the insertion THEN the system SHALL show the final text with a "Copiar" ("Copy" in English) button. (DICT-09, AC 9)
+**C15** - IF the window in focus refuses the insertion THEN the system SHALL show the final text with a "Copiar" ("Copy" in English) button. (DICT-09, AC 9)
 Proof: run models | passed DICT-09
 
 **C16** - WHILE a dictation is being processed, WHEN the user presses the shortcut the system SHALL keep the current dictation running without starting another recording. (DICT-10, AC 10)
@@ -915,7 +915,7 @@ Proof: run unit | passed PRIV-09
 **C40** - The system SHALL offer the tones Prompting, Formal, Informal and Neutro ("Neutral" in English). (TONE-01, AC 1)
 Proof: run unit | passed TONE-01
 
-**C41** - WHEN a dictation starts in ChatGPT, Claude, Cursor or VS Code THEN the system SHALL apply the Prompting tone. (TONE-02, AC 2)
+**C41** - WHEN a dictation starts in ChatGPT, Claude, Cursor, VS Code or a terminal THEN the system SHALL apply the Prompting tone. (TONE-02, AC 2)
 Proof: run unit | passed TONE-02
 
 **C42** - WHEN a dictation starts in Outlook or Gmail THEN the system SHALL apply the Formal tone. (TONE-03, AC 3)
@@ -1025,6 +1025,24 @@ Proof: run unit | passed BRAND-04
 
 **C77** - WHERE a term is also an everyday word, IF that word is transcribed with capitals different from the term and is not one of its variants THEN the system SHALL keep the word as transcribed. (TERM-07, AC 7)
 Proof: run unit | passed TERM-07
+
+**C78** - WHEN the speaker is silent for 3 seconds while recording THEN the system SHALL insert the text of the whole speech, delete its audio and keep recording until the shortcut or Esc. (DICT-13, AC 13)
+Proof: run unit | passed DICT-13
+
+**C79** - WHEN the speaker pauses for less than 3 seconds THEN the system SHALL rewrite what was said before and after the pause as one speech. (DICT-14, AC 14)
+Proof: run unit | passed DICT-14
+
+**C80** - WHERE the microphone is quiet the system SHALL transcribe at least 75% of the spoken words of the fixed test. (DICT-15, AC 15)
+Proof: run models | passed DICT-15
+
+**C81** - WHILE no API key is saved in the app the system SHALL use the key in the Windows variable OPENROUTER_API_KEY, when there is one. (CLOUD-08, AC 8)
+Proof: run unit | passed CLOUD-08
+
+**C82** - WHEN the speaker pauses for less than 3 seconds inside a sentence THEN the system SHALL transcribe the sentence of the fixed test without a stop at the pause. (DICT-16, AC 16)
+Proof: run models | passed DICT-16
+
+**C82** - WHEN the system sends text to OpenRouter THEN the system SHALL ask for a rewriting with the same meaning and with the facts in the order in which they were said. (CLOUD-09, AC 9)
+Proof: run unit | passed CLOUD-09
 
 ---
 

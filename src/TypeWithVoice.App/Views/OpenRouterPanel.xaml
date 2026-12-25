@@ -9,7 +9,7 @@
         <TextBlock x:Name="KeyLabel" Style="{StaticResource Brand.Label}" Text="{Binding OpenRouterKey}" />
         <PasswordBox x:Name="KeyBox" AutomationProperties.LabeledBy="{Binding ElementName=KeyLabel}" />
         <WrapPanel x:Name="SavedKey" Margin="0,8,0,0">
-            <TextBlock Style="{StaticResource Brand.Help}" Margin="0,0,10,0" VerticalAlignment="Center" Text="{Binding OpenRouterKeySaved}" />
+            <TextBlock x:Name="KeySource" Style="{StaticResource Brand.Help}" Margin="0,0,10,0" VerticalAlignment="Center" />
             <Button x:Name="RemoveKeyButton" Content="{Binding RemoveKey}" Click="OnRemoveKey" />
         </WrapPanel>
         <TextBlock x:Name="ModelLabel" Style="{StaticResource Brand.Label}" Margin="0,16,0,6" Text="{Binding OpenRouterModel}" />

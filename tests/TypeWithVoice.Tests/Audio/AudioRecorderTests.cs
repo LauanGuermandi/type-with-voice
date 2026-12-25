@@ -76,6 +76,21 @@ public class AudioRecorderTests
         Assert.Equal([RecordingEnd.Requested], _ends);
     }
 
+    [Fact(DisplayName = "DICT-13 deletes the oldest audio while recording goes on")]
+    public void Drops_oldest()
+    {
+        var recorder = StartedRecorder();
+        _microphone.Speak(0.1f, 0.2f, 0.3f);
+
+        recorder.Drop(2);
+        _microphone.Speak(0.4f);
+        Assert.Equal([0.3f, 0.4f], recorder.Snapshot());
+
+        recorder.Drop(9);
+        Assert.Empty(recorder.Snapshot());
+        Assert.True(recorder.IsRecording);
+    }
+
     [Fact(DisplayName = "AUDIO delivers the blocks in order while recording")]
     public void Delivers_blocks_in_order()
     {

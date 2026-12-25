@@ -5,8 +5,8 @@ namespace TypeWithVoice.Core.Windows;
 
 public interface ITextInserter
 {
-    /// <summary>Returns false when the window did not take the text, so the caller can show it.</summary>
-    Task<bool> InsertAsync(nint window, string text);
+    /// <summary>Types into the window in focus now. Returns false when it did not take the text, so the caller can show it.</summary>
+    Task<bool> InsertAsync(string text);
 }
 
 /// <summary>Pastes into the window in focus, then gives the clipboard back as it was.</summary>
@@ -38,14 +38,14 @@ public sealed class TextInserter : ITextInserter, IDisposable
     /// <summary>Ends when the clipboard is back as it was after the last insertion.</summary>
     public Task Restored { get; private set; } = Task.CompletedTask;
 
-    public async Task<bool> InsertAsync(nint window, string text)
+    public async Task<bool> InsertAsync(string text)
     {
         await _oneAtATime.WaitAsync();
         try
         {
             _stopWaiting.TrySetResult();
             await Restored;
-            return await PasteAsync(window, text.ReplaceLineEndings("\r\n"));
+            return await PasteAsync(text.ReplaceLineEndings("\r\n"));
         }
         finally
         {
@@ -61,13 +61,8 @@ public sealed class TextInserter : ITextInserter, IDisposable
         _oneAtATime.Dispose();
     }
 
-    private async Task<bool> PasteAsync(nint window, string text)
+    private async Task<bool> PasteAsync(string text)
     {
-        if (!IsInFocus(window))
-        {
-            return false;
-        }
-
         _text = text;
         _read = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var before = await _thread.InvokeAsync(() =>
@@ -94,7 +89,7 @@ public sealed class TextInserter : ITextInserter, IDisposable
         try
         {
             await ReleaseModifiersAsync();
-            pressed = IsInFocus(window) && PressPaste();
+            pressed = NativeMethods.GetForegroundWindow() != 0 && PressPaste();
             pasted = pressed && await Task.WhenAny(_read.Task, Task.Delay(PasteTimeout)) == _read.Task;
         }
         finally
@@ -188,8 +183,6 @@ public sealed class TextInserter : ITextInserter, IDisposable
 
         return true;
     }
-
-    private static bool IsInFocus(nint window) => window != 0 && NativeMethods.GetForegroundWindow() == window;
 
     /// <summary>A shortcut still held down would turn Ctrl+V into another command.</summary>
     private static async Task ReleaseModifiersAsync()

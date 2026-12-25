@@ -1,0 +1,139 @@
+# Slow financial report
+The financial report takes {10/20/40} minutes to open. | that report, the finance one, you click it and wait, it's like {1} minutes until it opens | what's happening is the financial report is taking {1} minutes to show up | we open the financial report and, wow, it's {1} minutes staring at the screen
+Find out what causes the delay. | I'd like to understand why this is taking so long | can you look into where this slowness comes from | we have to see what's causing that, the delay
+Fix the query without changing the values. | then fix the query, but the values have to stay the same, no value can change | I want the query fixed, but the values can't come out different from today | work on the query, get it right, but the values stay as they are
+Generate the report in {PDF/Excel/CSV} too. | and it would be nice to have it in {1} too, because people ask for it | people keep asking for it in {1}, so make it generate {1} as well | oh, and it could come out in {1}, right, {1} would be nice too
+Show a progress bar while the report loads. | while it loads you can't tell if it froze, so put a little progress bar | there could be a bar there with the progress, while the report is loading | there's nothing on the screen while it loads, put a progress bar there
+How long will the report take after the fix? | and I'd like to know how long it's going to take after it's fixed | once it's fixed, how long will the report take, more or less? | tell me how long the report will take after the fix, I want to know that
+# Repeated notifications
+Customers get the same notification {2/3/4/5} times. | customers are complaining that the same notification, the same one, arrives {1} times | there's a problem with the notification, it arrives repeated, {1} times for the same customer | the notification goes out {1} times, the customer gets the same thing {1} times
+Send each notification only once. | it should arrive just once, only once, for each notification | the right thing is to send each notification one time and that's it | I want it to go out once, each notification once
+Keep the current text of the notifications. | the text is good, so leave the text the way it is | no need to touch what's written in the notification, that's right | the text of the notifications stays the same, okay
+Record the date and time of each send. | and keep somewhere when it was sent, the day and time of each one | it'd be good to have a record with the date and time each one was sent | write down the date and time it went out, for each one
+Do not send notifications between {9/10/11} p.m. and {6/7/8} a.m. | another thing, not at night, from {1} p.m. to {2} a.m. don't send anything | people are getting them in the middle of the night, so between {1} p.m. and {2} a.m. it shouldn't send | from {1} p.m. to {2} a.m. people are asleep, don't send at that time
+Let the customer turn off the notifications. | and the customer has to be able to turn it off if they don't want it anymore | there's no way for the customer to disable the notifications, that has to exist | if the person doesn't want them, they turn them off, we need that option
+# Sales dashboard
+Create a dashboard with the sales of each {salesperson/store/region}. | I was thinking of having a dashboard, you know, where you can see how much each {1} sold | what I need is to see the sales of each {1} in one dashboard | the idea is a dashboard, a sales dashboard, split by {1}
+Update the numbers every {5/10/15/30} minutes. | the numbers can't get old, they have to update every {1} minutes | and it should update by itself, every {1} minutes is fine | every {1} minutes it gets the numbers again
+Show in red who is below the target. | whoever didn't hit the target I want to see right away, make it red | if it's below the target, put it in red, so I can see it at a glance | the ones that are below the target show up in red
+Compare the current month with the previous month. | it's also important for me to see how last month was next to this month, compare the two | there has to be a comparison of this month with the previous one | I want to know if it got better or worse since last month, so compare the two months
+Only managers can open the dashboard. | not everybody can see this, only managers | this dashboard is just for managers, the rest of the staff can't open it | access is only for managers, because there's sensitive information in there
+Do not use test data in the dashboard. | last time it came with test data and it was a mess, so no test data | test data can't show up in this dashboard | don't put test data in the dashboard, okay
+# Homepage text
+The homepage text is confusing. | I read the homepage text and, honestly, it's confusing | the homepage has a text that nobody really understands | what bothers me is the homepage text, it isn't clear
+Rewrite the text in simple language. | I'd like it to be written again, in a simple way that anybody understands | it has to go into simpler language, really rewrite it | write that again, easier, without complicated words
+Use at most {40/60/80} words. | and short, right, {1} words at most | it can't be long, like {1} words maximum | the limit would be {1} words, nobody reads more than that
+Talk about the customer's problem first and then about the solution. | start with the problem the customer has, and only after that talk about the solution | I think the order has to be the customer's problem before, and the solution after | first comes the customer's problem, then our solution
+End with an invitation to {book a call/try it for free/ask for a quote}. | at the end it has to call the person to {1} | and there at the end put an invitation, for the person to {1} | close the text inviting people to {1}
+Propose {2/3/4} versions for me to choose from. | bring me {1} versions, then I pick the best | I like to choose, so make {1} different options | I don't want just one, I want {1} versions so I can choose
+# Payment error
+Bank slip payment has been failing {since yesterday/since Monday/since the last update}. | {1} the bank slip doesn't work, the person tries to pay and gets an error | there's a problem with the bank slip, {1} it gives an error when you pay | payment by bank slip broke, that's {1}, it keeps failing
+Card payment works. | with a card it's normal, it works | it's not the card, the card is working fine | card goes through, no problem at all
+Find the cause of the error. | I need you to find what's causing this | we have to discover where this error comes from | see what the cause is, the reason for this error
+Fix only the bank slip part. | fix just the bank slip, don't go changing the rest | the fix is in the bank slip and only the bank slip | what needs fixing is the bank slip part, only that
+Write a test for this case. | and make a test for it, so it doesn't happen again | it happened before, so it needs a test covering this case | put a test there for this case, to be sure
+Tell me before you publish the fix. | don't publish without talking to me, tell me first | before it goes live give me a heads up, tell me | I want to be told before the fix is published
+# Hosting question
+I am not sure whether to choose {Amazon or Azure/Vercel or Netlify/our own server or the cloud}. | I'm here thinking, I don't know if I go with {1}, I'm not sure | my doubt is between {1}, I haven't decided yet | I'm kind of lost, because there's {1} and I don't know which
+Which option is cheaper for {500/2000/10000} visits a day? | what costs less, thinking of {1} visits a day? | I'd like to know which one is cheaper, we have {1} visits a day | considering {1} visits a day, which of them is cheaper?
+Which one is easier to maintain without a technical team? | and we don't have a technical team, so which one is easier to look after? | which one is less work to maintain, since nobody here is technical? | without a technical team, which of the options is easier to maintain?
+Explain the advantages and disadvantages of each one. | explain what's good and what's bad about each one | I'd like to see the good points and the bad points of each option | tell me the advantages and also the disadvantages, of each of them
+Do not make any changes now. | for now don't change anything, it's just a conversation | but you're not supposed to touch anything yet | don't make any change now, I only want to understand
+# Recipe app
+Create a recipe app for {Android/iPhone/phones and tablets}. | I had an idea of making a recipe app, for {1} | it's like this, it's an app, for recipes, that runs on {1} | I want a recipes app, that's for {1}
+The user enters the ingredients they have at home. | so the person goes there and puts what ingredients they have at home | it works like this, you say which ingredients you have in your house | the person opens it and tells it the ingredients they have at home
+Show only the recipes that use those ingredients. | and then the recipes you can make with those ingredients show up, only those | only recipes with those ingredients show up, there's no point showing others | it gives back the recipes that use those ingredients and nothing besides that
+Let the user save favorite recipes. | and keep the ones the person liked the most, the favorites | you have to be able to save favorites too | if I liked a recipe I save it in my favorites, it has to have that
+Show the preparation time of each recipe. | one thing I miss is the preparation time, each recipe with its own | it shows there how long each one takes to prepare | every recipe has to say the preparation time
+The app needs to work without internet. | and in my kitchen there's no internet, so it has to work without it | it's important that it works without internet | without internet it has to work too, that's essential for me
+# Stock spreadsheet
+The stock spreadsheet shows wrong quantities. | the stock spreadsheet is wrong, the quantity it shows doesn't match | the numbers in the stock spreadsheet aren't the real ones, the quantity is wrong | you know the stock spreadsheet? so, the quantities are coming out wrong
+The error happens with products that have more than one size. | I noticed it's when the product has more than one size | it only happens with the ones that have several sizes, products with more than one size | it happens with a product that has more than one size, the others are right
+Add up the quantities of all sizes. | it should add everything, all the sizes together | the right thing is the sum of the quantities of all sizes | take each size and add up the quantities
+Highlight the products with fewer than {5/10/15} units. | and when there are fewer than {1} units, highlight it so I can buy more | I want to see at a glance the ones with fewer than {1} units | the ones running out, with fewer than {1} units, mark them with a highlight
+Do not change the prices. | nobody touches the prices | the prices are right, so don't change them | just don't change the prices on me
+# Meeting summary
+Summarize the meeting in {5/8/10} lines. | from the meeting I wanted a summary, something quick, {1} lines | make a summary of the meeting, that fits in {1} lines | I don't have time to read everything, give me the meeting in {1} lines
+Separate the decisions from the open questions. | separate what was decided from what was left as a question | one part with the decisions and another with the questions that are still open | what got decided is one thing, what's open is another, so separate them
+Say who is responsible for each task. | and who got each task, it has to have the name of the person responsible | each task with the person responsible for it, that's important | I need to know who's going to do each of the tasks
+Include the deadline of each task. | put the deadline too, for each one | and until when, right, the deadline of the tasks | each task has a deadline, put it there
+Leave out the personal conversations. | there was personal conversation in the middle, that doesn't go in | leave out those personal conversations | personal conversation, no need to include that
+# System outage
+The system goes down whenever more than {50/100/200} people are connected. | when a lot of people come in, more than {1} people, the system goes down | it's always this, more than {1} people connected and that's it, down | the system can't take it, it gets to more than {1} people connected and it goes down
+Find out what limits the number of people. | I want to know what's holding it back, what limits the number of people | there's some limit there, find out what it is | look into what makes it unable to handle more people
+Suggest {2/3/4} solutions, from the cheapest to the most expensive. | give me {1} solutions, starting with the cheapest and going to the most expensive | I want options, like {1}, and put them from the cheapest to the most expensive | think of {1} ways out of this, in order of price, the cheapest first
+Show a friendly message when the system goes down. | and when it goes down an ugly screen shows up, I wanted a friendlier message | if it really goes down, at least have a nice message for the person | swap that error for a friendly message, for when the system goes down
+Do not restart the server during the day. | during the day you can't restart the server | the server shouldn't be restarted in the daytime, people are using it | just don't restart the server during the day
+# Crowded screen
+The {orders/customers/appointments} screen has too much information. | the {1} screen is really full, there's too much stuff there | look, on the {1} screen there's so much information that I get lost | that screen, the {1} one, has a lot of information all at once
+Keep only the main information visible. | I'd leave only the main things showing | what isn't main doesn't need to show, only the main information | show just the main information, really
+Put the rest behind a "See more" button. | and the rest goes to a button, like see more | then the rest is hidden in a see more button | whatever is left you put inside a see more button
+Make the letters bigger. | the letters are small, make them bigger | I can't see it well, the letters should be bigger | and the letters, the letters are too small, they need to be bigger
+Keep the brand colors. | the colors stay, they're the brand's | don't change the color, because it's our brand color | about color, keep the brand ones
+Show me the result before you continue. | show me first, so I can see how it turned out, and then you continue | when it's ready I want to see it, don't continue without showing me | before moving on to something else let me see how it turned out
+# Repair shop
+The mechanics write the jobs on paper and lose the notes. | at the shop the mechanics write the job down on paper, and then the paper disappears, they lose the notes | the problem is paper, the mechanic writes the job on a paper and loses it
+Create a form with the plate, the car model and the work done. | I thought of a form, with the plate, the car model, and what was done, the work | make a form for that, it has to have the plate, the car model and the work that was done
+The mechanic needs to fill it in with one hand. | and the mechanic's hands are dirty, he's going to fill it in with one hand | it has to work with one hand, just one, because the other one is busy
+Tell the car owner when the work is finished. | when the work is finished, tell the car owner | the car owner keeps calling, so when the work is finished they should be told
+# Restaurant line
+On Sundays the restaurant line takes more than an hour. | Sunday is crazy, the line at the restaurant is more than an hour | there's a line of more than an hour at the restaurant, that's on Sundays
+Let customers join the line from their phone. | the customer could join the line from home, on the phone | I want it to be possible to join the line by phone
+Notify the customer when there are {2/3/4} tables left. | when there are {1} tables left before their turn, notify them | and the notice goes out when there are {1} tables ahead of them, only {1}
+Give priority to elderly and pregnant customers. | elderly and pregnant people go first, they have priority | you have to respect the priority, right, elderly people and pregnant women
+# Drill manual
+Translate the drill manual from German to English. | a drill arrived with the manual in German, and I don't speak German, I need it in English | it's the drill manual, it's in German, put it in English
+Keep the safety warnings highlighted. | the safety warnings stay highlighted, just like there | careful with the safety warnings, they have to stay highlighted
+Convert the millimeters to inches. | and it's all in millimeters, I wanted inches | the measures are in millimeters, so convert them to inches
+Which drill bit should I use on a tile wall? | and another thing I'd like to know is the bit, which drill bit do I use on a tile wall? | to drill tile, on the wall, what bit do I use?
+# Platform game
+The character goes through the floor after falling from very high. | in my game, if the character falls from very high he goes right through the floor | there's a bug, he falls from very high and then the character goes through the floor
+Fix the collision without changing the jump height. | fix the collision, but the jump height is good, don't change it | the collision is what's wrong, fix it, but the jump keeps the same height
+Add a sound when the character picks up a coin. | when you pick up a coin it has to make a sound, today it doesn't | a sound is missing for when the character picks up the coin
+Level {2/3/4} is too hard. | nobody gets past level {1}, it's too hard | my friends played it and level {1} is way too hard
+Remove two enemies from that level. | so on that level take out two enemies | you could take enemies out of that level, like two
+# Asking for a raise
+I want to ask my manager for a raise. | I'm wanting to ask for a raise, talk to my manager | so I'm going to talk to my manager, to ask for a raise
+I have been at the company for {3/4/6} years and never asked. | it's {1} years at the company already and I never asked | I never asked for a raise, and I've been at the company for {1} years
+This year I trained {2/5} new people and took over the night shift. | this year I trained {1} people who came in and I also got the night shift | I took over the night shift this year, and I also trained {1} new people
+Write what I should say, without sounding like a threat. | I don't know what to say, write it for me, but it can't sound like a threat | help me with what to say, without it looking like I'm threatening
+What do I answer if she says there is no budget? | and if she says there's no budget, what do I answer? | what do I say if she comes with that story that there's no budget?
+# Website photos
+Each photo on the site is larger than {3/5/8} megabytes. | every photo on the site has more than {1} megabytes, it's really heavy | the photos are heavy, more than {1} megabytes for each photo on the site
+Reduce the size of the photos without visible quality loss. | they have to get smaller, but without anyone noticing a loss of quality | reduce the size of the photos, but the quality that people see has to stay the same
+Load each photo only when it appears on the screen. | the photo only loads when it shows up on the screen, no need to load everything at once | load it at the moment the photo appears on the screen
+Keep the original photos in another folder. | I want the originals kept, in another folder | put the original photos in another folder, don't throw them away
+# Running plan
+I want to run {5/10/21} kilometers in {three/four/six} months. | my goal is to run {1} kilometers, and I have {2} months | {2} months from now I want to be able to run {1} kilometers
+Today I can run only {1/2/3} kilometers. | but today I run {1} kilometers and I'm dead | I can do {1} kilometers today, no more than that
+I injured my left knee last year. | last year I hurt my knee, the left one, it was an injury | there's my left knee, I injured it last year
+Make a plan with training on Tuesdays, Thursdays and Sundays. | I can train Tuesday, Thursday and Sunday, make a plan with that | a training plan, the days are Tuesday, Thursday and Sunday
+Which signs show that I should stop? | and what are the signs that I have to stop? | how do I know it's time to stop, what signs are those?
+# Customer migration
+We need to move {900/1200/7000} customers from the old system to the new one. | we have an old system with {1} customers and they have to go to the new one | it's {1} customers, to move from the old system to the new system
+The old system stores the phone without the area code. | in the old one the phone has no area code | the phone comes without the area code, because the old system stores it like that
+Fill in the area code based on the city. | you can tell the area code from the city, so fill it in | take the city and put the right area code
+Run a test with {10/50} customers first. | but don't move everything at once, test with {1} customers first | before that do a test, only {1} customers
+The salespeople must not lose access during the move. | and while it moves the salespeople keep working, they can't be without access | the salespeople can't lose access, even during the move
+# Letter to the city
+The street light on our street has been out for {two/three/five} weeks. | there's a street light on our street that's out, it's been {1} weeks | it's been {1} weeks that the light on our street doesn't turn on
+I called {2/3/6} times and nobody solved it. | I already called {1} times, nobody solves it | nobody solved it, and I called {1} times
+Write a formal letter to the city. | so I want to send a letter, a formal letter, to the city | now it's going to be a letter, to the city, really formal
+Mention that an elderly woman fell on the sidewalk because of the dark. | an elderly woman even fell on the sidewalk, because of the dark, mention that | and talk about the elderly woman who fell, she fell on the sidewalk because it was dark
+Ask for a written answer. | ask them to answer in writing | and I want an answer, but in writing
+# Email filter
+I get more than {60/100/150} emails a day. | every day there's email, more than {1} a day | I get too much email, it's over {1} a day
+Separate customer emails from internal emails. | I wanted to separate what's from customers from what's internal | customer email goes to one side and internal email to the other, separate that
+Mark as urgent the ones that mention a deadline or a delay. | if it talks about a deadline, or a delay, it's urgent, mark it | the urgent ones are those that mention a deadline or a delay, mark those
+Delete only the ads. | ads you can delete, only ads | delete the ads, and nothing besides the ads
+Do not answer anyone for me. | and you're not supposed to answer anyone for me | just don't answer other people in my place
+# Automated tests
+The project tests take {25/35/50} minutes. | the tests are slow, it's {1} minutes to run the project tests | we run the project tests and wait {1} minutes
+Identify the {5/10} slowest tests. | which are the {1} slowest? identify those tests | find me the {1} slowest tests
+Run in parallel the tests that do not depend on the database. | the ones that don't depend on the database could run in parallel | some tests don't even use the database, run all of those in parallel
+Do not remove any test. | but don't take out any test | no removing tests, none
+Explain how much time each change saves. | and for each change tell me how much time it saved | explain how much time each change saves
+# Reading club
+The reading club meets on the last Thursday of the month. | we have a reading club, it's every last Thursday of the month | on the last Thursday of the month there's the reading club meeting
+Prepare {6/8/10} questions for the conversation. | I'm in charge of the questions, prepare {1} for me | I needed {1} questions, for the conversation
+Do not give away the ending, because two people have not finished the book. | two people haven't finished the book yet, so don't give away the ending | you can't tell the ending, two people are still reading the book

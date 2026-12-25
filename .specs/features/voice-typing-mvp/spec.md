@@ -80,17 +80,21 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 **Acceptance Criteria**:
 
 1. DICT-01: WHEN the user presses the shortcut while the system is idle THEN the system SHALL start recording from the selected microphone.
-2. DICT-02: WHEN the user presses the shortcut while recording THEN the system SHALL stop recording and start transcription.
-3. DICT-03: WHEN the final text is ready THEN the system SHALL insert it at the cursor of the window that was active when recording started.
+2. DICT-02: WHEN the user presses the shortcut while recording THEN the system SHALL stop recording and write what was not written yet.
+3. DICT-03: WHEN the final text is ready THEN the system SHALL insert it at the cursor of the window that is in focus at that moment.
 4. DICT-04: WHEN the text has been inserted THEN the system SHALL restore the clipboard content that existed before the insertion.
-5. DICT-05: WHEN the user presses Esc while recording THEN the system SHALL discard the audio without inserting text.
-6. DICT-06: WHEN a recording reaches 10 minutes THEN the system SHALL stop recording and transcribe the captured audio.
+5. DICT-05: WHEN the user presses Esc while recording THEN the system SHALL stop recording and discard the audio not transcribed yet without inserting it.
+6. DICT-06: WHEN the audio waiting for transcription reaches 10 minutes THEN the system SHALL stop recording and transcribe it.
 7. DICT-07: IF the recording contains no speech THEN the system SHALL show "Nenhuma fala detectada" ("No speech detected" in English) without inserting text.
 8. DICT-08: IF no microphone is available THEN the system SHALL show "Microfone não encontrado" ("Microphone not found" in English) without starting a recording.
-9. DICT-09: IF the original window is closed, out of focus or refuses the insertion THEN the system SHALL show the final text with a "Copiar" ("Copy" in English) button.
+9. DICT-09: IF the window in focus refuses the insertion THEN the system SHALL show the final text with a "Copiar" ("Copy" in English) button.
 10. DICT-10: WHILE a dictation is being processed, WHEN the user presses the shortcut the system SHALL keep the current dictation running without starting another recording.
 11. DICT-11: WHEN the user saves a new shortcut in the settings THEN the system SHALL respond only to the new shortcut.
 12. DICT-12: WHERE no compatible GPU is present the system SHALL transcribe and clean the text on the CPU.
+13. DICT-13: WHEN the speaker is silent for 3 seconds while recording THEN the system SHALL insert the text of the whole speech, delete its audio and keep recording until the shortcut or Esc.
+14. DICT-14: WHEN the speaker pauses for less than 3 seconds THEN the system SHALL rewrite what was said before and after the pause as one speech.
+15. DICT-15: WHERE the microphone is quiet the system SHALL transcribe at least 75% of the spoken words of the fixed test.
+16. DICT-16: WHEN the speaker pauses for less than 3 seconds inside a sentence THEN the system SHALL transcribe the sentence of the fixed test without a stop at the pause.
 
 **Independent Test**: Ditar no Bloco de Notas, no navegador e no VS Code.
 
@@ -152,7 +156,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 **Acceptance Criteria**:
 
 1. TONE-01: The system SHALL offer the tones Prompting, Formal, Informal and Neutro ("Neutral" in English).
-2. TONE-02: WHEN a dictation starts in ChatGPT, Claude, Cursor or VS Code THEN the system SHALL apply the Prompting tone.
+2. TONE-02: WHEN a dictation starts in ChatGPT, Claude, Cursor, VS Code or a terminal THEN the system SHALL apply the Prompting tone.
 3. TONE-03: WHEN a dictation starts in Outlook or Gmail THEN the system SHALL apply the Formal tone.
 4. TONE-04: WHEN a dictation starts in WhatsApp THEN the system SHALL apply the Informal tone.
 5. TONE-05: WHEN a dictation starts in an app without a rule THEN the system SHALL apply the default tone, which is initially Neutro.
@@ -197,6 +201,8 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 5. CLOUD-05: IF OpenRouter returns an error or does not answer within 30 seconds THEN the system SHALL clean the text with the local model.
 6. CLOUD-06: WHEN the system sends text to OpenRouter THEN the system SHALL request only providers with zero data retention.
 7. CLOUD-07: WHEN the user chooses a model in the settings THEN the system SHALL use that model in later requests.
+8. CLOUD-08: WHILE no API key is saved in the app the system SHALL use the key in the Windows variable OPENROUTER_API_KEY, when there is one.
+9. CLOUD-09: WHEN the system sends text to OpenRouter THEN the system SHALL ask for a rewriting with the same meaning and with the facts in the order in which they were said.
 
 **Independent Test**: Ditar com uma chave válida e repetir com uma inválida, que deve cair no modelo local.
 
@@ -286,6 +292,10 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | DICT-10 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-11 | P1: Ditar em qualquer app | Design | Implementing |
 | DICT-12 | P1: Ditar em qualquer app | Design | Implementing |
+| DICT-13 | P1: Ditar em qualquer app | Design | Implementing |
+| DICT-14 | P1: Ditar em qualquer app | Design | Implementing |
+| DICT-15 | P1: Ditar em qualquer app | Design | Implementing |
+| DICT-16 | P1: Ditar em qualquer app | Design | Implementing |
 | TEXT-01 | P1: Transformar a fala | Design | Implementing |
 | TEXT-02 | P1: Transformar a fala | Design | Implementing |
 | TEXT-03 | P1: Transformar a fala | Design | Implementing |
@@ -327,6 +337,8 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | CLOUD-05 | P2: OpenRouter | - | Implementing |
 | CLOUD-06 | P2: OpenRouter | - | Implementing |
 | CLOUD-07 | P2: OpenRouter | - | Implementing |
+| CLOUD-08 | P2: OpenRouter | - | Implementing |
+| CLOUD-09 | P2: OpenRouter | - | Implementing |
 | MODEL-01 | P1: Ajustar o modelo | Design | Implementing |
 | MODEL-02 | P1: Ajustar o modelo | Design | Implementing |
 | MODEL-03 | P1: Ajustar o modelo | Design | Implementing |
@@ -346,7 +358,7 @@ Quem usa IA e escreve o dia todo pensa mais rápido do que digita, mas a fala cr
 | EDGE-03 | Edge Cases | Design | Implementing |
 | EDGE-04 | Edge Cases | Design | Implementing |
 
-**Coverage:** 77 total, 0 mapped to tasks, 77 unmapped
+**Coverage:** 83 total, 0 mapped to tasks, 83 unmapped
 
 ---
 

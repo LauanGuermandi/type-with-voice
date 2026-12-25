@@ -1,0 +1,263 @@
+# Relatório financeiro atrasado
+O relatório financeiro demora {10/20/40} minutos para abrir. | aquele relatório lá do financeiro, a pessoa clica e fica esperando, dá uns {1} minutos até abrir | o que está acontecendo é que o relatório financeiro está levando {1} minutos para aparecer na tela | a gente abre o relatório do financeiro e, nossa, são {1} minutos olhando para a tela
+Descubra a causa da demora. | eu queria entender por que que isso está demorando tanto assim | dá uma investigada para saber de onde vem essa lentidão | tem que ver o que está causando isso, essa demora
+Corrija a consulta sem mudar os valores. | aí arruma a consulta, só que os valores têm que continuar iguais, não pode mudar nenhum valor | eu quero que a consulta seja arrumada, mas os valores não podem sair diferentes do que são hoje | mexe na consulta e deixa ela certa, mas os valores continuam os mesmos
+Gere o relatório também em {PDF/Excel/CSV}. | e seria bom ter ele em {1} também, porque o pessoal pede | ah, e dá para sair em {1}, né, seria legal sair em {1} também | o pessoal vive pedindo isso em {1}, então coloca para gerar em {1}
+Mostre uma barra de progresso enquanto o relatório carrega. | enquanto está carregando a pessoa não sabe se travou, então põe uma barrinha de progresso | podia ter uma barra ali mostrando o progresso, enquanto o relatório vai carregando | fica sem nada na tela durante o carregamento, coloca uma barra de progresso ali
+Quanto tempo o relatório vai levar depois da correção? | e aí eu queria saber em quanto tempo ele vai abrir depois que arrumar | depois de corrigido, vai ficar em quanto tempo isso, mais ou menos? | me diz quanto tempo vai levar o relatório depois da correção, isso eu quero saber
+# Notificações repetidas
+Os clientes recebem a mesma notificação {2/3/4/5} vezes. | os clientes estão reclamando que chega a mesma notificação, a mesma, {1} vezes | tem um problema na notificação, ela chega repetida, {1} vezes para o mesmo cliente | a notificação está indo {1} vezes, o cliente recebe {1} vezes a mesma coisa
+Envie cada notificação uma única vez. | tem que chegar uma vez só, só uma, para cada notificação | o certo seria mandar cada notificação uma vez e pronto | eu quero que vá uma vez só, cada notificação uma vez
+Mantenha o texto atual das notificações. | o texto delas está bom, então deixa o texto do jeito que está | não precisa mexer no que está escrito na notificação, isso está certo | o texto das notificações continua o mesmo, tá
+Registre a data e a hora de cada envio. | e guarda em algum lugar quando foi enviado, o dia e a hora de cada um | seria bom ter um registro com a data e a hora em que cada uma foi enviada | anota para mim a data e a hora do envio, de cada envio
+Pare de enviar notificações entre {21/22/23} horas e {6/7/8} horas. | outra coisa, de noite não pode, das {1} horas até as {2} horas não manda nada | tem gente recebendo de madrugada, então entre {1} horas e {2} horas não é para enviar | das {1} horas às {2} horas o pessoal está dormindo, não envia nesse horário
+Permita que o cliente desligue as notificações. | e o cliente tem que poder desligar se ele não quiser mais receber | falta um jeito de o cliente desativar as notificações, isso tem que existir | se a pessoa não quer receber, ela desliga, precisa ter essa opção
+# Painel de vendas
+Crie um painel com as vendas de cada {vendedor/loja/região}. | eu estava pensando em ter um painel, sabe, onde dá para ver quanto cada {1} vendeu | o que eu preciso é enxergar as vendas de cada {1} num painel só | a ideia é um painel, um painel de vendas, separado por {1}
+Atualize os números a cada {5/10/15/30} minutos. | os números não podem ficar velhos, tem que atualizar de {1} em {1} minutos | e que ele fosse atualizando sozinho, a cada {1} minutos está bom | de {1} em {1} minutos ele busca os números de novo
+Mostre em vermelho quem ficou abaixo da meta. | quem não bateu a meta eu quero ver na hora, deixa em vermelho | se está abaixo da meta, põe de vermelho, para eu bater o olho e ver | aquele que está abaixo da meta aparece em vermelho
+Compare o mês atual com o mês anterior. | também é importante eu ver como foi o mês passado perto desse mês, comparar os dois | tem que ter uma comparação do mês de agora com o anterior | eu quero saber se melhorou ou piorou do mês passado para cá, então compara os dois meses
+Só os gerentes podem abrir o painel. | não é todo mundo que pode ver isso não, só gerente | esse painel é só para os gerentes, o resto do pessoal não pode abrir | o acesso fica só para gerente, porque tem informação ali que é delicada
+Não use dados de teste no painel. | da outra vez veio com dado de teste e ficou uma confusão, então sem dado de teste | dado de teste não pode aparecer nesse painel | não me coloca dado de teste ali no painel, tá
+# Cadastro de alunos
+O cadastro de alunos pede informações demais. | o cadastro de aluno está muito grande, pede um monte de coisa que não precisa | as pessoas desistem no meio porque o cadastro dos alunos pede muita informação | olha o tanto de informação que o cadastro de alunos pede, é demais
+Deixe só o nome, o e-mail e a data de nascimento. | para mim bastava o nome, o e-mail e a data de nascimento, só isso | fica com nome, e-mail e data de nascimento, e o resto pode tirar | os campos seriam o nome, depois o e-mail, e a data de nascimento, mais nada
+Avise quando o e-mail já estiver cadastrado. | e se o e-mail já existe lá, a pessoa tem que ser avisada | tem gente que cadastra duas vezes, então quando o e-mail já tiver cadastro dá um aviso | quando for um e-mail repetido, que já está cadastrado, mostra um aviso
+Permita importar uma planilha com até {100/300/500} alunos. | a secretaria tem tudo em planilha, então precisa dar para importar, até {1} alunos por vez | outra coisa boa era subir uma planilha, com no máximo {1} alunos | dá para fazer um negócio de importar planilha? de até {1} alunos
+Não apague os alunos antigos. | os alunos que já estão lá ficam, não apaga ninguém | só cuidado com os alunos antigos, eles não podem ser apagados | pelo amor de Deus, não some com os alunos antigos
+# Texto da página inicial
+O texto da página inicial está confuso. | eu li o texto da página inicial e, sinceramente, está confuso | a página inicial tem um texto que ninguém entende direito | o que me incomoda é o texto da página inicial, ele não está claro
+Reescreva o texto em linguagem simples. | eu queria que ele fosse escrito de novo, de um jeito simples, que qualquer pessoa entenda | tem que passar isso para uma linguagem mais simples, reescrever mesmo | escreve isso de novo, mais fácil, sem palavra complicada
+Use no máximo {40/60/80} palavras. | e curto, né, no máximo {1} palavras | não pode ficar comprido, umas {1} palavras no máximo | o limite seria {1} palavras, mais do que isso ninguém lê
+Fale primeiro do problema do cliente e depois da solução. | começa falando do problema que o cliente tem, e só depois você fala da solução | a ordem eu acho que tem que ser o problema do cliente antes, e a solução depois | primeiro vem o problema do cliente, aí em seguida a nossa solução
+Termine com um convite para {agendar uma conversa/testar de graça/pedir um orçamento}. | no fim tem que chamar a pessoa para {1} | e lá no final põe um convite, para a pessoa {1} | fecha o texto convidando para {1}
+Proponha {2/3/4} versões para eu escolher. | me traz {1} versões, que aí eu escolho a melhor | eu gosto de escolher, então faz {1} opções diferentes de texto | não quero uma só, quero {1} versões para poder escolher
+# Erro no pagamento por boleto
+O pagamento por boleto dá erro {desde ontem/desde segunda-feira/desde a última atualização}. | {1} o boleto não funciona, a pessoa vai pagar e dá erro | está com problema no boleto, {1} que dá erro na hora de pagar | o pagamento por boleto quebrou, isso {1}, fica dando erro
+O pagamento por cartão funciona. | com cartão está normal, funciona | não é o cartão, o cartão está funcionando certinho | cartão passa sem problema nenhum
+Encontre a causa do erro. | eu preciso que você ache o que está causando isso | tem que descobrir de onde vem esse erro | vê aí qual que é a causa, o motivo desse erro
+Corrija só a parte do boleto. | arruma só o boleto, não sai mexendo no resto | a correção é no boleto e só no boleto | o que é para corrigir é a parte de boleto, só ela
+Escreva um teste para esse caso. | e faz um teste para isso, para não acontecer outra vez | já aconteceu antes, então precisa de um teste cobrindo esse caso | coloca um teste aí desse caso, para garantir
+Me avise antes de publicar a correção. | não publica sem falar comigo, me avisa antes | antes de colocar no ar me dá um toque, me avisa | eu quero ser avisado antes de a correção ser publicada
+# Organização dos arquivos
+Os arquivos do projeto estão espalhados em várias pastas. | está uma bagunça, os arquivos do projeto estão cada um numa pasta | a gente não acha nada, porque os arquivos do projeto ficaram espalhados em um monte de pasta | esse projeto tem arquivo para todo lado, em várias pastas diferentes
+Agrupe os arquivos por assunto. | o ideal era juntar por assunto, o que é do mesmo assunto fica junto | eu organizaria por assunto, sabe, agrupar assim | junta tudo que for do mesmo assunto
+Mantenha o nome de cada arquivo. | só não troca o nome de nenhum arquivo, os nomes ficam | o nome dos arquivos tem que continuar igual | os nomes estão certos, pode deixar cada arquivo com o nome dele
+Liste as mudanças antes de mover qualquer arquivo. | antes de mover alguma coisa, me mostra uma lista do que vai mudar | eu quero ver primeiro a lista das mudanças, e só depois você move os arquivos | não sai movendo, faz uma lista das mudanças antes
+Confira se o programa ainda abre no final. | quando acabar, vê se o programa continua abrindo | e no final testa para ver se ainda está abrindo o programa | terminou, confere se o programa abre, porque da outra vez não abriu
+# Dúvida sobre hospedagem
+Estou em dúvida entre {a Amazon e a Azure/a Vercel e a Netlify/um servidor próprio e a nuvem}. | eu estou aqui pensando, não sei se vou de {1}, estou na dúvida | a minha dúvida é entre {1}, ainda não decidi | estou meio perdido, porque tem {1} e eu não sei qual
+Qual opção é mais barata para {500/2000/10000} acessos por dia? | o que sai mais em conta, pensando em {1} acessos por dia? | eu queria saber qual que é mais barata, a gente tem {1} acessos por dia | considerando {1} acessos por dia, qual delas custa menos?
+Qual é mais fácil de manter sem uma equipe técnica? | e a gente não tem equipe técnica, então qual é mais fácil de cuidar? | qual que dá menos trabalho de manter, já que aqui não tem ninguém técnico? | sem equipe técnica, qual das opções é mais fácil manter?
+Explique as vantagens e as desvantagens de cada uma. | me explica o que cada uma tem de bom e de ruim | eu queria ver os pontos bons e os ruins de cada opção | fala as vantagens e também as desvantagens, de cada uma delas
+Não faça nenhuma mudança agora. | por enquanto não muda nada, é só uma conversa | mas não é para mexer em nada ainda não | não faz nenhuma mudança agora, eu só quero entender
+# Aplicativo de receitas
+Crie um aplicativo de receitas para {Android/iPhone/celular e tablet}. | eu tive uma ideia de fazer um aplicativo de receita, para {1} | é o seguinte, é um aplicativo, de receitas, que roda em {1} | eu quero um app de receitas, isso para {1}
+O usuário informa os ingredientes que tem em casa. | aí a pessoa vai lá e coloca o que ela tem de ingrediente em casa | funciona assim, você diz quais ingredientes tem na sua casa | a pessoa abre e fala os ingredientes que ela tem em casa
+Mostre só as receitas que usam esses ingredientes. | e aí aparecem as receitas que dá para fazer com aqueles ingredientes, só essas | só aparece receita com esses ingredientes, não adianta mostrar outra | ele devolve as receitas que usam esses ingredientes e nada além disso
+Permita salvar as receitas favoritas. | e guardar as que a pessoa mais gostou, as favoritas | tem que dar para salvar as favoritas também | se eu gostei de uma receita eu salvo ela nas favoritas, tem que ter isso
+Mostre o tempo de preparo de cada receita. | uma coisa que eu sinto falta é o tempo de preparo, cada receita com o seu | aparece ali quanto tempo leva para preparar cada uma | cada receita tem que dizer o tempo de preparo
+O aplicativo precisa funcionar sem internet. | e na minha cozinha não pega internet, então tem que funcionar sem | é importante que funcione sem internet | sem internet também tem que funcionar, isso para mim é essencial
+# Contrato de aluguel
+Revise o contrato de aluguel antes de {segunda-feira/quarta-feira/sexta-feira}. | tem aquele contrato, o de aluguel, que precisa ser revisado, e isso antes de {1} | eu preciso que alguém olhe o contrato de aluguel, uma revisão, antes de {1} | o contrato do aluguel, vê se está certo, mas tem que ser antes de {1}
+O valor combinado é de {1800/2300/3100} reais por mês. | a gente combinou {1} reais por mês | o valor é {1} reais, por mês, foi isso que ficou combinado | ficou acertado em {1} reais mensais
+O contrato vale por {12/24/30} meses. | e são {1} meses de contrato | a duração dele é de {1} meses | ele vale {1} meses
+Verifique a multa por saída antecipada. | me preocupa a multa se eu sair antes, confere isso | dá uma olhada na multa, aquela de quando a pessoa sai antes do prazo | tem a questão da multa de sair antes, queria que verificasse
+Liste os pontos que podem me prejudicar. | e me aponta o que ali pode ser ruim para mim | se tiver alguma coisa que me prejudica, faz uma lista | eu quero uma lista do que pode me prejudicar nesse contrato
+# Planilha de estoque
+A planilha de estoque mostra quantidades erradas. | a planilha do estoque está errada, a quantidade que aparece não bate | os números da planilha de estoque não são os de verdade, a quantidade está errada | sabe a planilha de estoque? então, as quantidades estão vindo erradas
+O erro acontece nos produtos com mais de um tamanho. | eu reparei que é quando o produto tem mais de um tamanho | isso só dá nos que têm vários tamanhos, produto com mais de um tamanho | acontece com produto que tem mais de um tamanho, os outros estão certos
+Some as quantidades de todos os tamanhos. | tinha que somar tudo, todos os tamanhos juntos | o certo é a soma das quantidades de todos os tamanhos | pega cada tamanho e soma as quantidades
+Destaque os produtos com menos de {5/10/15} unidades. | e quando tiver menos de {1} unidades, deixa destacado para eu comprar | eu quero bater o olho e ver os que têm menos de {1} unidades | os que estão acabando, com menos de {1} unidades, marca com um destaque
+Não altere os preços. | nos preços ninguém mexe | os preços estão certos, então não altera | só não me muda os preços
+# Resumo da reunião
+Resuma a reunião em {5/8/10} linhas. | da reunião eu queria um resumo, coisa rápida, {1} linhas | faz um resumo da reunião, que caiba em {1} linhas | eu não tenho tempo de ler tudo, me dá a reunião em {1} linhas
+Separe as decisões das dúvidas em aberto. | separa o que foi decidido do que ficou em dúvida | uma parte com as decisões e outra com as dúvidas que ficaram em aberto | o que decidiu é uma coisa, o que está em aberto é outra, então separa
+Diga quem é o responsável por cada tarefa. | e quem ficou com cada tarefa, tem que ter o nome do responsável | cada tarefa com o responsável dela, isso é importante | eu preciso saber quem vai fazer cada uma das tarefas
+Inclua o prazo de cada tarefa. | põe o prazo também, de cada uma | e até quando, né, o prazo das tarefas | cada tarefa tem um prazo, coloca ele lá
+Não inclua as conversas pessoais. | teve conversa pessoal no meio, isso não entra | deixa de fora aquelas conversas pessoais | conversa pessoal não precisa colocar
+# Busca de produtos
+A busca não encontra produtos escritos sem acento. | se eu escrevo sem acento a busca não acha o produto | a pessoa digita sem acento e aí não aparece nada na busca | a busca está ruim, porque sem o acento ela não encontra
+Aceite palavras com erros de digitação. | e também se a pessoa digitar errado, uma letra trocada, tem que aceitar | todo mundo digita errado, então a busca tem que entender mesmo com erro de digitação | palavra com errinho de digitação também tinha que funcionar
+Mostre os {10/20/30} resultados mais relevantes. | e não precisa vir tudo, só os {1} mais relevantes | aparecem {1} resultados, os mais importantes para aquela busca | eu limitaria nos {1} resultados mais relevantes
+Sugira produtos parecidos quando não houver resultado. | quando não achar nada, em vez de tela vazia, sugere uns parecidos | se não tem resultado, mostra produto parecido | tela vazia é ruim, então, sem resultado, aparece uma sugestão de coisa parecida
+Não mude a ordem dos filtros. | os filtros ficam na ordem em que estão | nos filtros não mexe na ordem | a ordem dos filtros é para continuar igual
+# Vídeo de apresentação
+Escreva o roteiro de um vídeo de {1/2/3/5} minutos sobre {a empresa/o novo produto/o curso}. | eu preciso gravar um vídeo falando sobre {2}, e aí preciso do roteiro, uns {1} minutos | é um roteiro, para um vídeo, o assunto é {2} e dura {1} minutos | a gente vai fazer um vídeo de {1} minutos sobre {2} e falta o roteiro, escreve ele
+Comece com uma pergunta que prenda a atenção. | logo no começo tem que ter uma pergunta, para a pessoa não sair do vídeo | abre com uma pergunta, uma que chame a atenção | o começo é o mais importante, então uma pergunta que prenda a atenção
+Use frases curtas, fáceis de falar. | eu travo com frase comprida, então umas frases curtas, fáceis de falar | as frases precisam ser curtinhas, que eu consiga falar fácil | nada de frase longa, tem que ser curta e fácil de falar
+Indique o que aparece na tela em cada parte. | e em cada parte diz o que está aparecendo na tela | o editor precisa saber o que vai na tela, então escreve isso em cada parte | coloca do lado o que aparece na tela, parte por parte
+Não cite os concorrentes. | sem falar de concorrente, tá | não quero nome de concorrente nesse vídeo | dos concorrentes a gente não fala
+# Sistema fora do ar
+O sistema cai toda vez que passam de {50/100/200} pessoas conectadas. | quando entra muita gente, passou de {1} pessoas, o sistema cai | toda vez é isso, {1} pessoas conectadas e pronto, caiu | o sistema não aguenta, chega em mais de {1} pessoas conectadas e ele cai
+Descubra o que limita o número de pessoas. | eu quero saber o que está segurando, o que limita o tanto de gente | tem algum limite aí, descobre qual que é | dá uma investigada no que faz ele não aguentar mais pessoas
+Sugira {2/3/4} soluções, da mais barata para a mais cara. | me dá {1} soluções, começando pela mais barata e indo até a mais cara | eu quero opção, umas {1}, e coloca da mais barata até a mais cara | pensa em {1} saídas para isso, em ordem de preço, a mais barata primeiro
+Mostre uma mensagem amigável quando o sistema cair. | e quando cair aparece uma tela feia, queria uma mensagem mais amigável | se cair mesmo, que pelo menos tenha uma mensagem simpática para a pessoa | troca aquele erro por uma mensagem amigável, para quando o sistema cair
+Não reinicie o servidor durante o dia. | de dia não pode reiniciar o servidor | o servidor não é para reiniciar no horário do dia, o pessoal está usando | só não reinicia o servidor de dia
+# Aula de matemática
+Prepare uma aula sobre {frações/porcentagem/equações} para o {sexto/sétimo/oitavo} ano. | eu dou aula para o {2} ano e o assunto agora é {1}, precisava de uma aula pronta | é uma aula de {1}, a turma é o {2} ano | preciso montar uma aula, o {2} ano vai começar {1}
+A turma tem dificuldade em prestar atenção. | eles não conseguem prestar atenção muito tempo, essa turma tem dificuldade | essa turma é complicada, tem dificuldade de prestar atenção | o problema é a atenção, a turma não consegue prestar atenção direito
+Use exemplos do dia a dia. | usa coisa do dia a dia deles como exemplo | os exemplos têm que ser do dia a dia, senão eles não ligam | eu queria uns exemplos mais do dia a dia mesmo
+Inclua um jogo de {10/15/20} minutos. | e um jogo, né, eles gostam, coisa de {1} minutos | põe um joguinho no meio, de uns {1} minutos | eu acho que um jogo ia ajudar, uns {1} minutos de jogo
+Crie {5/8/12} exercícios com respostas. | depois os exercícios, {1}, e com a resposta para eu corrigir | no fim eu quero {1} exercícios, com as respostas junto | faz também {1} exercícios, só que tem que vir com a resposta
+# Senha esquecida
+O e-mail de recuperação de senha não chega. | a pessoa esquece a senha, pede para recuperar e o e-mail não chega nunca | o e-mail de recuperar a senha não está chegando | esqueci a senha, fui recuperar, e cadê o e-mail? não chega
+Verifique se o e-mail cai na caixa de spam. | pode ser que esteja caindo no spam, tem que ver isso | olha se não é spam, se o e-mail não está indo para lá | eu não sei se vai para a caixa de spam, verifica
+Faça o link valer por {15/30/60} minutos. | e o link tinha que durar {1} minutos | o link vale {1} minutos, depois disso não funciona mais | deixa esse link valendo uns {1} minutos
+Permita pedir um novo e-mail depois de {1/2/5} minutos. | se não chegou, passados {1} minutos a pessoa pode pedir outro e-mail | tem que dar para pedir de novo, um e-mail novo, mas só depois de {1} minutos | depois de {1} minutos libera para pedir um novo e-mail
+Não mostre se o e-mail existe no sistema. | por segurança, não fala se aquele e-mail existe ou não no sistema | não pode aparecer que o e-mail existe no sistema, por causa de segurança | cuidado para não mostrar se o e-mail existe no sistema
+# Viagem em família
+Monte um roteiro de {4/5/7} dias em {Gramado/Lisboa/Salvador/Santiago}. | a gente vai viajar, vai para {2}, são {1} dias, e eu não tenho roteiro nenhum | eu queria um roteiro para {2}, a gente fica {1} dias | é uma viagem de {1} dias para {2} e eu preciso de um roteiro
+Vamos com duas crianças pequenas. | e vão as crianças, são duas, pequenas ainda | tem duas crianças pequenas indo com a gente | a gente está levando duas crianças, e elas são pequenas
+Evite passeios com muita caminhada. | não dá para andar muito, então nada de passeio que tem que caminhar demais | passeio com muita caminhada não rola | evita aqueles passeios que a pessoa anda o dia inteiro
+O orçamento é de {4000/6000/9000} reais. | de dinheiro a gente tem {1} reais | o que a gente pode gastar são {1} reais, no total | tem que caber em {1} reais
+Reserve uma tarde livre para descanso. | e uma tarde para descansar, sem nada marcado | deixa uma tarde livre, para a gente descansar | eu quero pelo menos uma tarde sem passeio, para descanso
+# Tela muito cheia
+A tela de {pedidos/clientes/agendamentos} tem informação demais. | a tela de {1} está muito cheia, tem coisa demais ali | olha, na tela de {1} é tanta informação que eu me perco | essa tela, a de {1}, tem muita informação de uma vez só
+Deixe visíveis só as informações principais. | eu deixaria só o principal aparecendo | o que não é principal não precisa aparecer, só o principal | mostra só as informações principais mesmo
+Coloque o resto em um botão "Ver mais". | e o restante vai para um botão, tipo ver mais | aí o resto fica escondido num botão de ver mais | o que sobrar você põe dentro de um botão ver mais
+Aumente o tamanho das letras. | as letras estão pequenas, aumenta | eu não enxergo direito, a letra tinha que ser maior | e a letra, a letra está muito pequena, precisa aumentar
+Mantenha as cores da marca. | as cores continuam, são as da marca | não muda a cor, porque é a cor da nossa marca | sobre cor, mantém as da marca
+Me mostre como ficou antes de continuar. | me mostra antes, para eu ver como ficou, e aí você continua | quando ficar pronto eu quero ver, não continua sem me mostrar | antes de seguir para outra coisa deixa eu ver como ficou
+# Backup dos dados
+Os dados não têm nenhuma cópia de segurança. | eu descobri que não tem backup, não tem cópia de segurança nenhuma dos dados | hoje se der um problema perde tudo, os dados estão sem cópia de segurança | me assustou saber que os dados não têm cópia de segurança
+Faça uma cópia todos os dias às {1/2/3/4} horas. | tinha que ter uma cópia por dia, às {1} horas que não tem ninguém usando | todo dia, às {1} horas, ele faz a cópia | programa uma cópia diária, para as {1} horas
+Guarde as cópias dos últimos {7/15/30} dias. | e guarda os últimos {1} dias, mais que isso não precisa | as cópias ficam guardadas {1} dias | mantém as cópias de {1} dias para trás
+Envie um alerta se a cópia falhar. | se falhar alguém tem que saber, então manda um alerta | uma cópia que falha e ninguém fica sabendo não adianta, precisa de alerta | falhou a cópia, me manda um alerta
+Explique como recuperar os dados. | e eu não sei recuperar, então explica como que faz para trazer os dados de volta | me ensina também a recuperar os dados se um dia precisar | tem que ter uma explicação de como recupera os dados
+# Respostas do robô de atendimento
+As respostas do robô são longas e frias. | o robô de atendimento responde de um jeito muito comprido e frio | eu não gosto do que o robô responde, é longo, é frio | o robô está dando umas respostas enormes, e frias, parece uma máquina
+Responda em até {2/3/4} frases. | tem que ser {1} frases, no máximo | ele devia responder em {1} frases, não mais que isso | corta isso, até {1} frases por resposta
+Use um tom gentil e direto. | mais gentil, sabe, mas indo direto ao ponto | o tom é gentil, e direto também | eu quero uma coisa gentil e direta
+Chame o cliente pelo nome. | e fala o nome do cliente, chama pelo nome | o cliente tem nome, então ele tem que chamar pelo nome | usa o nome da pessoa quando for falar com ela
+Passe para um atendente depois de {2/3} tentativas sem sucesso. | se ele tentou {1} vezes e não resolveu, passa para uma pessoa atender | depois de {1} tentativas que não deram certo vai para um atendente | não resolveu em {1} tentativas, chama um atendente de verdade
+Não invente informações. | o pior é que ele inventa coisa, não pode inventar | quando ele não sabe ele inventa informação, isso não pode acontecer | ele não pode sair inventando informação
+# Oficina mecânica
+Os mecânicos anotam os serviços em papel e perdem as anotações. | lá na oficina os mecânicos anotam o serviço no papel, e aí o papel some, perdem as anotações | o problema é papel, o mecânico anota o serviço num papel e depois perde
+Crie um formulário com a placa, o modelo do carro e o serviço feito. | eu pensei num formulário, com a placa, o modelo do carro, e o que foi feito, o serviço | faz um formulário para isso, tem que ter placa, modelo do carro e o serviço que foi feito
+O mecânico precisa preencher tudo com uma mão só. | e o mecânico está com a mão suja, ele vai preencher com uma mão só | tem que dar para preencher com uma mão, só uma, porque a outra está ocupada
+Avise o dono do carro quando o serviço terminar. | terminou o serviço, avisa o dono do carro | e o dono do carro fica ligando, então quando terminar o serviço ele recebe um aviso
+# Horta comunitária
+Escreva um cartaz para convidar os vizinhos para a horta comunitária. | a gente tem uma horta comunitária aqui e quer chamar os vizinhos, então precisava de um cartaz | é um cartaz, para os vizinhos, convidando para a horta comunitária
+O mutirão é no sábado, das 8 às 11 horas. | o mutirão vai ser sábado, começa às 8 e vai até às 11 | sábado, das 8 às 11, esse é o horário do mutirão
+Peça para cada pessoa trazer luvas e uma garrafa de água. | e as pessoas têm que trazer luva, e água também, uma garrafa de água cada um | pede para trazer luvas, e uma garrafa de água
+Não prometa que haverá mudas para todos. | muda não vai ter para todo mundo, então não promete isso | só não promete muda para todos, porque não vai ter
+# Fila do restaurante
+Nos domingos, a fila do restaurante passa de uma hora. | domingo é uma loucura, a fila do restaurante passa de uma hora de espera | tem fila de mais de uma hora no restaurante, isso nos domingos
+Permita que o cliente entre na fila pelo celular. | o cliente podia entrar na fila de casa mesmo, pelo celular | eu quero que dê para entrar na fila pelo celular
+Avise o cliente quando faltarem {2/3/4} mesas. | quando faltar {1} mesas para chegar a vez dele, avisa | e o aviso vai quando tiver {1} mesas na frente dele, só {1}
+Dê prioridade para idosos e gestantes. | idoso e gestante passam na frente, têm prioridade | tem que respeitar a prioridade, né, dos idosos e das gestantes
+# Tradução de manual
+Traduza o manual da furadeira do alemão para o português. | chegou uma furadeira com o manual em alemão, e eu não falo alemão, preciso dele em português | é o manual da furadeira, está em alemão, passa para o português
+Mantenha os avisos de segurança destacados. | os avisos de segurança ficam destacados, igual está lá | cuidado com os avisos de segurança, eles têm que continuar em destaque
+Converta as polegadas para milímetros. | e está tudo em polegada, eu queria em milímetro | as medidas estão em polegadas, então converte para milímetros
+Qual broca devo usar em parede de azulejo? | e outra coisa que eu queria saber é a broca, qual broca eu uso em parede de azulejo? | para furar azulejo, na parede, que broca que eu uso?
+# Condomínio
+Os moradores reclamam do barulho da academia depois das 22 horas. | depois das 22 horas a academia faz barulho e os moradores estão reclamando | tem reclamação dos moradores, é a academia, o barulho dela depois das 22 horas
+Escreva um comunicado educado sobre o novo horário. | tem que fazer um comunicado, mas educado, falando do horário novo | um comunicado sobre o novo horário, e com educação para não dar briga
+A academia vai funcionar das 6 às 21 horas. | agora a academia abre às 6 e fecha às 21 | o horário da academia fica das 6 às 21 horas
+Diga que a regra começa no dia {1/5/10/15} de abril. | e avisa que isso começa dia {1} de abril | a regra vale a partir do dia {1} de abril, coloca isso
+Não cite o morador do 302, que fez a reclamação. | quem reclamou foi o morador do 302, mas não cita ele | e não fala do 302, foi ele que fez a reclamação mas não é para citar
+# Jogo de plataforma
+O personagem atravessa o chão quando cai de muito alto. | no meu jogo, se o personagem cai de muito alto ele passa pelo chão, atravessa | tem um bug, ele cai de muito alto e aí o personagem atravessa o chão
+Corrija a colisão sem mudar a altura do pulo. | arruma a colisão, só que a altura do pulo está boa, não muda | a colisão é que está errada, corrige ela, mas o pulo fica com a mesma altura
+Adicione um som quando o personagem pegar uma moeda. | pegou moeda tem que fazer um som, hoje não faz | falta um som para quando o personagem pega a moeda
+A fase {2/3/4} está difícil demais. | a fase {1} ninguém passa, está difícil demais | os meus amigos jogaram e a fase {1} está muito difícil
+Tire dois inimigos dessa fase. | então nessa fase tira dois inimigos | dá para tirar inimigo dessa fase, uns dois
+# Pedido de aumento
+Quero pedir um aumento para a minha gerente. | eu estou querendo pedir aumento, falar com a minha gerente | é que eu vou conversar com a minha gerente, para pedir um aumento
+Estou na empresa há {3/4/6} anos e nunca pedi. | já são {1} anos de empresa e eu nunca pedi isso | nunca pedi aumento, e olha que eu estou na empresa faz {1} anos
+Neste ano, treinei {2/5} pessoas novas e assumi o turno da noite. | esse ano eu treinei {1} pessoas que entraram e ainda peguei o turno da noite | eu assumi o turno da noite nesse ano, e também treinei {1} pessoas novas
+Escreva o que devo dizer, sem parecer uma ameaça. | eu não sei o que falar, escreve para mim, mas não pode parecer ameaça | me ajuda no que dizer, sem parecer que eu estou ameaçando
+Como respondo se ela disser que não há verba? | e se ela falar que não tem verba, o que eu respondo? | o que eu digo se ela vier com aquela de que não há verba?
+# Sensor de temperatura
+O sensor da câmara fria marca {4/6/8} graus a mais. | o sensor da câmara fria está doido, ele marca {1} graus a mais | sabe a câmara fria? o sensor dela dá {1} graus a mais do que é
+Desconte essa diferença antes de gravar a leitura. | antes de gravar a leitura tem que descontar isso, essa diferença | desconta a diferença, e aí sim grava a leitura
+Grave uma leitura a cada {20/30/60} segundos. | a leitura é gravada de {1} em {1} segundos | e ele grava, a cada {1} segundos ele grava uma leitura
+Toque o alarme se a temperatura passar de zero grau. | se passou de zero grau toca o alarme, porque estraga tudo | o alarme tem que tocar, quando a temperatura passar de zero grau
+# Aniversário da minha mãe
+Minha mãe faz {60/70/75} anos em outubro. | a minha mãe vai fazer {1} anos, é em outubro | em outubro é o aniversário da minha mãe, {1} anos
+Quero uma festa surpresa simples, em casa. | eu queria uma festa surpresa, mas coisa simples, em casa mesmo | pensei em fazer surpresa para ela, uma festa simples, aqui em casa
+Ela não come glúten. | e tem um detalhe, glúten ela não come | ela não pode com glúten, não come nada disso
+Sugira um cardápio e uma lista de músicas dos anos 70. | me dá uma sugestão de cardápio e de música, uma lista, músicas dos anos 70 | eu preciso do cardápio, e das músicas também, ela gosta dos anos 70, então uma lista
+Como faço para ela não desconfiar? | e como que eu faço para ela não desconfiar de nada? | o difícil é ela não desconfiar, como eu faço?
+# Fotos no site
+As fotos do site pesam mais de {3/5/8} megabytes cada uma. | cada foto do site tem mais de {1} megabytes, é muito pesado | as fotos estão pesadas, mais de {1} megabytes cada foto do site
+Reduza o peso das fotos sem perder qualidade visível. | tem que diminuir o peso delas, mas que não dê para perceber perda de qualidade | reduz o peso das fotos, só que a qualidade que a pessoa vê tem que ficar igual
+Carregue cada foto só quando ela aparecer na tela. | a foto só carrega quando aparece na tela, não precisa carregar tudo de uma vez | carrega na hora em que a foto aparecer na tela
+Guarde as fotos originais em outra pasta. | as originais eu quero guardadas, em outra pasta | põe as fotos originais numa outra pasta, não joga fora
+# Treino de corrida
+Quero correr {5/10/21} quilômetros em {três/quatro/seis} meses. | a minha meta é correr {1} quilômetros, e eu tenho {2} meses | daqui a {2} meses eu quero conseguir correr {1} quilômetros
+Hoje consigo correr só {1/2/3} quilômetros. | só que hoje eu corro {1} quilômetros e já morro | eu consigo {1} quilômetros hoje, mais que isso não
+Tive uma lesão no joelho esquerdo no ano passado. | ano passado eu machuquei o joelho, o esquerdo, foi uma lesão | tem o meu joelho esquerdo, que teve uma lesão no ano passado
+Monte um plano com treinos às terças, quintas e domingos. | eu posso treinar terça, quinta e domingo, monta um plano com isso | um plano de treino, os dias são terça, quinta e domingo
+Quais sinais mostram que devo parar? | e quais são os sinais de que eu tenho que parar? | como eu sei que é para parar, que sinais são esses?
+# Importação de notas fiscais
+O programa trava ao importar notas com mais de {50/80/200} itens. | quando a nota tem mais de {1} itens e eu vou importar o programa trava | eu importo a nota e trava, mas é só nota com mais de {1} itens
+Notas menores entram normalmente. | nota menor entra, normal | as menores não têm problema, entram normalmente
+Processe os itens em grupos de {10/20/25}. | processa em grupos, uns {1} itens por grupo | eu acho que se fosse de {1} em {1} itens não travava, faz em grupos
+Mostre quais itens foram recusados e o motivo. | e se recusou algum item mostra qual foi, e por quê | tem que aparecer quais itens ele recusou, com o motivo
+Mantenha o número original da nota. | o número da nota é o original, não muda | não troca o número da nota, deixa o original
+# Discurso de casamento
+Vou ser padrinho do casamento do meu primo Otávio. | o meu primo, o Otávio, vai casar, e eu sou o padrinho | eu vou ser padrinho, é o casamento do Otávio, meu primo
+Escreva um discurso de {2/3/4} minutos, engraçado e carinhoso. | eu tenho que falar uns {1} minutos, e queria uma coisa engraçada, mas com carinho | faz um discurso, {1} minutos, que seja engraçado e carinhoso ao mesmo tempo
+Conte que aprendemos a nadar juntos no rio. | tem uma história, a gente aprendeu a nadar junto, no rio, conta essa | fala que a gente aprendeu a nadar no rio, os dois juntos
+Não faça piada com a ex-namorada dele. | piada com a ex-namorada nem pensar | só não faz piada da ex-namorada dele, pelo amor de Deus
+# Migração de clientes
+Precisamos passar {900/1200/7000} clientes do sistema antigo para o novo. | a gente tem um sistema antigo com {1} clientes e eles têm que ir para o novo | são {1} clientes, para passar do sistema antigo para o sistema novo
+O sistema antigo guarda o telefone sem o DDD. | no antigo o telefone está sem DDD | o telefone vem sem o DDD, porque o sistema antigo guarda assim
+Preencha o DDD de acordo com a cidade. | dá para saber o DDD pela cidade, então preenche | pega a cidade e coloca o DDD certo
+Faça primeiro um teste com {10/50} clientes. | mas não passa tudo de uma vez, testa com {1} clientes primeiro | antes faz um teste, {1} clientes só
+Os vendedores não podem ficar sem acesso durante a mudança. | e enquanto muda os vendedores continuam trabalhando, não podem ficar sem acesso | os vendedores não podem perder o acesso, mesmo durante a mudança
+# Apostila de inglês
+A apostila de inglês tem {80/120/150} páginas e ninguém termina. | a nossa apostila de inglês tem {1} páginas, é por isso que ninguém termina | ninguém chega no fim da apostila de inglês, são {1} páginas
+Divida o conteúdo em lições de {10/15/20} minutos. | eu queria dividir em lições, {1} minutos cada uma | cada lição com {1} minutos, divide o conteúdo assim
+Comece cada lição com um diálogo. | a lição começa com um diálogo, todas elas | no começo de cada lição eu quero um diálogo
+Deixe a gramática para o final. | gramática só no final | a parte de gramática assusta, então ela vai para o final
+Os alunos são garçons e recepcionistas. | quem estuda são garçons, e recepcionistas também | é para garçom e recepcionista, esses são os alunos
+# Impressora da loja
+A impressora da loja corta o final do recibo. | o recibo sai cortado, a impressora da loja corta o final | na loja a impressora está comendo o final do recibo, corta
+Isso começou depois que trocamos o rolo de papel. | foi depois de trocar o rolo de papel que começou | a gente trocou o rolo do papel e aí começou isso
+O que devo verificar primeiro? | por onde eu começo, o que eu verifico primeiro? | o que que eu tenho que olhar primeiro?
+Explique passo a passo, porque não entendo de impressora. | eu não entendo nada de impressora, então explica passo a passo | vai passo a passo, tá, que de impressora eu não entendo
+# Carta para a prefeitura
+O poste da nossa rua está apagado há {duas/três/cinco} semanas. | tem um poste na rua aqui que está apagado, já faz {1} semanas | faz {1} semanas que o poste da nossa rua não acende
+Liguei {2/3/6} vezes e ninguém resolveu. | eu já liguei {1} vezes, ninguém resolve | ninguém resolveu, e olha que eu liguei {1} vezes
+Escreva uma carta formal para a prefeitura. | então eu quero mandar uma carta, uma carta formal, para a prefeitura | agora vai ser carta, para a prefeitura, bem formal
+Conte que uma senhora caiu na calçada por causa do escuro. | uma senhora até caiu na calçada, por causa do escuro, conta isso | e fala da senhora que caiu, caiu na calçada porque estava escuro
+Peça uma resposta por escrito. | pede para eles responderem por escrito | e eu quero resposta, mas por escrito
+# Filtro de e-mails
+Recebo mais de {60/100/150} e-mails por dia. | todo dia chega e-mail, mais de {1} por dia | eu recebo e-mail demais, passa de {1} por dia
+Separe os e-mails de clientes dos e-mails internos. | queria separar o que é de cliente do que é interno | e-mail de cliente vai para um lado e e-mail interno para o outro, separa isso
+Marque como urgente os que falam em prazo ou atraso. | se fala de prazo, ou de atraso, é urgente, marca | os urgentes são aqueles que falam em prazo ou em atraso, marca esses
+Apague apenas as propagandas. | propaganda pode apagar, só propaganda | apaga as propagandas, e nada além das propagandas
+Não responda ninguém no meu lugar. | e não é para responder ninguém por mim | só não responde os outros no meu lugar
+# Reforma da cozinha
+A cozinha tem {2/3} metros por {4/5} metros. | a minha cozinha, ela tem {1} por {2} metros | são {1} metros por {2} metros de cozinha
+Quero trocar o piso sem tirar os armários. | eu quero trocar o piso, mas os armários ficam, não quero tirar | dá para trocar o piso sem tirar armário? é isso que eu quero
+Calcule quantas caixas de piso devo comprar. | não sei quanto comprar de piso, calcula as caixas para mim | faz a conta de quantas caixas de piso eu preciso comprar
+Considere {10/15} por cento de perda. | e sempre quebra, então conta aí {1} por cento de perda | põe {1} por cento a mais, de perda
+O pedreiro chega na {segunda-feira/terça-feira}. | o pedreiro vem {1} já | na {1} o pedreiro está aqui
+# Testes automáticos
+Os testes do projeto levam {25/35/50} minutos. | os testes estão demorando, são {1} minutos para rodar os testes do projeto | a gente roda os testes do projeto e espera {1} minutos
+Identifique os {5/10} testes mais lentos. | quais são os {1} mais lentos? identifica esses testes | acha para mim os {1} testes mais lentos
+Rode em paralelo os testes que não dependem do banco. | os que não dependem do banco podiam rodar em paralelo | tem teste que nem usa o banco, esses roda tudo em paralelo
+Não remova nenhum teste. | mas não me tira teste nenhum | não é para remover teste, nenhum
+Explique o ganho de tempo de cada mudança. | e de cada mudança me fala quanto tempo ganhou | explica quanto de tempo cada mudança economiza
+# Clube de leitura
+O clube de leitura se reúne na última quinta-feira do mês. | a gente tem um clube de leitura, que é toda última quinta-feira do mês | na última quinta do mês tem a reunião do clube de leitura
+O livro deste mês é Vidas Secas. | esse mês a gente está lendo Vidas Secas | o livro é o Vidas Secas, esse mês
+Prepare {6/8/10} perguntas para a conversa. | eu fico responsável pelas perguntas, prepara {1} para mim | precisava de {1} perguntas, para a conversa
+Não conte o final, porque duas pessoas ainda não terminaram. | tem duas pessoas que não terminaram ainda, então não conta o final | o final não pode contar, duas pessoas ainda estão lendo
+# Preço do frete próprio
+A van gasta um litro a cada {8/9/11} quilômetros. | a van faz {1} quilômetros com um litro | com um litro a van anda {1} quilômetros
+A entrega mais longe fica a {45/60/90} quilômetros. | tem entrega que é longe, a mais longe são {1} quilômetros | a mais distante das entregas fica a {1} quilômetros
+Calcule quanto devo cobrar por entrega. | quanto que eu cobro por entrega? calcula isso para mim | eu não sei quanto cobrar em cada entrega, faz esse cálculo
+Inclua o salário do motorista e a manutenção. | e tem o motorista, o salário dele, e tem a manutenção também, inclui | não esquece do salário do motorista, nem da manutenção, tem que entrar
+Mostre a conta para eu conferir. | me mostra a conta, que eu quero conferir | eu gosto de conferir, então mostra a conta
+# Comentários no código
+Este código foi escrito por um estagiário que saiu. | quem escreveu esse código foi um estagiário, e ele já saiu | o código é de um estagiário que não está mais aqui, ele saiu
+Ninguém entende a função que calcula o desconto. | tem uma função lá que calcula o desconto, ninguém entende ela | a função do desconto, a que calcula, ninguém da equipe entende
+Explique o que ela faz, linha por linha. | me explica o que ela faz, mas linha por linha | eu quero entender linha por linha o que ela está fazendo
+Troque os nomes das variáveis por nomes claros. | e as variáveis têm uns nomes horríveis, põe uns nomes claros | muda o nome das variáveis, para um nome que seja claro
+O resultado do desconto precisa continuar igual. | só que o desconto tem que dar o mesmo resultado | o resultado não pode mudar, o desconto continua igual

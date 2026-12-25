@@ -1,3 +1,4 @@
+using System.Threading.Channels;
 using TypeWithVoice.Core.Audio;
 using TypeWithVoice.Core.Cleaning;
 using TypeWithVoice.Core.Settings;
@@ -22,11 +23,15 @@ public sealed record DictationParts(
     ITextCleaner Cleaner,
     TermDictionary Terms,
     ITextInserter Inserter,
-    Func<ActiveWindow> ActiveWindow,
+    Func<Task<ActiveApp>> ActiveApp,
     Func<AppSettings> Settings,
     Action<string> CopyToClipboard);
 
-/// <summary>One dictation at a time: shortcut, speech, shortcut, text. Events may arrive on any thread.</summary>
+/// <summary>
+/// One dictation at a time. It listens until the shortcut or Esc. Each speech is rewritten as a whole when the
+/// person stops talking: a pause to think does not split it.
+/// Events may arrive on any thread.
+/// </summary>
 public sealed class DictationSession : IDisposable
 {
     public static readonly TimeSpan CleaningLimit = TimeSpan.FromSeconds(60);
@@ -46,6 +51,14 @@ public sealed class DictationSession : IDisposable
     }
 
     public event Action<DictationStage>? StageChanged;
+
+    /// <summary>The audio of a speech is deleted and its text is being prepared, whatever the stage.</summary>
+    public event Action? SegmentStarted;
+
+    /// <summary>A speech was written, or refused by the window.</summary>
+    public event Action<DictationOutcome>? SegmentFinished;
+
+    /// <summary>The whole dictation. When a window refused text, only the refused text.</summary>
     public event Action<DictationOutcome>? Finished;
 
     /// <summary>An error the user was told about in plain words. For the log.</summary>
@@ -53,7 +66,7 @@ public sealed class DictationSession : IDisposable
 
     public DictationStage Stage { get; private set; }
 
-    /// <summary>The tone of the current or last dictation.</summary>
+    /// <summary>The tone of the current or last speech.</summary>
     public Tone Tone { get; private set; }
 
     /// <summary>Completes when the processing in progress ends.</summary>
@@ -82,7 +95,7 @@ public sealed class DictationSession : IDisposable
         }
     }
 
-    /// <summary>Esc: throws the recording away.</summary>
+    /// <summary>Esc: throws away the audio not transcribed yet. What was already transcribed is still written.</summary>
     public void Cancel()
     {
         lock (_gate)
@@ -111,19 +124,28 @@ public sealed class DictationSession : IDisposable
             Stage = DictationStage.Transcribing;
         }
 
-        var dictation = _dictation!.Restart(_parts);
-        _dictation = dictation;
-        dictation.Transcription.Accept(_parts.Recorder.Snapshot());
+        var dictation = _dictation!;
+        var audio = _parts.Recorder.Snapshot();
+        dictation.Transcription.Dispose();
+        Transcribe(dictation);
+        dictation.Transcription.Accept(audio);
         Processing = Task.Run(() => ProcessAsync(dictation));
     }
 
     /// <summary>After a failed transcription, gives up and deletes the audio.</summary>
     public void Discard()
     {
-        if (Stage == DictationStage.TranscriptionFailed)
+        lock (_gate)
         {
-            End(null);
+            if (Stage != DictationStage.TranscriptionFailed)
+            {
+                return;
+            }
+
+            Stage = DictationStage.DeletingAudio;
         }
+
+        Abandon(_dictation!);
     }
 
     /// <summary>Returns false when there is no dictation to copy.</summary>
@@ -153,8 +175,10 @@ public sealed class DictationSession : IDisposable
         try
         {
             _lastTranscript = null;
-            var window = _parts.ActiveWindow();
-            _dictation = new Dictation(_parts, window.Handle, ResolveToneAsync(window));
+            var dictation = new Dictation();
+            Transcribe(dictation);
+            _dictation = dictation;
+            dictation.Writing = Task.Run(() => WriteSegmentsAsync(dictation));
             _parts.Recorder.Start();
             StageChanged?.Invoke(DictationStage.Listening);
         }
@@ -169,45 +193,76 @@ public sealed class DictationSession : IDisposable
         }
     }
 
-    private async Task<Tone> ResolveToneAsync(ActiveWindow window)
+    private void Transcribe(Dictation dictation)
     {
-        var settings = _parts.Settings();
-        try
+        var transcription = _parts.Transcriber.Begin();
+        dictation.Transcription = transcription;
+        transcription.Released += count =>
         {
-            return ToneResolver.Resolve(await window.App, settings);
-        }
-        catch (Exception e)
+            // An abandoned transcription may still end a segment, when the audio is already another one.
+            if (_dictation == dictation && dictation.Transcription == transcription && !dictation.IsCancelled)
+            {
+                _parts.Recorder.Drop(count);
+            }
+        };
+        transcription.SegmentReady += segment =>
         {
-            Failed?.Invoke(e);
-            return settings.DefaultTone;
-        }
+            dictation.Segments.Writer.TryWrite(segment);
+            dictation.HasUnwritten = true;
+        };
+        transcription.SpeechEnded += () => dictation.Segments.Writer.TryWrite(null);
+
+        // Without this the microphone would stay open with nobody transcribing.
+        transcription.Completion.ContinueWith(_ =>
+        {
+            if (_dictation == dictation && dictation.Transcription == transcription)
+            {
+                _parts.Recorder.Stop();
+            }
+        }, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
     }
 
     private void OnRecordingEnded(RecordingEnd reason)
     {
         var dictation = _dictation!;
-        if (dictation.IsCancelled)
-        {
-            End(null);
-            return;
-        }
-
-        dictation.Spoken = TimeSpan.FromSeconds((double)_parts.Recorder.Snapshot().Length / AudioRecorder.SampleRate);
         lock (_gate)
         {
-            Stage = DictationStage.Transcribing;
+            Stage = dictation.IsCancelled ? DictationStage.DeletingAudio : DictationStage.Transcribing;
+        }
+
+        if (dictation.IsCancelled)
+        {
+            Abandon(dictation);
+            return;
         }
 
         Processing = Task.Run(() => ProcessAsync(dictation));
     }
 
+    /// <summary>Deletes the audio left and ends after writing what was already transcribed.</summary>
+    private void Abandon(Dictation dictation)
+    {
+        dictation.Transcription.Dispose();
+        _parts.Recorder.Erase();
+        dictation.Segments.Writer.TryComplete();
+        Processing = Task.Run(async () =>
+        {
+            if (dictation.HasUnwritten)
+            {
+                Enter(DictationStage.Generating);
+            }
+
+            await dictation.Writing;
+            End(dictation.Refused.Count > 0 ? dictation.Summary() : null);
+        });
+    }
+
     private async Task ProcessAsync(Dictation dictation)
     {
         Enter(DictationStage.Transcribing);
-        string transcript;
         try
         {
-            transcript = _parts.Terms.Apply(await dictation.Transcription.FinishAsync(CancellationToken.None));
+            await dictation.Transcription.FinishAsync(CancellationToken.None);
         }
         catch (Exception e)
         {
@@ -220,46 +275,103 @@ public sealed class DictationSession : IDisposable
         dictation.Transcription.Dispose();
         _parts.Recorder.Erase();
         Enter(DictationStage.AudioDeleted);
+        dictation.Segments.Writer.TryComplete();
 
-        if (string.IsNullOrWhiteSpace(transcript))
+        if (dictation.HasUnwritten)
         {
-            End(DictationOutcome.Only(DictationNotice.NoSpeech));
+            Tone = await ResolveToneAsync();
+            Enter(DictationStage.Generating);
+        }
+
+        await dictation.Writing;
+        End(dictation.Written.Count > 0 ? dictation.Summary() : DictationOutcome.Only(DictationNotice.NoSpeech));
+    }
+
+    /// <summary>One speech at a time, so the texts enter the window in spoken order.</summary>
+    private async Task WriteSegmentsAsync(Dictation dictation)
+    {
+        Speech? speech = null;
+        await foreach (var segment in dictation.Segments.Reader.ReadAllAsync())
+        {
+            if (segment is null)
+            {
+                await WriteSpeechAsync(dictation, speech);
+                speech = null;
+                continue;
+            }
+
+            var transcript = _parts.Terms.Apply(segment.Text);
+            if (string.IsNullOrWhiteSpace(transcript))
+            {
+                continue;
+            }
+
+            _lastTranscript = _lastTranscript is null ? transcript : $"{_lastTranscript} {transcript}";
+            speech ??= new Speech(_parts, await ResolveToneAsync());
+            speech.Add(transcript, segment.Length);
+        }
+
+        await WriteSpeechAsync(dictation, speech);
+    }
+
+    private async Task WriteSpeechAsync(Dictation dictation, Speech? speech)
+    {
+        if (speech is null)
+        {
             return;
         }
 
-        _lastTranscript = transcript;
-        Tone = await dictation.Tone;
-        Enter(DictationStage.Generating);
-        var (text, notice) = await WriteAsync(dictation, transcript);
-        var missing = FidelityChecker.Missing(transcript, text, _parts.Terms.Terms.Select(t => t.Text), _parts.Language);
-        End(new DictationOutcome(text, await InsertAsync(dictation.Window, text), notice, missing, dictation.Spoken));
+        using (speech)
+        {
+            Tone = speech.Tone;
+            SegmentStarted?.Invoke();
+            var (text, notice) = await WriteAsync(speech);
+            var missing = FidelityChecker.Missing(speech.Transcript, text, _parts.Terms.Terms.Select(t => t.Text), _parts.Language);
+
+            // The space keeps the next speech, or what the person types, from sticking to this one.
+            var outcome = new DictationOutcome(text, await InsertAsync(text + " "), notice, missing, speech.Length);
+            dictation.Written.Add(outcome);
+            dictation.HasUnwritten = dictation.Segments.Reader.Count > 0;
+            SegmentFinished?.Invoke(outcome);
+        }
     }
 
-    private async Task<(string Text, DictationNotice Notice)> WriteAsync(Dictation dictation, string transcript)
+    /// <summary>Read at each speech, because the person may move to another program while listening goes on.</summary>
+    private async Task<Tone> ResolveToneAsync()
+    {
+        var settings = _parts.Settings();
+        try
+        {
+            return ToneResolver.Resolve(await _parts.ActiveApp(), settings);
+        }
+        catch (Exception e)
+        {
+            Failed?.Invoke(e);
+            return settings.DefaultTone;
+        }
+    }
+
+    private async Task<(string Text, DictationNotice Notice)> WriteAsync(Speech speech)
     {
         try
         {
-            var written = await dictation.Writing.FinishAsync().WaitAsync(_cleaningLimit);
+            var written = await speech.FinishAsync().WaitAsync(_cleaningLimit);
             return string.IsNullOrWhiteSpace(written)
-                ? (transcript, DictationNotice.Unrevised)
+                ? (speech.Transcript, DictationNotice.Unrevised)
                 : (_parts.Terms.Apply(written), DictationNotice.None);
         }
         catch (Exception e)
         {
             Failed?.Invoke(e);
-            return (transcript, DictationNotice.Unrevised);
-        }
-        finally
-        {
-            dictation.StopCleaning();
+            return (speech.Transcript, DictationNotice.Unrevised);
         }
     }
 
-    private async Task<bool> InsertAsync(nint window, string text)
+    private async Task<bool> InsertAsync(string text)
     {
         try
         {
-            return await _parts.Inserter.InsertAsync(window, text);
+            return await _parts.Inserter.InsertAsync(text);
         }
         catch (Exception e)
         {
@@ -270,7 +382,7 @@ public sealed class DictationSession : IDisposable
 
     private void End(DictationOutcome? outcome)
     {
-        _dictation?.StopCleaning();
+        _dictation?.Segments.Writer.TryComplete();
         _dictation?.Transcription.Dispose();
         _parts.Recorder.Erase();
         _dictation = null;
@@ -291,33 +403,52 @@ public sealed class DictationSession : IDisposable
         StageChanged?.Invoke(stage);
     }
 
-    /// <summary>What belongs to one dictation. Segments are cleaned while the person still speaks.</summary>
-    private sealed class Dictation
+    /// <summary>What was said until the person stopped talking. A long one is rewritten in blocks while it is spoken.</summary>
+    private sealed class Speech(DictationParts parts, Tone tone) : IDisposable
     {
         private readonly CancellationTokenSource _cleaning = new();
+        private LongSpeechCleaner.Speech? _writing;
 
-        public Dictation(DictationParts parts, nint window, Task<Tone> tone)
+        public Tone Tone => tone;
+        public string Transcript { get; private set; } = "";
+        public TimeSpan Length { get; private set; }
+
+        public void Add(string transcript, TimeSpan length)
         {
-            (Window, Tone) = (window, tone);
-            Writing = new LongSpeechCleaner(parts.Cleaner, parts.Language).Begin(tone, _cleaning.Token);
-            Transcription = parts.Transcriber.Begin();
-            Transcription.SegmentReady += segment => Writing.Add(parts.Terms.Apply(segment));
+            _writing ??= new LongSpeechCleaner(parts.Cleaner, parts.Language).Begin(Task.FromResult(tone), _cleaning.Token);
+            _writing.Add(transcript);
+            Transcript = $"{Transcript} {transcript}".Trim();
+            Length += length;
         }
 
-        public nint Window { get; }
-        public Task<Tone> Tone { get; }
-        public ITranscription Transcription { get; }
-        public LongSpeechCleaner.Speech Writing { get; }
+        public Task<string> FinishAsync() => _writing!.FinishAsync();
+
+        /// <summary>Stops the model when the time is over.</summary>
+        public void Dispose() => _cleaning.Cancel();
+    }
+
+    /// <summary>What belongs to one dictation, from the shortcut that opens the microphone to the one that closes it.</summary>
+    private sealed class Dictation
+    {
+        /// <summary>Null marks the end of a speech.</summary>
+        public Channel<SpokenSegment?> Segments { get; } = Channel.CreateUnbounded<SpokenSegment?>();
+        public ITranscription Transcription { get; set; } = null!;
+        public Task Writing { get; set; } = Task.CompletedTask;
+        public List<DictationOutcome> Written { get; } = [];
+        public List<DictationOutcome> Refused => [.. Written.Where(w => !w.Inserted)];
+        public volatile bool HasUnwritten;
         public bool IsCancelled { get; set; }
-        public TimeSpan Spoken { get; set; }
 
-        public Dictation Restart(DictationParts parts)
+        /// <summary>Only for after <see cref="Writing"/> ends.</summary>
+        public DictationOutcome Summary()
         {
-            StopCleaning();
-            Transcription.Dispose();
-            return new Dictation(parts, Window, Tone) { Spoken = Spoken };
+            var shown = Refused is { Count: > 0 } refused ? refused : Written;
+            return new DictationOutcome(
+                string.Join(' ', shown.Select(w => w.Text)),
+                shown == Written,
+                Written.Any(w => w.Notice == DictationNotice.Unrevised) ? DictationNotice.Unrevised : DictationNotice.None,
+                [.. Written.SelectMany(w => w.Missing).Distinct()],
+                TimeSpan.FromTicks(Written.Sum(w => w.Spoken.Ticks)));
         }
-
-        public void StopCleaning() => _cleaning.Cancel();
     }
 }
